@@ -82,7 +82,9 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 .choice.play{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2)}
 .choice.rec{background:var(--rec);color:#fff;border-color:var(--rec)}
 .minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.minis button{min-height:64px;text-align:left;display:grid;gap:2px;align-content:center;font-weight:600}
+.hero{width:100%;min-height:136px;margin-top:16px;font-size:23px;box-shadow:0 10px 28px rgba(226,85,63,.28)}
+.hero small{font-size:15px}
+.minis button{min-height:84px;text-align:left;display:grid;gap:2px;align-content:center;font-weight:600}
 .minis small{font-weight:400;color:var(--mute);font-size:13px}
 .list{display:grid;gap:8px}
 .li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;text-align:left;padding:10px 14px;min-height:56px}
@@ -92,13 +94,10 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 </style>
 <main id="vHome" class="wrap">
   <section id="homeMain">
-    <div class="choices" style="margin-top:14px">
-      <button class="choice play" id="hPlay"><span data-i="home.play.title">Play with what I have</span><small data-i="home.play.hint"></small></button>
-      <button class="choice rec" id="hRec"><span data-i="home.record.title">Record something new</span><small data-i="home.record.hint"></small></button>
-    </div>
+    <button class="choice rec hero" id="hRec"><span data-i="home.record.title">Record something new</span><small data-i="home.record.hint"></small></button>
     <div class="minis" style="margin-top:12px">
-      <button id="hJam"><span data-i="home.justPlay.title">Just play</span><small data-i="home.justPlay.hint"></small></button>
-      <button id="hSurp"><span data-i="home.surprise.title">Surprise me</span><small data-i="home.surprise.hint"></small></button>
+      <button id="hPlay"><span data-i="home.play.title">Play with what I have</span><small data-i="home.play.hint"></small></button>
+      <button id="hJam"><span data-i="home.justPlay.title">Jam over a groove</span><small data-i="home.justPlay.hint"></small></button>
     </div>
     <section class="panel">
       <div class="row nw"><h2 data-i="home.combinations.title" style="flex:1">Your combinations</h2><button class="i" data-tip="home.combinations.tip">i</button></div>
@@ -112,7 +111,6 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 <style>
 .shead{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:12px}
 .shead h2{margin:0;font-size:20px;overflow-wrap:anywhere;line-height:1.2}
-.surp{background:#2c2733;border:1px solid #574a6b;border-radius:14px;padding:12px;margin-top:12px;display:grid;gap:8px}
 .hero{display:grid;justify-items:center;padding-top:6px}
 #ring{width:min(76vw,300px);height:auto;display:block}
 #ring .shell{fill:none;stroke:#4a5a5e;stroke-width:1.5}
@@ -160,10 +158,6 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
     <button id="backHome" aria-label="Back">←</button>
     <h2 id="comboName"></h2>
     <div class="eq" style="gap:6px"><button id="comboRen" data-i="common.rename">Rename</button><button id="comboDel" data-i="common.delete">Delete</button></div>
-  </div>
-  <div class="surp" id="surpBox" hidden>
-    <div><b data-i="surprise.title">Surprise!</b> <span class="muted" data-i="surprise.text"></span></div>
-    <div class="eq"><button id="surpKeep" class="big" data-i="surprise.keep">Keep it</button><button id="surpAgain" data-i="surprise.another">Another one</button></div>
   </div>
   <section class="hero">
     <svg id="ring" viewBox="0 0 300 300" role="img" aria-label="Handpan"></svg>
@@ -328,23 +322,33 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 
 <!-- ================= JUST PLAY ================= -->
 <style>
-.keep{min-height:96px;font-size:22px;font-weight:700;border-radius:20px;background:var(--acc);color:#1b1208;border-color:var(--acc)}
+.keep{min-height:84px;font-size:21px;font-weight:700;border-radius:20px;background:var(--rec);color:#fff;border-color:var(--rec)}
+.keep.busy{background:var(--s2);color:var(--ink);border-color:var(--line)}
+.jamBpm output{font-size:26px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;flex:1 1 0}
+.jamBpm button{font-size:22px;flex:0 0 64px}
+.jamTempo{display:grid;grid-template-columns:1fr 104px;gap:12px;align-items:start}
 .pulse{width:120px;height:120px;border-radius:50%;margin:6px auto;background:var(--s2);border:3px solid var(--line)}
 .pulse.hit{background:var(--acc)}
 .jamdots{justify-content:center}
 </style>
 <main id="vJam" class="wrap" hidden>
   <section class="panel">
-    <div class="row nw"><button id="jamBack" aria-label="Back">←</button><h2 data-i="justPlay.title" style="flex:1">Just play</h2><button class="i" data-tip="justPlay.tip">i</button></div>
+    <div class="row nw"><button id="jamBack" aria-label="Back">←</button><h2 data-i="justPlay.title" style="flex:1">Jam over a groove</h2><button class="i" data-tip="justPlay.tip">i</button></div>
     <p class="muted" style="margin:0" data-i="justPlay.intro"></p>
-    <div class="field"><label for="jamGroove" data-i="justPlay.groove">Groove to play over</label><select id="jamGroove"></select></div>
-    <div class="muted" id="jamNoGroove" data-i="justPlay.noGroove" hidden></div>
+    <div class="field"><label for="jamSrc" data-i="justPlay.source">Groove</label>
+      <select id="jamSrc"></select><button id="jamShuffle" data-i="justPlay.another">Another surprise</button></div>
+    <div class="jamTempo">
+      <div class="field"><span class="lbl" id="jamBpmLbl" data-i="tempo.bpm">Tempo (BPM)</span>
+        <div class="eq jamBpm"><button id="jamSlower" aria-label="−5 BPM">−</button><output id="jamBpmOut" aria-labelledby="jamBpmLbl"></output><button id="jamFaster" aria-label="+5 BPM">+</button></div>
+        <input type="range" id="jamBpm" min="50" max="180" step="1" aria-labelledby="jamBpmLbl"></div>
+      <div class="field"><label class="lbl" for="jamBeat" data-i="tempo.beatOf">Beat of</label><select id="jamBeat"></select></div>
+    </div>
+    <div class="note" id="jamLockNote" hidden></div>
     <label class="row" style="gap:8px"><input type="checkbox" id="jamClick"><span data-i="tempo.click">Click</span></label>
     <div class="beats jamdots" id="jamBeats"></div>
-    <button id="jamStart" class="big" data-i="justPlay.start" style="min-height:56px">Start</button>
-    <div class="field"><label for="jamLen" data-i="justPlay.keepLength">“Keep that!” saves the last</label><select id="jamLen"></select></div>
-    <button id="jamKeep" class="keep" data-i="justPlay.keep" disabled>Keep that!</button>
-    <div class="muted" id="jamStatus"></div>
+    <button id="jamPlay" class="big" style="min-height:56px"></button>
+    <button id="jamRec" class="keep"></button>
+    <div class="wzStatus" id="jamStatus" aria-live="polite"></div>
   </section>
 </main>
 
@@ -417,6 +421,8 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .pick-li[aria-pressed=true]{border-color:var(--acc);background:#2f2a22}
 .pick-li .muted{font-size:13px}
 .tmList{display:grid;gap:8px}.tmList button{min-height:52px;text-align:left;display:grid;align-content:center;gap:2px;padding:8px 14px}.tmList small{color:var(--mute);font-size:13px;font-weight:400}
+.trimrow{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;font-size:15px;color:var(--mute)}
+.dangerSolid{background:#c4412e;color:#fff;border-color:#c4412e;font-weight:600}
 .danger{color:#ff9b8a;border-color:#7a3d31;background:transparent}
 .more{min-width:44px;padding:0;font-size:20px;line-height:1;letter-spacing:1px;flex:none}
 .tname{flex:1;font-weight:600;overflow-wrap:anywhere;padding:0 4px}
@@ -436,8 +442,6 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 <div class="modal" id="recModal" hidden><div class="box">
   <h2 data-i="recordDialog.title">What are you recording?</h2>
   <div class="tracks" id="rmRoles"></div>
-  <div class="field" id="rmWhereBox"><span class="lbl" data-i="recordDialog.where">Where should it go?</span>
-    <div class="seg" id="rmWhere"><button data-w="cur" aria-pressed="true"></button><button data-w="new" aria-pressed="false" data-i="recordDialog.new">A new combination</button></div></div>
   <div class="eq"><button id="rmCancel" data-i="common.cancel">Cancel</button><button id="rmGo" class="big" data-i="recordDialog.continue">Continue</button></div>
 </div></div>
 
@@ -476,14 +480,28 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <div class="eq"><button id="pickClear" data-i="common.clear">Clear</button><button id="pickDone" class="big" data-i="common.done">Done</button></div>
 </div></div>
 
+<div class="modal" id="trimModal" hidden style="z-index:66"><div class="box">
+  <h2 data-i="trim.title">Your take</h2><p class="muted" data-i="trim.text" style="margin:0;font-size:15px"></p>
+  <canvas id="trimWave" style="width:100%;height:80px;display:block;border-radius:8px;background:var(--s2)"></canvas>
+  <div class="trimrow"><span data-i="trim.start">Start</span><div class="eq"><button id="trSE" data-i="trim.earlier">◀ Earlier</button><button id="trSL" data-i="trim.later">Later ▶</button></div></div>
+  <div class="trimrow"><span data-i="trim.end">End</span><div class="eq"><button id="trEE" data-i="trim.earlier">◀ Earlier</button><button id="trEL" data-i="trim.later">Later ▶</button></div></div>
+  <button id="trListen" class="tog"></button>
+  <div class="eq"><button id="trDiscard" data-i="trim.discard">Discard</button><button id="trSave" class="big" data-i="trim.save">Save take</button></div>
+</div></div>
+<div class="modal" id="cfModal" hidden role="alertdialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cfText" style="z-index:80"><div class="box">
+  <h2 id="cfTitle" style="overflow-wrap:anywhere"></h2><p id="cfText" class="muted" style="margin:0;font-size:15px"></p>
+  <div class="eq"><button id="cfCancel"></button><button id="cfOk" class="dangerSolid"></button></div>
+</div></div>
 <div class="modal" id="trackMenu" hidden><div class="box">
   <h2 id="tmTitle" style="overflow-wrap:anywhere"></h2><div class="row" id="tmMeta"></div>
   <div class="tmList">
+    <button id="tmListen">Listen</button>
     <button id="tmRename" data-i="track.rename">Rename</button>
     <button id="tmLouder"><span data-i="track.louder">Make louder</span><small data-i="track.louderHint"></small></button>
     <button id="tmDup" data-i="track.duplicate">Duplicate</button>
     <button id="tmDownload"><span data-i="track.download">Download</span><small data-i="track.downloadHint"></small></button>
     <button id="tmShare" data-i="track.share">Share</button>
+    <button id="tmExample"><span>Use as example</span><small></small></button>
     <button id="tmDelete" class="danger" data-i="track.delete">Delete track</button>
   </div>
   <div class="eq"><button id="tmClose" data-i="track.close">Close</button></div>
@@ -929,10 +947,8 @@ en:{
 "home.play.hint":"Combine your layers and listen.",
 "home.record.title":"Record something new",
 "home.record.hint":"A groove, a melody, a harmony or both hands.",
-"home.justPlay.title":"Just play",
-"home.justPlay.hint":"Nothing records unless you want it to.",
-"home.surprise.title":"Surprise me",
-"home.surprise.hint":"A random groove and melody that fit.",
+"home.justPlay.title":"Jam over a groove",
+"home.justPlay.hint":"Panloop plays a groove, you play on top.",
 "home.combinations.title":"Your combinations",
 "home.combinations.empty":"No combinations yet.",
 "home.combinations.tip":"A combination is a set of layers that play together, like a song or an exercise. The same layer can be in many combinations.",
@@ -942,15 +958,8 @@ en:{
 "combination.defaultName":"Combination {n}",
 "combination.firstName":"My first combination",
 "combination.jamName":"Jam · {d}",
-"combination.surpriseName":"Surprise · {d}",
-"combination.deleteConfirm":"Delete the combination “{n}”? Your layers stay in My sounds.",
 
 /* surprise */
-"surprise.title":"Surprise!",
-"surprise.text":"A random groove and melody that fit together.",
-"surprise.keep":"Keep it",
-"surprise.another":"Another one",
-"surprise.notEnough":"For a surprise you need at least one groove loop and one melody or harmony with the same tempo and beat.",
 
 /* roles */
 "roles.label":"Role",
@@ -1088,7 +1097,6 @@ en:{
 "classNotes.notesPlaceholder":"What to practise, tips from your teacher…",
 "classNotes.addPhoto":"+ Add photo",
 "classNotes.deletePhoto":"Delete photo",
-"classNotes.deletePhotoConfirm":"Delete this photo?",
 "classNotes.noPhotos":"No photos yet. Add a photo of the whiteboard, for example.",
 
 /* mp3 */
@@ -1118,13 +1126,9 @@ en:{
 "mySounds.listen":"Listen",
 "mySounds.stopListening":"Stop",
 "mySounds.addTo":"Add to combination",
-"mySounds.deleteConfirm":"Delete “{n}”? It will also be removed from every combination. This can't be undone.",
 
 /* recordDialog */
 "recordDialog.title":"What are you recording?",
-"recordDialog.where":"Where should it go?",
-"recordDialog.current":"Add to “{n}”",
-"recordDialog.new":"A new combination",
 "recordDialog.continue":"Continue",
 "recordDialog.ready":"Check the tempo and beat, then press Record.",
 
@@ -1159,7 +1163,6 @@ en:{
 "sheet.moveDown":"Move down",
 "sheet.duplicate":"Duplicate",
 "sheet.deleteBar":"Delete",
-"sheet.deleteBarConfirm":"Delete bar {n}?",
 "sheet.notesToUse":"Notes to use",
 "sheet.box":"Bar {b}, box {n}",
 "sheet.inBox":"In the box",
@@ -1198,19 +1201,10 @@ en:{
 "pdf.nothing":"Add at least one bar first.",
 
 /* justPlay */
-"justPlay.title":"Just play",
-"justPlay.tip":"A relaxed mode: play over a groove without pressure. The app keeps the last couple of minutes in memory, and “Keep that!” saves them as a new layer.",
-"justPlay.intro":"A groove loops and you play freely. Nothing is saved unless you tap “Keep that!”, which saves what you just played.",
-"justPlay.groove":"Groove to play over",
-"justPlay.noGroove":"Record a groove loop first, then come back here.",
-"justPlay.start":"Start",
-"justPlay.stop":"Stop",
-"justPlay.keepLength":"“Keep that!” saves the last",
-"justPlay.keep":"Keep that!",
-"justPlay.status":"Listening · up to {s} ready to keep",
+"justPlay.title":"Jam over a groove",
+"justPlay.tip":"Nothing is saved until you press Record. When you stop, Panloop keeps the part where you played and saves your take together with the groove as a new combination.",
+"justPlay.intro":"Panloop plays a groove: a surprise one, or one of yours. Change the tempo and the beat while it plays until it feels right. When you're ready, press Record and play as long as you like.",
 "justPlay.kept":"Saved to “{n}”",
-"justPlay.seconds":"{n} seconds",
-"justPlay.minutes":"{n} minute(s)",
 "justPlay.trackName":"Jam {t}",
 
 /* handpan */
@@ -1330,7 +1324,7 @@ en:{
 "welcome.melody.playBoth":"Hear them together",
 "welcome.melody.saved":"Saved! Listen to both together.",
 "welcome.where.title":"Where everything is",
-"welcome.where.home":"Play with what you have, record something new, Just play and Surprise me.",
+"welcome.where.home":"Record something new, play with what you have, or jam over a groove.",
 "welcome.where.mySounds":"All your tracks, including class recordings, notes and photos.",
 "welcome.where.settings":"Your handpan, your headphones and delay, and this guide again.",
 "welcome.where.info":"Tap ⓘ on anything to see what it does.",
@@ -1356,8 +1350,54 @@ en:{
 "reset.title":"Start over",
 "reset.text":"Deletes all your recordings, combinations, notes and photos on this phone, and shows the welcome guide again. Your language stays. This can't be undone.",
 "reset.button":"Delete everything and start over",
-"reset.confirm":"Delete everything on this phone and start over? This can't be undone.",
 "welcome.start":"Start",
+/* confirmation dialogs */
+"confirm.track.title":"Delete “{n}”?",
+"confirm.track.text":"It will also be removed from every combination. This can't be undone.",
+"confirm.track.ok":"Delete track",
+"confirm.combination.title":"Delete “{n}”?",
+"confirm.combination.text":"The combination goes away. Its tracks stay in My sounds.",
+"confirm.combination.ok":"Delete combination",
+"confirm.bar.title":"Delete bar {n}?",
+"confirm.bar.text":"This can't be undone.",
+"confirm.bar.ok":"Delete bar",
+"confirm.photo.title":"Delete this photo?",
+"confirm.photo.text":"This can't be undone.",
+"confirm.photo.ok":"Delete photo",
+"confirm.reset.title":"Delete everything?",
+"confirm.reset.text":"All your recordings, combinations, notes and photos on this phone will be deleted, and the welcome guide will start again. This can't be undone.",
+"confirm.reset.ok":"Delete everything",
+/* track actions */
+"track.savedTitle":"Saved: {n}",
+"track.listen":"Listen",
+"track.stopListening":"Stop",
+"track.useExample":"Use as example",
+"track.useExampleHint":"The welcome guide plays it instead of the built-in {role} example.",
+"track.stopExample":"Stop using as example",
+"track.exampleSet":"Now the {role} example in the welcome guide",
+"track.exampleBadge":"Guide example",
+/* jam */
+"justPlay.source":"Groove",
+"justPlay.surprise":"Surprise groove",
+"justPlay.another":"Another surprise",
+"justPlay.ownLocked":"This groove is one of your recordings, so it keeps the tempo and beat it was recorded with.",
+"justPlay.play":"Play groove",
+"justPlay.stopGroove":"Stop groove",
+"justPlay.record":"Record",
+"justPlay.stopRec":"Stop",
+"justPlay.recording":"Recording… {s}",
+"justPlay.grooveName":"Surprise groove · {bpm} BPM",
+/* trim */
+"trim.title":"Your take",
+"trim.text":"Panloop kept the part where you played. Move the start or the end if you like, then save it.",
+"trim.start":"Start",
+"trim.end":"End",
+"trim.earlier":"◀ Earlier",
+"trim.later":"Later ▶",
+"trim.listen":"Listen",
+"trim.stop":"Stop",
+"trim.save":"Save take",
+"trim.discard":"Discard",
 },
 es:{
 /* common */
@@ -1384,10 +1424,8 @@ es:{
 "home.play.hint":"Combiná tus pistas y escuchá.",
 "home.record.title":"Grabar algo nuevo",
 "home.record.hint":"Un groove, una melodía, una armonía o las dos manos.",
-"home.justPlay.title":"Solo tocar",
-"home.justPlay.hint":"No se graba nada salvo que lo quieras.",
-"home.surprise.title":"Sorprendeme",
-"home.surprise.hint":"Un groove y una melodía al azar que encajan.",
+"home.justPlay.title":"Zapar sobre un groove",
+"home.justPlay.hint":"Panloop toca un groove y vos tocás arriba.",
 "home.combinations.title":"Tus combinaciones",
 "home.combinations.empty":"Todavía no hay combinaciones.",
 "home.combinations.tip":"Una combinación es un grupo de pistas que suenan juntas, como una canción o un ejercicio. La misma pista puede estar en muchas combinaciones.",
@@ -1397,15 +1435,8 @@ es:{
 "combination.defaultName":"Combinación {n}",
 "combination.firstName":"Mi primera combinación",
 "combination.jamName":"Zapada · {d}",
-"combination.surpriseName":"Sorpresa · {d}",
-"combination.deleteConfirm":"¿Borrar la combinación “{n}”? Tus pistas quedan en Mis sonidos.",
 
 /* surprise */
-"surprise.title":"¡Sorpresa!",
-"surprise.text":"Un groove y una melodía al azar que encajan.",
-"surprise.keep":"Guardarla",
-"surprise.another":"Otra",
-"surprise.notEnough":"Para una sorpresa necesitás al menos un loop de groove y una melodía o armonía con el mismo tempo y compás.",
 
 /* roles */
 "roles.label":"Función",
@@ -1543,7 +1574,6 @@ es:{
 "classNotes.notesPlaceholder":"Qué practicar, consejos de tu profe…",
 "classNotes.addPhoto":"+ Agregar foto",
 "classNotes.deletePhoto":"Borrar foto",
-"classNotes.deletePhotoConfirm":"¿Borrar esta foto?",
 "classNotes.noPhotos":"Todavía no hay fotos. Agregá, por ejemplo, una foto del pizarrón.",
 
 /* mp3 */
@@ -1573,13 +1603,9 @@ es:{
 "mySounds.listen":"Escuchar",
 "mySounds.stopListening":"Detener",
 "mySounds.addTo":"Agregar a la combinación",
-"mySounds.deleteConfirm":"¿Borrar “{n}”? También se quitará de todas las combinaciones. No se puede deshacer.",
 
 /* recordDialog */
 "recordDialog.title":"¿Qué vas a grabar?",
-"recordDialog.where":"¿Dónde va?",
-"recordDialog.current":"Agregar a “{n}”",
-"recordDialog.new":"Una combinación nueva",
 "recordDialog.continue":"Continuar",
 "recordDialog.ready":"Revisá el tempo y el compás, y tocá Grabar.",
 
@@ -1614,7 +1640,6 @@ es:{
 "sheet.moveDown":"Bajar",
 "sheet.duplicate":"Duplicar",
 "sheet.deleteBar":"Borrar",
-"sheet.deleteBarConfirm":"¿Borrar el compás {n}?",
 "sheet.notesToUse":"Notas a usar",
 "sheet.box":"Compás {b}, casilla {n}",
 "sheet.inBox":"En la casilla",
@@ -1653,19 +1678,10 @@ es:{
 "pdf.nothing":"Primero agregá al menos un compás.",
 
 /* justPlay */
-"justPlay.title":"Solo tocar",
-"justPlay.tip":"Un modo relajado: tocá sobre un groove sin presión. La app guarda en memoria los últimos minutos, y “¡Guardar eso!” los guarda como una pista nueva.",
-"justPlay.intro":"Un groove se repite y vos tocás libremente. No se guarda nada salvo que toques “¡Guardar eso!”, que guarda lo que acabás de tocar.",
-"justPlay.groove":"Groove sobre el que tocar",
-"justPlay.noGroove":"Primero grabá un loop de groove y volvé acá.",
-"justPlay.start":"Empezar",
-"justPlay.stop":"Detener",
-"justPlay.keepLength":"“¡Guardar eso!” guarda los últimos",
-"justPlay.keep":"¡Guardar eso!",
-"justPlay.status":"Escuchando · hasta {s} listos para guardar",
+"justPlay.title":"Zapar sobre un groove",
+"justPlay.tip":"No se guarda nada hasta que tocás Grabar. Cuando parás, Panloop se queda con la parte en la que tocaste y guarda tu toma junto con el groove como una combinación nueva.",
+"justPlay.intro":"Panloop toca un groove: uno sorpresa o uno tuyo. Cambiá el tempo y el compás mientras suena, hasta que te guste. Cuando quieras, tocá Grabar y tocá todo lo que quieras.",
 "justPlay.kept":"Guardado en “{n}”",
-"justPlay.seconds":"{n} segundos",
-"justPlay.minutes":"{n} minuto(s)",
 "justPlay.trackName":"Zapada {t}",
 
 /* handpan */
@@ -1785,7 +1801,7 @@ es:{
 "welcome.melody.playBoth":"Escucharlos juntos",
 "welcome.melody.saved":"¡Guardada! Escuchá los dos juntos.",
 "welcome.where.title":"Dónde está cada cosa",
-"welcome.where.home":"Jugá con lo que tenés, grabá algo nuevo, Solo tocar y Sorprendeme.",
+"welcome.where.home":"Grabá algo nuevo, jugá con lo que tenés o zapá sobre un groove.",
 "welcome.where.mySounds":"Todas tus pistas, incluidas las grabaciones de clase, notas y fotos.",
 "welcome.where.settings":"Tu handpan, tus auriculares y el retraso, y esta guía de nuevo.",
 "welcome.where.info":"Tocá ⓘ en cualquier cosa para ver qué hace.",
@@ -1811,8 +1827,54 @@ es:{
 "reset.title":"Empezar de cero",
 "reset.text":"Borra todas tus grabaciones, combinaciones, notas y fotos de este celular, y vuelve a mostrar la guía de bienvenida. El idioma se mantiene. No se puede deshacer.",
 "reset.button":"Borrar todo y empezar de cero",
-"reset.confirm":"¿Borrar todo de este celular y empezar de cero? No se puede deshacer.",
 "welcome.start":"Empezar",
+/* confirmation dialogs */
+"confirm.track.title":"¿Borrar “{n}”?",
+"confirm.track.text":"También se va a quitar de todas las combinaciones. No se puede deshacer.",
+"confirm.track.ok":"Borrar pista",
+"confirm.combination.title":"¿Borrar “{n}”?",
+"confirm.combination.text":"Se borra la combinación. Sus pistas quedan en Mis sonidos.",
+"confirm.combination.ok":"Borrar combinación",
+"confirm.bar.title":"¿Borrar el compás {n}?",
+"confirm.bar.text":"No se puede deshacer.",
+"confirm.bar.ok":"Borrar compás",
+"confirm.photo.title":"¿Borrar esta foto?",
+"confirm.photo.text":"No se puede deshacer.",
+"confirm.photo.ok":"Borrar foto",
+"confirm.reset.title":"¿Borrar todo?",
+"confirm.reset.text":"Se van a borrar todas tus grabaciones, combinaciones, notas y fotos de este celular, y la guía de bienvenida va a empezar de nuevo. No se puede deshacer.",
+"confirm.reset.ok":"Borrar todo",
+/* track actions */
+"track.savedTitle":"Guardado: {n}",
+"track.listen":"Escuchar",
+"track.stopListening":"Detener",
+"track.useExample":"Usar como ejemplo",
+"track.useExampleHint":"La guía de bienvenida la reproduce en lugar del ejemplo de {role} que trae la app.",
+"track.stopExample":"Dejar de usar como ejemplo",
+"track.exampleSet":"Ahora es el ejemplo de {role} en la guía de bienvenida",
+"track.exampleBadge":"Ejemplo de la guía",
+/* jam */
+"justPlay.source":"Groove",
+"justPlay.surprise":"Groove sorpresa",
+"justPlay.another":"Otra sorpresa",
+"justPlay.ownLocked":"Este groove es una grabación tuya, así que mantiene el tempo y el compás con que lo grabaste.",
+"justPlay.play":"Reproducir groove",
+"justPlay.stopGroove":"Detener groove",
+"justPlay.record":"Grabar",
+"justPlay.stopRec":"Detener",
+"justPlay.recording":"Grabando… {s}",
+"justPlay.grooveName":"Groove sorpresa · {bpm} BPM",
+/* trim */
+"trim.title":"Tu toma",
+"trim.text":"Panloop se quedó con la parte en la que tocaste. Mové el inicio o el final si querés y guardala.",
+"trim.start":"Inicio",
+"trim.end":"Final",
+"trim.earlier":"◀ Antes",
+"trim.later":"Después ▶",
+"trim.listen":"Escuchar",
+"trim.stop":"Detener",
+"trim.save":"Guardar toma",
+"trim.discard":"Descartar",
 }};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1953,7 +2015,8 @@ async function finishRec(){
     if(st==null){tp.state='idle';keepAwake(false);renderTransport();return}
     const s0=Math.round(st*sr);seg=seg.slice(s0,s0+Math.round(r.L*sr));const P2=r.P+st;
     const n=seg.length,shift=Math.round((((P2%r.L)+r.L)%r.L)*sr)%n;if(shift){const o=new Float32Array(n);for(let i=0;i<n;i++)o[(i+shift)%n]=seg[i];seg=o}}
-  await newLayerFromAudio(seg,{role:studio.role,kind:r.kind,bpm:combo.bpm,beat:combo.beat,bars:combo.bars},r.kind==='loop'?0:r.P);
+  const nl=await newLayerFromAudio(seg,{role:studio.role,kind:r.kind,bpm:combo.bpm,beat:combo.beat,bars:combo.bars},r.kind==='loop'?0:r.P);
+  if($('#wiz').hidden)openTrackMenu(nl,true);
   tp.state='idle';keepAwake(false);renderTransport()}
 
 function startWatch(){
@@ -1989,7 +2052,7 @@ async function openMic(){
   listMics();$('#meterBox').hidden=false;$('#micRow').hidden=false;requestAnimationFrame(meterLoop);
   return true}
 function closeMic(force){
-  if(!force&&(tp.state==='rec'||tp.state==='saving'||jam.on))return;
+  if(!force&&(tp.state==='rec'||tp.state==='saving'||(typeof JAM!=='undefined'&&JAM.rec)))return;
   try{mic.stream&&mic.stream.getTracks().forEach(x=>x.stop())}catch(e){}
   try{mic.src&&mic.src.disconnect();mic.node&&mic.node.disconnect();mic.zero&&mic.zero.disconnect()}catch(e){}
   mic.stream=mic.src=mic.node=null;mic.cap=false;mic.keep=0;$('#meterBox').hidden=true;$('#micRow').hidden=true}
@@ -2024,7 +2087,8 @@ function wave(cv,b,role){
   let mx=.0001;const pk=[];for(let c=0;c<cols;c++){let m=0;for(let i=c*step,e=Math.min(d.length,i+step);i<e;i+=4){const a=Math.abs(d[i]);if(a>m)m=a}pk.push(m);if(m>mx)mx=m}
   g.fillStyle={groove:'#d8914f',melody:'#82bdb5',harmony:'#b69ae0',both:'#e0c25a',ref:'#8a8f8c'}[role]||'#82bdb5';
   pk.forEach((m,c)=>{const v=Math.max(1,m/mx*h*.9);g.fillRect(c*2,(h-v)/2,1.4,v)})}
-const srcBadge=l=>l.src==='class'?`<span class="badge cls">${esc(t('tracks.fromClass'))}</span>`:l.src==='demo'?`<span class="badge demo">${esc(t('demo.badge'))}</span>`:'';
+const exBadge=l=>settings.examples&&settings.examples[l.role]===l.id?`<span class="badge cls">${esc(t('track.exampleBadge'))}</span>`:'';
+const srcBadge=l=>exBadge(l)+(l.src==='class'?`<span class="badge cls">${esc(t('tracks.fromClass'))}</span>`:l.src==='demo'?`<span class="badge demo">${esc(t('demo.badge'))}</span>`:'');
 const roleBadge=r=>`<span class="badge r-${r}">${esc(roleName(r))}</span>`;
 const layerMeta=l=>t('tracks.meta',{kind:t(l.kind==='loop'?'types.loop':'types.take'),bpm:l.bpm,b:l.beat,s:fmt0(l.dur)});
 
@@ -2075,22 +2139,16 @@ $('#comboList').addEventListener('click',e=>{const b=e.target.closest('[data-id]
 $('#hPlay').addEventListener('click',()=>{combo=newCombo(t('combination.defaultName',{n:combos.length+1}));openStudio();openAdd()});
 $('#hRec').addEventListener('click',()=>openRecModal());
 $('#hJam').addEventListener('click',()=>showView('jam'));
-$('#hSurp').addEventListener('click',()=>surprise());
 
 /* ================= record modal ================= */
-let rm={role:'groove',where:'cur'};
-function lastCombo(){return combos.find(x=>x.id===LS.get('current',''))}
+let rm={role:'groove'};
 function openRecModal(){
-  const cur=lastCombo();rm.where=cur?'cur':'new';
   $('#rmRoles').innerHTML=ROLES.map(r=>`<button class="rolebtn" data-r="${r}" aria-pressed="${r===rm.role}"><span>${roleBadge(r)}</span>${t(roleKey[r]+'.description')?`<small>${esc(t(roleKey[r]+'.description'))}</small>`:''}</button>`).join('');
-  const cb=$('#rmWhere [data-w=cur]');cb.hidden=!cur;if(cur)cb.textContent=t('recordDialog.current',{n:cur.name});
-  $$('#rmWhere button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===rm.where));
   $('#recModal').hidden=false}
 $('#rmRoles').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;rm.role=b.dataset.r;$$('#rmRoles button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-$('#rmWhere').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;rm.where=b.dataset.w;$$('#rmWhere button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('#rmCancel').addEventListener('click',()=>$('#recModal').hidden=true);
-$('#rmGo').addEventListener('click',()=>{$('#recModal').hidden=true;const cur=lastCombo();
-  const c=rm.where==='cur'&&cur?cur:newCombo(t('combination.defaultName',{n:combos.length+1}));
+$('#rmGo').addEventListener('click',()=>{$('#recModal').hidden=true;
+  const c=newCombo(t('combination.defaultName',{n:combos.length+1}));
   studio.role=rm.role;studio.kind=(rm.role==='groove'||rm.role==='both')?'loop':'take';
   openStudio(c);if(!c.items.length)$('#cardTempo').open=true;toast(t('recordDialog.ready'))});
 
@@ -2098,7 +2156,6 @@ $('#rmGo').addEventListener('click',()=>{$('#recModal').hidden=true;const cur=la
 function renderStudio(){
   if(!combo)return;
   $('#comboName').textContent=combo.name;
-  $('#surpBox').hidden=!(combo.surprise&&combo.temp);
   $('#comboDel').hidden=combo.temp;
   renderNextRec();renderStudioSettings();renderItems();renderRef();renderPractice();renderCSheet();
   classUI($('#comboClass'),combo,()=>{if(combo.temp)persistCombo();else saveCombo()});
@@ -2110,11 +2167,9 @@ $('#roleSeg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');
 $('#kindSeg').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;studio.kind=b.dataset.k;renderNextRec();renderRing();renderTransport()});
 $('#backHome').addEventListener('click',()=>showView('home'));
 $('#comboRen').addEventListener('click',()=>{const n=prompt(t('common.newNamePrompt'),combo.name);if(n==null||!n.trim())return;combo.name=n.trim().slice(0,60);if(combo.temp)persistCombo();else saveCombo();renderStudio()});
-$('#comboDel').addEventListener('click',async()=>{if(!confirm(t('combination.deleteConfirm',{n:combo.name})))return;if(tp.state!=='idle')await stopPressed();
+$('#comboDel').addEventListener('click',async()=>{if(!await confirmDelete('combination',{n:combo.name}))return;if(tp.state!=='idle')await stopPressed();
   if(combo.ref)DB.del('audio',combo.ref.id).catch(()=>{});for(const p of combo.photos||[])DB.del('audio',p).catch(()=>{});
   await DB.del('combos',combo.id).catch(()=>{});combos=combos.filter(c=>c!==combo);combo=null;showView('home')});
-$('#surpKeep').addEventListener('click',()=>{persistCombo();renderStudio();toast(t('common.saved'))});
-$('#surpAgain').addEventListener('click',()=>surprise());
 
 $('#beatOf').innerHTML=opts([2,3,4,5,6,7,8,9,10,11,12]);
 $('#bars').innerHTML=opts([1,2,4,8,16]);
@@ -2221,7 +2276,7 @@ $('#libList').addEventListener('click',async e=>{const el=e.target.closest('[dat
   if(a==='sheet')openLayer(l);
   if(a==='menu')openTrackMenu(l);
   if(a==='add'){combo.items.push({id:l.id,vol:1,muted:false,offset:0});saveCombo();toast(t('common.saved'));renderLibrary()}
-  if(a==='del'){if(!confirm(t('mySounds.deleteConfirm',{n:l.name})))return;deleteLayer(l)}});
+  if(a==='del'){if(!await confirmDelete('track',{n:l.name}))return;deleteLayer(l)}});
 async function startPreview(l){stopPreview();const c=AC();const b=await loadBuf(l.id);if(!b)return;const s=c.createBufferSource();s.buffer=b;s.loop=l.kind==='loop';s.connect(out(c));s.start();if(s.loop)s.stop(c.currentTime+b.duration*2);
   s.onended=()=>{if(prev.src===s){prev={src:null,id:null};if(view==='library')renderLibrary()}};prev={src:s,id:l.id}}
 function stopPreview(){if(prev.src){try{prev.src.onended=null;prev.src.stop()}catch(e){}}prev={src:null,id:null}}
@@ -2395,7 +2450,7 @@ function classUI(el,obj,onSave){
   el.querySelector('.cphoto').addEventListener('change',async e=>{for(const f of [...e.target.files]){const blob=await shrink(f);const id=uid();await DB.put('audio',{id,blob});obj.photos.push(id)}onSave();classUI(el,obj,onSave)});
   el.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',async()=>{pv={el,obj,onSave,id:b.dataset.ph};$('#pvImg').src=await photoURL(b.dataset.ph);$('#photoView').hidden=false}))}
 $('#pvClose').addEventListener('click',()=>{$('#photoView').hidden=true});
-$('#pvDel').addEventListener('click',()=>{if(!pv||!confirm(t('classNotes.deletePhotoConfirm')))return;pv.obj.photos=pv.obj.photos.filter(x=>x!==pv.id);DB.del('audio',pv.id).catch(()=>{});pv.onSave();classUI(pv.el,pv.obj,pv.onSave);$('#photoView').hidden=true});
+$('#pvDel').addEventListener('click',async()=>{if(!pv||!await confirmDelete('photo'))return;pv.obj.photos=pv.obj.photos.filter(x=>x!==pv.id);DB.del('audio',pv.id).catch(()=>{});pv.onSave();classUI(pv.el,pv.obj,pv.onSave);$('#photoView').hidden=true});
 
 /* ================= layer modal ================= */
 let lmLayer=null;
@@ -2447,14 +2502,14 @@ function renderEditor(){
   const kp=$('#edKeep');if(kp)kp.onclick=()=>{for(const b of sh.bars)b.main=(b.try||[]).map(x=>[...x]);ed.trying=false;ed.check=null;saveLayer(l);renderEditor()}}
 $('#lmSheet').addEventListener('change',e=>{const el=e.target;const sb=el.closest('.sb');if(!sb||!ed)return;const b=ed.sheet.bars[+sb.dataset.bi];
   if(el.dataset.act==='n')resizeBar(b,+el.value);if(el.dataset.act==='rep')b.rep=+el.value;saveLayer(ed.layer);renderEditor()});
-$('#lmSheet').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||!ed||el.tagName==='SELECT')return;const sb=el.closest('.sb');if(!sb)return;
+$('#lmSheet').addEventListener('click',async e=>{const el=e.target.closest('[data-act]');if(!el||!ed||el.tagName==='SELECT')return;const sb=el.closest('.sb');if(!sb)return;
   const bars=ed.sheet.bars,bi=+sb.dataset.bi,a=el.dataset.act;
   if(a==='cell')return openPick(bi,+el.dataset.ci,ed.trying?'try':'cell');
   if(a==='use'){if(!ed.trying)openPick(bi,0,'use');return}
   if(a==='up'&&bi>0)[bars[bi-1],bars[bi]]=[bars[bi],bars[bi-1]];
   if(a==='down'&&bi<bars.length-1)[bars[bi+1],bars[bi]]=[bars[bi],bars[bi+1]];
   if(a==='dup'){const c=JSON.parse(JSON.stringify(bars[bi]));c.id=uid();bars.splice(bi+1,0,c)}
-  if(a==='del'){if(!confirm(t('sheet.deleteBarConfirm',{n:bi+1})))return;bars.splice(bi,1)}
+  if(a==='del'){if(!await confirmDelete('bar',{n:bi+1}))return;bars.splice(bi,1)}
   saveLayer(ed.layer);renderEditor()});
 
 /* picker */
@@ -2640,50 +2695,6 @@ function renderTransport(){
 $('#playBtn').addEventListener('click',play);
 $('#recBtn').addEventListener('click',record);
 
-/* ================= just play ================= */
-const jam={on:false,src:null,T0:0,L:0,layer:null,comboId:null,clk:0,ui:0};
-$('#jamLen').innerHTML=[30,60,120].map(s=>`<option value="${s}"${s===60?' selected':''}>${esc(s<60?t('justPlay.seconds',{n:s}):t('justPlay.minutes',{n:s/60}))}</option>`).join('');
-function grooveLoops(){return layers.filter(l=>l.kind==='loop'&&(l.role==='groove'||l.role==='both')).sort((a,b)=>b.created-a.created)}
-function renderJam(){
-  const g=grooveLoops();const cur=$('#jamGroove').value;
-  $('#jamGroove').innerHTML=g.map(l=>`<option value="${esc(l.id)}">${esc(l.name)} · ${l.bpm} BPM · ${esc(t('tempo.beatOf'))} ${l.beat}</option>`).join('');if(cur)$('#jamGroove').value=cur;
-  $('#jamNoGroove').hidden=g.length>0;$('#jamStart').disabled=!g.length;
-  $('#jamStart').textContent=jam.on?t('justPlay.stop'):t('justPlay.start');$('#jamKeep').disabled=!jam.on;$('#jamGroove').disabled=jam.on;
-  const l=L($('#jamGroove').value);if(l){let bh='';const nb=Math.min(32,l.beat*(l.bars||1));for(let b=0;b<nb;b+=l.beat){bh+='<span>';for(let i=b;i<Math.min(nb,b+l.beat);i++)bh+=`<i data-b="${i}"${i%l.beat===0?' class="dn"':''}></i>`;bh+='</span>'}$('#jamBeats').innerHTML=bh}}
-$('#jamGroove').addEventListener('change',renderJam);
-$('#jamBack').addEventListener('click',()=>showView('home'));
-$('#jamStart').addEventListener('click',async()=>{if(jam.on){jamStop();return}
-  const l=L($('#jamGroove').value);if(!l)return;const c=AC();if(!await openMic())return;const b=await loadBuf(l.id);if(!b)return;
-  mic.keep=130;mic.batches=[];mic.cap=true;
-  const s=c.createBufferSource();s.buffer=b;s.loop=true;s.connect(c.destination);const T0=c.currentTime+.15;s.start(T0);
-  Object.assign(jam,{on:true,src:s,T0,L:b.duration,layer:l,comboId:null});
-  const sp=60/l.bpm;let k=0;jam.clk=setInterval(()=>{while(T0+k*sp<c.currentTime+.25){if($('#jamClick').checked)blip(c,T0+k*sp,k%l.beat===0,.5);k++}},30);
-  jam.ui=setInterval(()=>{const now=c.currentTime,av=Math.min(+$('#jamLen').value,Math.max(0,now-T0));$('#jamStatus').textContent=t('justPlay.status',{s:fmt0(av)});
-    const nb=Math.min(32,l.beat*(l.bars||1)),bt=Math.floor(((now-T0)%b.duration+b.duration)%b.duration/sp)%nb;
-    $$('#jamBeats i').forEach(e=>e.classList.toggle('on',+e.dataset.b===bt))},60);
-  keepAwake(true);renderJam()});
-function jamStop(){if(!jam.on)return;try{jam.src.stop()}catch(e){}clearInterval(jam.clk);clearInterval(jam.ui);jam.on=false;mic.cap=false;mic.keep=0;mic.batches=[];closeMic();keepAwake(false);$('#jamStatus').textContent='';if(view==='jam')renderJam()}
-$('#jamKeep').addEventListener('click',async()=>{
-  if(!jam.on)return;const c=ctx,now=c.currentTime,len=Math.min(+$('#jamLen').value,now-jam.T0);if(len<1){toast(t('common.tooShort'));return}
-  const a=now-len,seg=extract(a,now),lat=curLat(),g=jam.layer;
-  const posStart=a-lat-jam.T0,off=((posStart%jam.L)+jam.L)%jam.L;
-  let jc=combos.find(x=>x.id===jam.comboId);
-  if(!jc){jc=newCombo(t('combination.jamName',{d:today()+' '+nowHM()}));Object.assign(jc,{bpm:g.bpm,beat:g.beat,bars:g.bars||2,items:[{id:g.id,vol:1,muted:false,offset:0}]});persistCombo(jc);jam.comboId=jc.id}
-  const prevCombo=combo;combo=null;
-  const nl=await newLayerFromAudio(seg,{role:'melody',kind:'take',bpm:g.bpm,beat:g.beat,bars:g.bars||2},0,t('justPlay.trackName',{t:nowHM()}),false);
-  combo=prevCombo;jc.items.push({id:nl.id,vol:1,muted:false,offset:+off.toFixed(3)});persistCombo(jc);toast(t('justPlay.kept',{n:jc.name}))});
-
-/* ================= surprise ================= */
-const pickR=a=>a[Math.floor(Math.random()*a.length)];
-function surprise(){
-  const grooves=layers.filter(l=>l.kind==='loop'&&l.role==='groove'),tops=layers.filter(l=>['melody','harmony','both'].includes(l.role));
-  const pairs=[];for(const g of grooves){const m=tops.filter(x=>x.bpm===g.bpm&&x.beat===g.beat&&x.id!==g.id);if(m.length)pairs.push([g,m])}
-  if(!pairs.length){toast(t('surprise.notEnough'));return}
-  const [g,ms]=pickR(pairs),chosen=[pickR(ms)];const h=ms.filter(x=>x.role==='harmony'&&!chosen.includes(x));if(h.length&&Math.random()<.5)chosen.push(pickR(h));
-  const c=newCombo(t('combination.surpriseName',{d:today()}));c.surprise=true;Object.assign(c,{bpm:g.bpm,beat:g.beat,bars:g.bars||2,items:[g,...chosen].map(l=>({id:l.id,vol:1,muted:false,offset:0}))});
-  if(tp.state!=='idle')stopPressed();
-  openStudio(c).then(()=>play())}
-
 /* ================= language + start ================= */
 function applyLang(){
   document.documentElement.lang=lang;
@@ -2758,26 +2769,28 @@ const DEMO={bpm:96,beat:4,
   both:[[['D'],['h:slap','4'],['D'],['h:slap','6']],[['D'],['h:slap','5'],['D','3'],['h:tak']]],
   melody:[[[],['4'],[],['6']],[[],['5'],['3'],[]],[['4'],['6'],['8'],[]],[[],['7'],[],['5']]]};
 const DFREQ={D:146.83,1:220,2:233.08,3:261.63,4:293.66,5:329.63,6:349.23,7:392,8:440,9:466.16,10:523.25};
-async function synthBars(bars,bpm,loop){
-  const sr=44100,spbD=60/bpm,dur=bars.length*bars[0].length*spbD,len=Math.ceil((loop?dur*2:dur+3)*sr);
-  const oc=new OfflineAudioContext(1,len,sr),out=oc.createGain();out.gain.value=.32;out.connect(oc.destination);
-  const nb=oc.createBuffer(1,sr*.3,sr),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+// A synthesised handpan voice for any audio context: tones for the ding and notes, filtered noise for slaps and taks.
+function hpVoice(c,out){
+  const sr=c.sampleRate,nb=c.createBuffer(1,Math.round(sr*.3),sr),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
   const env=(g,t,a,d)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d)};
   const tone=(t,f,v,ding)=>{for(const [m,a,d] of [[1,1,ding?3.6:2.6],[2,.42,ding?1.6:1.1],[3,.16,.55],[1.003,.28,ding?3:2.2],[5.1,.05,.07]]){
-      const o=oc.createOscillator(),g=oc.createGain();o.frequency.value=f*m;o.connect(g).connect(out);env(g,t,a*v,d);o.start(t);o.stop(t+d+.05)}};
-  const hit=(t,kind)=>{const s=oc.createBufferSource();s.buffer=nb;const bp=oc.createBiquadFilter();bp.type='bandpass';bp.frequency.value=kind==='slap'?2200:900;bp.Q.value=kind==='slap'?.9:1.6;
-      const g=oc.createGain();s.connect(bp).connect(g).connect(out);env(g,t,kind==='slap'?6:5,kind==='slap'?.12:.18);s.start(t);s.stop(t+.25);
-      if(kind==='tak'){const o=oc.createOscillator(),g2=oc.createGain();o.frequency.value=110;o.connect(g2).connect(out);env(g2,t,1,.15);o.start(t);o.stop(t+.2)}};
-  for(const pass of loop?[0,dur]:[0])bars.forEach((b,bi)=>b.forEach((toks,ci)=>{const t=pass+(bi*b.length+ci)*spbD+.0005;
-    for(const x of toks){if(x==='h:slap')hit(t,'slap');else if(x==='h:tak')hit(t,'tak');else if(DFREQ[x])tone(t,DFREQ[x],x==='D'?1:.85,x==='D')}}));
+      const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*m;o.connect(g).connect(out);env(g,t,a*v,d);o.start(t);o.stop(t+d+.05)}};
+  const hit=(t,kind)=>{const s=c.createBufferSource();s.buffer=nb;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=kind==='slap'?2200:900;bp.Q.value=kind==='slap'?.9:1.6;
+      const g=c.createGain();s.connect(bp).connect(g).connect(out);env(g,t,kind==='slap'?6:5,kind==='slap'?.12:.18);s.start(t);s.stop(t+.25);
+      if(kind==='tak'){const o=c.createOscillator(),g2=c.createGain();o.frequency.value=110;o.connect(g2).connect(out);env(g2,t,1,.15);o.start(t);o.stop(t+.2)}};
+  return{play(t,x,v){if(x==='h:slap')hit(t,'slap');else if(x==='h:tak')hit(t,'tak');else if(DFREQ[x])tone(t,DFREQ[x],(v||1)*(x==='D'?1:.85),x==='D')}}}
+async function synthBars(bars,bpm,loop){
+  const sr=44100,spbD=60/bpm,dur=bars.length*bars[0].length*spbD,len=Math.ceil((loop?dur*2:dur+3)*sr);
+  const oc=new OfflineAudioContext(1,len,sr),out=oc.createGain();out.gain.value=.32;out.connect(oc.destination);const v=hpVoice(oc,out);
+  for(const pass of loop?[0,dur]:[0])bars.forEach((b,bi)=>b.forEach((toks,ci)=>{const t=pass+(bi*b.length+ci)*spbD+.0005;for(const x of toks)v.play(t,x)}));
   const buf=await oc.startRendering();const d=buf.getChannelData(0);
   const n=Math.round(dur*sr),f=loop?d.slice(n,2*n):d.slice(0,Math.round((dur+2.5)*sr));
   return{f,sr,dur:f.length/sr}}
 const toSheet=bars=>({notes:8,bars:bars.map(b=>({id:uid(),n:b.length,main:b.map(x=>[...x]),top:b.map(()=>[]),use:[],rep:1}))});
-async function saveDemoLayer(id,f,sr,meta){
+async function saveDemoLayer(id,f,sr,meta,src){
   const i16=new Int16Array(f.length);for(let i=0;i<f.length;i++){const v=Math.max(-1,Math.min(1,f[i]));i16[i]=v<0?v*32768:v*32767}
   await DB.put('audio',{id,pcm:i16.buffer,sr});bufs.delete(id);
-  const l=Object.assign({id,created:Date.now(),notes:'',photos:[],src:'demo'},meta);
+  const l=Object.assign({id,created:Date.now(),notes:'',photos:[],src:src||'demo'},meta);
   layers=layers.filter(x=>x.id!==id);layers.push(l);await saveLayer(l);return l}
 async function makeDemo(){
   try{
@@ -2802,8 +2815,10 @@ async function wpPlay(key,ids,loopTimes){
   const my=key;setTimeout(()=>{if(wp.id===my)wpStop()},maxEnd*1000+200)}
 
 const exBufs={};
+const exId=(r,fallback)=>{const id=settings.examples&&settings.examples[r];return id&&L(id)?id:fallback};
 async function wpPlayEx(r){
   const key='ex-'+r;if(wp.id===key){wpStop();return}wpStop();const c=AC();
+  const own=exId(r,null);if(own){const l=L(own);wp.id=null;return wpPlay(key,[own],l.kind==='loop'?2:1)}
   if(!exBufs[r]){const loop=r==='groove'||r==='both';const o=await synthBars(DEMO[r],DEMO.bpm,loop);const b=c.createBuffer(1,o.f.length,o.sr);b.copyToChannel(o.f,0);exBufs[r]={b,loop}}
   const {b,loop}=exBufs[r],s=c.createBufferSource();s.buffer=b;s.connect(out(c));const T0=c.currentTime+.05;
   const dur=loop?b.duration*2:b.duration;if(loop)s.loop=true;s.start(T0);s.stop(T0+dur);wp.nodes.push(s);wp.id=key;
@@ -2867,7 +2882,8 @@ $('#wzBody').addEventListener('click',async e=>{
   const pb=e.target.closest('.wzPlay');
   if(pb){const k=pb.dataset.k;
     if(k.startsWith('ex-'))return wpPlayEx(k.slice(3));
-    if(k==='g')return wpPlay('g',['demo-groove'],3);if(k==='m')return wpPlay('m',['demo-melody'],1);if(k==='gm')return wpPlay('gm',['demo-groove','demo-melody'],2);
+    if(k==='g')return wpPlay('g',[exId('groove','demo-groove')],3);if(k==='m')return wpPlay('m',[exId('melody','demo-melody')],1);
+    if(k==='gm'){let g=exId('groove','demo-groove'),m=exId('melody','demo-melody');const lg=L(g),lm=L(m);if(!lg||!lm||lg.bpm!==lm.bpm||lg.beat!==lm.beat){g='demo-groove';m='demo-melody'}return wpPlay('gm',[g,m],2)}
     if(k==='mine'){const g=wzNewest('groove');return g&&wpPlay('mine',[g.id],3)}
     if(k==='both'){const g=wzNewest('groove'),m=wzNewest('melody');if(!g||!m)return;wpStop();combo=WZ.combo;
       if(tp.state==='play'){stopPressed();pb.setAttribute('aria-pressed','false');return}
@@ -2957,11 +2973,32 @@ function lpDone(ok){lpStopPlay();$('#lpModal').hidden=true;const r=lp.resolve;lp
 $('#lpUse').addEventListener('click',()=>lpDone(true));
 $('#lpDiscard').addEventListener('click',()=>lpDone(false));
 
+/* ================= confirmation dialog for destructive actions ================= */
+function askConfirm({title,text,ok}){return new Promise(res=>{
+  $('#cfTitle').textContent=title;$('#cfText').textContent=text||'';$('#cfText').hidden=!text;$('#cfOk').textContent=ok;$('#cfCancel').textContent=t('common.cancel');
+  const kd=e=>{if(e.key==='Escape')done(false)};
+  const done=v=>{$('#cfModal').hidden=true;$('#cfOk').onclick=$('#cfCancel').onclick=null;document.removeEventListener('keydown',kd);res(v)};
+  $('#cfOk').onclick=()=>done(true);$('#cfCancel').onclick=()=>done(false);document.addEventListener('keydown',kd);
+  $('#cfModal').hidden=false;setTimeout(()=>$('#cfCancel').focus(),30)})}
+const confirmDelete=(kind,v)=>askConfirm({title:t('confirm.'+kind+'.title',v),text:t('confirm.'+kind+'.text',v),ok:t('confirm.'+kind+'.ok',v)});
+
 /* ================= track actions: rename, louder, duplicate, download, share, delete ================= */
 let tm=null;
 function refreshTrackViews(){if(view==='library')renderLibrary();if(view==='studio'){renderItems();renderCSheet()}}
-function openTrackMenu(l){if(!l)return;tm=l;$('#tmTitle').textContent=l.name;$('#tmMeta').innerHTML=roleBadge(l.role)+srcBadge(l)+`<span class="muted">${esc(layerMeta(l))}</span>`;$('#trackMenu').hidden=false}
-const closeTrackMenu=()=>{$('#trackMenu').hidden=true};
+function openTrackMenu(l,saved){if(!l)return;tm=l;tmStopListen();$('#tmTitle').textContent=saved?t('track.savedTitle',{n:l.name}):l.name;
+  $('#tmClose').textContent=saved?t('common.done'):t('track.close');
+  const ex=settings.examples&&settings.examples[l.role]===l.id;
+  $('#tmExample').querySelector('span').textContent=ex?t('track.stopExample'):t('track.useExample');
+  $('#tmExample').querySelector('small').textContent=ex?'':t('track.useExampleHint',{role:roleName(l.role).toLowerCase()});
+  $('#tmListen').textContent=t('track.listen');$('#tmMeta').innerHTML=roleBadge(l.role)+srcBadge(l)+`<span class="muted">${esc(layerMeta(l))}</span>`;$('#trackMenu').hidden=false}
+const closeTrackMenu=()=>{tmStopListen();$('#trackMenu').hidden=true};
+let tmSrc=null;function tmStopListen(){if(tmSrc){try{tmSrc.stop()}catch(e){}tmSrc=null;$('#tmListen').textContent=t('track.listen')}}
+$('#tmListen').addEventListener('click',async()=>{if(tmSrc){tmStopListen();return}const c=AC(),b=await loadBuf(tm.id);if(!b)return;const s=c.createBufferSource();s.buffer=b;s.loop=tm.kind==='loop';s.connect(out(c));s.start();if(s.loop)s.stop(c.currentTime+b.duration*2);
+  s.onended=()=>{if(tmSrc===s){tmSrc=null;$('#tmListen').textContent=t('track.listen')}};tmSrc=s;$('#tmListen').textContent=t('track.stopListening')});
+/* use as example: the welcome guide plays your recording instead of the built-in one */
+$('#tmExample').addEventListener('click',()=>{const l=tm;settings.examples=settings.examples||{};
+  if(settings.examples[l.role]===l.id)delete settings.examples[l.role];else{settings.examples[l.role]=l.id;toast(t('track.exampleSet',{role:roleName(l.role).toLowerCase()}))}
+  saveSettings();if(typeof exBufs!=='undefined')delete exBufs[l.role];closeTrackMenu();refreshTrackViews()});
 $('#tmClose').addEventListener('click',closeTrackMenu);
 $('#trackMenu').addEventListener('click',e=>{if(e.target.id==='trackMenu')closeTrackMenu()});
 
@@ -3002,20 +3039,164 @@ $('#tmDownload').addEventListener('click',async()=>{const l=tm;closeTrackMenu();
 $('#tmShare').addEventListener('click',async()=>{const l=tm;closeTrackMenu();shareFile(await trackFile(l))});
 
 /* delete */
-function deleteLayer(l){stopPreview();layers=layers.filter(x=>x!==l);DB.del('layers',l.id).catch(()=>{});DB.del('audio',l.id).catch(()=>{});bufs.delete(l.id);
+function deleteLayer(l){stopPreview();if(settings.examples)for(const r in settings.examples)if(settings.examples[r]===l.id){delete settings.examples[r];saveSettings()}layers=layers.filter(x=>x!==l);DB.del('layers',l.id).catch(()=>{});DB.del('audio',l.id).catch(()=>{});bufs.delete(l.id);
   for(const p of l.photos||[])DB.del('audio',p).catch(()=>{});
   for(const c of [...combos,...(combo&&combo.temp?[combo]:[])]){const n=c.items.length;c.items=c.items.filter(x=>x.id!==l.id);if(c.items.length!==n&&!c.temp)DB.put('combos',c).catch(()=>{})}
   refreshTrackViews()}
-$('#tmDelete').addEventListener('click',()=>{const l=tm;if(!confirm(t('mySounds.deleteConfirm',{n:l.name})))return;closeTrackMenu();deleteLayer(l)});
+$('#tmDelete').addEventListener('click',async()=>{const l=tm;closeTrackMenu();if(!await confirmDelete('track',{n:l.name}))return;deleteLayer(l)});
 
 /* start over: delete everything on this phone */
 $('#resetAll').addEventListener('click',async()=>{
-  if(!confirm(t('reset.confirm')))return;
+  if(!await confirmDelete('reset'))return;
   try{if(tp.state!=='idle')await stopPressed()}catch(e){}try{jamStop()}catch(e){}try{closeMic(true)}catch(e){}
   try{const d=await DB.open();d&&d.close()}catch(e){}
   await new Promise(r=>{try{const q=indexedDB.deleteDatabase('handpan-layers');q.onsuccess=q.onerror=q.onblocked=()=>r()}catch(e){r()}});
   const keep=lang;try{for(const k of Object.keys(localStorage))if(k.startsWith('hl.'))localStorage.removeItem(k)}catch(e){}
   LS.set('lang',keep);location.reload()});
+
+/* ================= jam over a groove =================
+   Panloop plays a groove (a surprise one it makes up, or one of yours). While it plays you can change
+   the tempo and the beat. Press Record, play as long as you like, press Stop: Panloop keeps the part
+   where you played, you can adjust it, and the groove + your take are saved as a combination. */
+const JAM={on:false,src:'surprise',pattern:null,bpm:90,beat:4,bars:2,k:0,next:0,anchor:0,iv:0,ui:0,voice:null,gain:null,node:null,
+  dots:[],rec:null,locked:false,comboKey:'',comboId:null,grooveId:null};
+function randomGroove(beat){
+  const pick=()=>{const r=Math.random();return r<.36?['h:slap']:r<.56?['h:tak']:r<.76?['D']:r<.9?[String(1+Math.floor(Math.random()*2))]:[]};
+  const b1=Array.from({length:beat},(_,i)=>i===0?['D']:pick());
+  const b2=b1.map((x,i)=>i>0&&Math.random()<.35?pick():[...x]);
+  if(b1.every((x,i)=>i===0||!x.length))b1[Math.floor(beat/2)]=['h:slap'];
+  return[b1,b2]}
+function jamGrooves(){return layers.filter(l=>l.kind==='loop'&&(l.role==='groove'||l.role==='both')).sort((a,b)=>b.created-a.created)}
+$('#jamBeat').innerHTML=opts([2,3,4,5,6,7,8,9,10,11,12]);
+function jamLocked(){return JAM.src!=='surprise'||!!JAM.rec||!$('#trimModal').hidden}
+function renderJam(){
+  const g=jamGrooves(),cur=JAM.src;
+  $('#jamSrc').innerHTML=`<option value="surprise">${esc(t('justPlay.surprise'))}</option>`+g.map(l=>`<option value="${esc(l.id)}">${esc(l.name)} · ${l.bpm} BPM · ${esc(t('tempo.beatOf'))} ${l.beat}</option>`).join('');
+  $('#jamSrc').value=g.some(l=>l.id===cur)?cur:'surprise';if($('#jamSrc').value==='surprise')JAM.src='surprise';
+  const own=JAM.src!=='surprise',l=own&&L(JAM.src);
+  if(own&&l){JAM.bpm=l.bpm;JAM.beat=l.beat;JAM.bars=l.bars||2}
+  $('#jamShuffle').hidden=own;
+  const lock=jamLocked();
+  for(const id of ['#jamSlower','#jamFaster','#jamBpm','#jamBeat','#jamShuffle'])$(id).disabled=lock;$('#jamSrc').disabled=!!JAM.rec||!$('#trimModal').hidden;
+  $('#jamBpm').value=JAM.bpm;$('#jamBpmOut').textContent=JAM.bpm;$('#jamBeat').value=JAM.beat;
+  $('#jamLockNote').hidden=!own;$('#jamLockNote').textContent=own?t('justPlay.ownLocked'):'';
+  $('#jamPlay').textContent=JAM.on?t('justPlay.stopGroove'):t('justPlay.play');$('#jamPlay').disabled=!!JAM.rec;
+  $('#jamRec').innerHTML=JAM.rec?`<span class="sq"></span>${esc(t('justPlay.stopRec'))}`:`<span class="dot"></span>${esc(t('justPlay.record'))}`;
+  $('#jamRec').classList.toggle('busy',!!JAM.rec);
+  const nb=Math.min(32,JAM.beat*JAM.bars);let bh='';for(let b=0;b<nb;b+=JAM.beat){bh+='<span>';for(let i=b;i<Math.min(nb,b+JAM.beat);i++)bh+=`<i data-b="${i}"${i%JAM.beat===0?' class="dn"':''}></i>`;bh+='</span>'}
+  $('#jamBeats').innerHTML=bh}
+function jamTick(){
+  const c=ctx;
+  while(JAM.next<c.currentTime+.2){
+    const steps=JAM.beat*JAM.bars,kk=JAM.k%steps,tm=JAM.next;
+    if(kk===0&&JAM.src==='surprise')JAM.anchor=tm;
+    if(JAM.src==='surprise'){const bi=Math.floor(kk/JAM.beat),ci=kk%JAM.beat;for(const x of JAM.pattern[bi][ci])JAM.voice.play(tm,x)}
+    if($('#jamClick').checked)blip(c,tm,kk%JAM.beat===0,.5);
+    JAM.dots.push([tm,kk]);if(JAM.dots.length>64)JAM.dots.splice(0,32);
+    JAM.k++;JAM.next+=60/JAM.bpm}}
+function jamUi(){
+  const now=ctx.currentTime;let cur=-1;for(const [tm,kk] of JAM.dots)if(tm<=now)cur=kk;
+  $$('#jamBeats i').forEach(e=>e.classList.toggle('on',+e.dataset.b===cur));
+  if(JAM.rec)$('#jamStatus').textContent=t('justPlay.recording',{s:fmt0(now-JAM.rec.start)})}
+async function jamPlayGroove(){
+  const c=AC();jamStopGroove(true);
+  JAM.gain=c.createGain();JAM.gain.connect(out(c));JAM.dots=[];
+  if(JAM.src==='surprise'){if(!JAM.pattern||JAM.pattern[0].length!==JAM.beat)JAM.pattern=randomGroove(JAM.beat);JAM.bars=2;JAM.gain.gain.value=1.4;JAM.voice=hpVoice(c,JAM.gain)}
+  else{const l=L(JAM.src),b=l&&await loadBuf(l.id);if(!b)return;const s=c.createBufferSource();s.buffer=b;s.loop=true;s.connect(JAM.gain);JAM.node=s}
+  JAM.next=c.currentTime+.12;JAM.anchor=JAM.next;JAM.k=0;if(JAM.node)JAM.node.start(JAM.next);
+  JAM.iv=setInterval(jamTick,25);jamTick();JAM.ui=setInterval(jamUi,60);JAM.on=true;keepAwake(true);renderJam()}
+function jamStopGroove(quiet){
+  clearInterval(JAM.iv);clearInterval(JAM.ui);try{JAM.node&&JAM.node.stop()}catch(e){}
+  if(JAM.gain){const g=JAM.gain;try{g.gain.setTargetAtTime(0,ctx.currentTime,.05)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},400)}
+  JAM.node=null;JAM.gain=null;JAM.on=false;$$('#jamBeats i').forEach(e=>e.classList.remove('on'));if(!quiet){keepAwake(false);renderJam()}}
+function jamStop(){if(JAM.rec){JAM.rec=null;mic.cap=false;mic.batches=[]}jamStopGroove(true);closeMic();keepAwake(false);$('#jamStatus').textContent=''}
+// changes apply while the groove keeps playing
+function jamSetBpm(v){JAM.bpm=Math.max(50,Math.min(180,Math.round(v)));$('#jamBpm').value=JAM.bpm;$('#jamBpmOut').textContent=JAM.bpm}
+function jamRestartBar(){if(!JAM.on)return;JAM.k=0;JAM.dots=[];renderJam()}
+$('#jamBpm').addEventListener('input',e=>jamSetBpm(+e.target.value));
+$('#jamSlower').addEventListener('click',()=>jamSetBpm(JAM.bpm-5));
+$('#jamFaster').addEventListener('click',()=>jamSetBpm(JAM.bpm+5));
+$('#jamBeat').addEventListener('change',e=>{JAM.beat=+e.target.value;JAM.pattern=randomGroove(JAM.beat);jamRestartBar();renderJam()});
+$('#jamShuffle').addEventListener('click',()=>{JAM.pattern=randomGroove(JAM.beat);jamRestartBar();if(!JAM.on)jamPlayGroove()});
+$('#jamSrc').addEventListener('change',e=>{JAM.src=e.target.value;const was=JAM.on;jamStopGroove(true);renderJam();if(was)jamPlayGroove()});
+$('#jamPlay').addEventListener('click',()=>{if(JAM.on)jamStopGroove();else jamPlayGroove()});
+$('#jamBack').addEventListener('click',()=>showView('home'));
+
+/* record: no preset length, Stop when you're done */
+$('#jamRec').addEventListener('click',async()=>{
+  if(JAM.rec){await jamFinishRec();return}
+  if(!navigator.mediaDevices||!window.AudioWorkletNode){toast(t('common.noRecording'));return}
+  if(!JAM.on)await jamPlayGroove();
+  if(!await openMic())return;
+  mic.keep=0;mic.batches=[];mic.cap=true;JAM.rec={start:ctx.currentTime};
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  renderJam()});
+async function jamFinishRec(){
+  const r=JAM.rec,stop=ctx.currentTime,lat=curLat();
+  const grid={anchor:JAM.anchor,spb:60/JAM.bpm,L:JAM.beat*JAM.bars*60/JAM.bpm,bpm:JAM.bpm,beat:JAM.beat,bars:JAM.bars,src:JAM.src,pattern:JAM.pattern&&JSON.parse(JSON.stringify(JAM.pattern))};
+  $('#jamStatus').textContent=t('studio.status.saving');
+  await sleep((lat+.15)*1000);
+  mic.cap=false;const seg=extract(r.start,stop+lat);mic.batches=[];JAM.rec=null;
+  jamStopGroove(true);closeMic();
+  const sr=ctx.sampleRate;
+  if(seg.length<sr*.5){toast(t('common.tooShort'));$('#jamStatus').textContent='';renderJam();return}
+  // seconds into the recording -> position on the groove's beat grid
+  const toGroove=x=>r.start+x-lat;
+  const snap=x=>{const g=toGroove(x),n=Math.floor((g-grid.anchor)/grid.spb+1e-6);return Math.max(0,grid.anchor+n*grid.spb+lat-r.start)};
+  const sel=await chooseTrim(seg,sr,grid.spb,snap);
+  $('#jamStatus').textContent='';
+  if(!sel){renderJam();return}
+  await jamSaveTake(seg,sr,sel,grid,toGroove);renderJam()}
+async function jamSaveTake(seg,sr,sel,grid,toGroove){
+  const piece=seg.slice(Math.round(sel.s*sr),Math.round(sel.e*sr));
+  const offset=(((toGroove(sel.s)-grid.anchor)%grid.L)+grid.L)%grid.L;
+  // the groove: one of yours, or the surprise one rendered as a loop track
+  const key=grid.src==='surprise'?JSON.stringify(grid.pattern)+'|'+grid.bpm:grid.src;
+  let gid=grid.src;
+  if(grid.src==='surprise'){
+    if(JAM.comboKey===key&&L(JAM.grooveId))gid=JAM.grooveId;
+    else{const o=await synthBars(grid.pattern,grid.bpm,true);gid=uid();
+      await saveDemoLayer(gid,o.f,o.sr,{name:t('justPlay.grooveName',{bpm:grid.bpm}),role:'groove',kind:'loop',bpm:grid.bpm,beat:grid.beat,bars:2,dur:o.dur,sheet:toSheet(grid.pattern)},'rec')}}
+  let jc=JAM.comboKey===key?combos.find(x=>x.id===JAM.comboId):null;
+  if(!jc){jc=newCombo(t('combination.jamName',{d:today()+' '+nowHM()}));Object.assign(jc,{bpm:grid.bpm,beat:grid.beat,bars:grid.bars,items:[{id:gid,vol:1,muted:false,offset:0}]});persistCombo(jc);JAM.comboId=jc.id;JAM.comboKey=key;JAM.grooveId=gid}
+  const prevCombo=combo;combo=null;
+  const nl=await newLayerFromAudio(piece,{role:'melody',kind:'take',bpm:grid.bpm,beat:grid.beat,bars:grid.bars},0,t('justPlay.trackName',{t:nowHM()}),false);
+  combo=prevCombo;jc.items.push({id:nl.id,vol:1,muted:false,offset:+offset.toFixed(3)});persistCombo(jc);
+  toast(t('justPlay.kept',{n:jc.name}));openTrackMenu(nl,true)}
+
+/* trim: Panloop keeps the part where you played; you can move the start and the end */
+const tr={seg:null,sr:0,s:0,e:0,step:.5,snap:null,src:null,resolve:null};
+function autoTrim(seg,sr){
+  const hop=Math.round(sr*.02),env=[];for(let i=0;i+hop<=seg.length;i+=hop){let s=0;for(let j=i;j<i+hop;j++)s+=seg[j]*seg[j];env.push(Math.sqrt(s/hop))}
+  const pk=Math.max(1e-6,...env),on=pk*.15,tail=pk*.03;let a=env.findIndex(v=>v>on);if(a<0)return{s:0,e:seg.length/sr};
+  let b=env.length-1;while(b>a&&env[b]<on)b--;let c=b;while(c<env.length-1&&env[c]>tail)c++;
+  return{s:Math.max(0,a*.02-.12),e:Math.min(seg.length/sr,c*.02+.3)}}
+function chooseTrim(seg,sr,step,snap){return new Promise(res=>{
+  const a=autoTrim(seg,sr);Object.assign(tr,{seg,sr,step,snap,s:snap(a.s),e:a.e,resolve:res});
+  if(tr.e-tr.s<.5)tr.e=Math.min(seg.length/sr,tr.s+.5);
+  $('#trimModal').hidden=false;drawTrim()})}
+function drawTrim(){
+  const cv=$('#trimWave'),w=cv.clientWidth||320,h=80,dpr=Math.min(2,window.devicePixelRatio||1);cv.width=w*dpr;cv.height=h*dpr;
+  const g=cv.getContext('2d');g.scale(dpr,dpr);const d=tr.seg,dur=d.length/tr.sr,x0=tr.s/dur*w,x1=tr.e/dur*w;
+  g.fillStyle='#233a37';g.fillRect(x0,0,x1-x0,h);
+  const cols=Math.floor(w/2),st=Math.max(1,Math.floor(d.length/cols));let mx=1e-4;const pk=[];
+  for(let c=0;c<cols;c++){let m=0;for(let i=c*st,e=Math.min(d.length,i+st);i<e;i+=4){const v=Math.abs(d[i]);if(v>m)m=v}pk.push(m);if(m>mx)mx=m}
+  pk.forEach((m,c)=>{const x=c*2,v=Math.max(1,m/mx*h*.88);g.fillStyle=(x>=x0&&x<=x1)?'#82bdb5':'#5f6b6d';g.fillRect(x,(h-v)/2,1.4,v)});
+  g.strokeStyle='#82bdb5';g.lineWidth=2;g.strokeRect(x0+1,1,x1-x0-2,h-2);
+  $('#trSE').disabled=tr.s<=1e-3;$('#trSL').disabled=tr.s+tr.step>=tr.e-.3;$('#trEE').disabled=tr.e-tr.step<=tr.s+.3;$('#trEL').disabled=tr.e>=dur-1e-3;
+  $('#trListen').textContent=tr.src?t('trim.stop'):t('trim.listen');$('#trListen').setAttribute('aria-pressed',!!tr.src)}
+function trStop(){if(tr.src){try{tr.src.stop()}catch(e){}tr.src=null}}
+const trMove=f=>{const was=!!tr.src;trStop();f();drawTrim();if(was)$('#trListen').click()};
+const trDur=()=>tr.seg.length/tr.sr;
+$('#trSE').addEventListener('click',()=>trMove(()=>{tr.s=tr.snap(Math.max(0,tr.s-tr.step+1e-3))}));
+$('#trSL').addEventListener('click',()=>trMove(()=>{tr.s=Math.min(tr.e-.3,tr.snap(tr.s+tr.step+1e-3))}));
+$('#trEE').addEventListener('click',()=>trMove(()=>{tr.e=Math.max(tr.s+.3,tr.e-tr.step)}));
+$('#trEL').addEventListener('click',()=>trMove(()=>{tr.e=Math.min(trDur(),tr.e+tr.step)}));
+$('#trListen').addEventListener('click',()=>{if(tr.src){trStop();drawTrim();return}const c=AC(),f=tr.seg.slice(Math.round(tr.s*tr.sr),Math.round(tr.e*tr.sr)),b=c.createBuffer(1,f.length,tr.sr);b.copyToChannel(f,0);
+  const s=c.createBufferSource();s.buffer=b;s.connect(out(c));s.onended=()=>{if(tr.src===s){tr.src=null;drawTrim()}};s.start();tr.src=s;drawTrim()});
+function trDone(ok){trStop();$('#trimModal').hidden=true;const r=tr.resolve;tr.resolve=null;if(r)r(ok?{s:tr.s,e:tr.e}:null)}
+$('#trSave').addEventListener('click',()=>trDone(true));
+$('#trDiscard').addEventListener('click',()=>trDone(false));
 
 }
 </script>
