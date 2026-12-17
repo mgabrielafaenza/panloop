@@ -368,16 +368,14 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .hit .sym{text-align:center;font-weight:700;font-size:22px}
 </style>
 <main id="vSettings" class="wrap" hidden>
-  <details class="card" id="cardPan" open>
+  <details class="card" id="cardPan">
     <summary><span data-i="handpan.title">My handpan</span><button class="i" data-tip="handpan.tip">i</button></summary>
     <div class="body">
       <div class="field"><label for="panNotes" data-i="handpan.notesAroundDing">Notes around the ding</label><select id="panNotes" style="width:110px"></select></div>
-      <div class="field"><div class="lbl"><span data-i="handpan.hits">Hit types</span><button class="i" data-tip="handpan.hits.tip">i</button></div>
-        <div id="hitList" class="tracks"></div><div class="eq"><button id="addHit" data-i="handpan.addHit">+ Add hit type</button></div></div>
     </div>
   </details>
-  <details class="card" id="cardSync" open>
-    <summary><span data-i="sync.title">Headphones &amp; sync</span></summary>
+  <details class="card" id="cardSync">
+    <summary><span data-i="sync.title">Audio &amp; recording</span><button class="i" data-tip="sync.tip">i</button></summary>
     <div class="body">
       <div class="field"><div class="lbl"><label for="hp" data-i="sync.headphones">Headphones</label><button class="i" data-tip="sync.headphones.tip">i</button></div>
         <select id="hp"><option value="bt" data-i="sync.bluetooth">Bluetooth</option><option value="wired" data-i="sync.wired">Wired</option><option value="none" data-i="sync.none">No headphones</option></select></div>
@@ -389,13 +387,20 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
         <select id="micSel"><option value="" data-i="sync.micDefault">Phone default</option></select></div>
     </div>
   </details>
+  <details class="card" id="cardPrint">
+    <summary><span data-i="print.title">Sheets &amp; PDF</span><button class="i" data-tip="print.tip">i</button></summary>
+    <div class="body">
+      <div class="field"><div class="lbl"><span data-i="handpan.hits">Hit types</span><button class="i" data-tip="handpan.hits.tip">i</button></div>
+        <div id="hitList" class="tracks"></div><div class="eq"><button id="addHit" data-i="handpan.addHit">+ Add hit type</button></div></div>
+    </div>
+  </details>
+  <details class="card" id="cardGuide">
+    <summary><span data-i="settings.guideAndDemo">Guide</span></summary>
+    <div class="body"><div class="stack"><button id="gsAgain" data-i="settings.showGuide">See the welcome guide again</button><button id="demoRestore" data-i="settings.restoreDemo">Restore the example tracks</button></div></div>
+  </details>
   <details class="card">
     <summary><span data-i="reset.title">Start over</span></summary>
     <div class="body"><div class="withtip"><button id="resetAll" class="danger" data-i="reset.button">Delete everything and start over</button><button class="i" data-tip="reset.text">i</button></div></div>
-  </details>
-  <details class="card" open>
-    <summary><span data-i="settings.guideAndDemo">Guide</span></summary>
-    <div class="body"><div class="stack"><button id="gsAgain" data-i="settings.showGuide">See the welcome guide again</button><button id="demoRestore" data-i="settings.restoreDemo">Restore the example tracks</button></div></div>
   </details>
 </main>
 
@@ -1231,7 +1236,7 @@ en:{
 
 /* handpan */
 "handpan.title":"My handpan",
-"handpan.tip":"How many notes your handpan has around the ding. The drawing and the sheet editor use this.",
+"handpan.tip":"How many notes your handpan has around the ding. The drawing and the sheets use this.",
 "handpan.notesAroundDing":"Notes around the ding",
 "handpan.hits":"Hit types",
 "handpan.hits.tip":"Hits that aren't notes, like slaps or taks. Pick any symbol and name. The PDF explains them in a key.",
@@ -1248,7 +1253,7 @@ en:{
 "handpan.ding":"Ding",
 
 /* sync */
-"sync.title":"Headphones & sync",
+"sync.title":"Audio & recording",
 "sync.headphones":"Headphones",
 "sync.headphones.tip":"Pick the headphones you're using now. Each kind has its own delay, and the app remembers a setting for each.",
 "sync.bluetooth":"Bluetooth",
@@ -1426,6 +1431,9 @@ en:{
 "common.locked":"Locked",
 "tempo.listen":"Listen to this tempo",
 "tempo.stopListening":"Stop",
+"sync.tip":"Headphones, delay correction and microphone. Set this up once so your recordings line up.",
+"print.title":"Sheets & PDF",
+"print.tip":"Only matters when you write sheets or make a PDF.",
 },
 es:{
 /* common */
@@ -1712,7 +1720,7 @@ es:{
 
 /* handpan */
 "handpan.title":"Mi handpan",
-"handpan.tip":"Cuántas notas tiene tu handpan alrededor del ding. El dibujo y la hoja usan este dato.",
+"handpan.tip":"Cuántas notas tiene tu handpan alrededor del ding. El dibujo y las hojas usan este dato.",
 "handpan.notesAroundDing":"Notas alrededor del ding",
 "handpan.hits":"Tipos de golpe",
 "handpan.hits.tip":"Golpes que no son notas, como slaps o taks. Elegí cualquier símbolo y nombre. El PDF los explica en una referencia.",
@@ -1729,7 +1737,7 @@ es:{
 "handpan.ding":"Ding",
 
 /* sync */
-"sync.title":"Auriculares y sincronización",
+"sync.title":"Audio y grabación",
 "sync.headphones":"Auriculares",
 "sync.headphones.tip":"Elegí los auriculares que estás usando. Cada tipo tiene su propio retraso y la app recuerda un ajuste para cada uno.",
 "sync.bluetooth":"Bluetooth",
@@ -1907,6 +1915,9 @@ es:{
 "common.locked":"Bloqueado",
 "tempo.listen":"Escuchar este tempo",
 "tempo.stopListening":"Detener",
+"sync.tip":"Auriculares, corrección de retraso y micrófono. Configuralo una vez para que tus grabaciones queden a tiempo.",
+"print.title":"Hojas y PDF",
+"print.tip":"Solo importa cuando escribís hojas o armás un PDF.",
 }};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
