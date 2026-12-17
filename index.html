@@ -350,6 +350,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <details class="card" id="cardPan">
     <summary><span data-i="handpan.title">My handpan</span><button class="i" data-tip="handpan.tip">i</button></summary>
     <div class="body">
+      <div class="meetBox"><div id="meetState"></div><div class="withtip"><button id="meetOpen" class="big">Meet your handpan</button><button class="i" data-tip="meet.tip">i</button></div></div>
       <div class="field"><label for="panNotes" data-i="handpan.notesAroundDing">Notes around the ding</label><select id="panNotes" style="width:110px"></select></div>
     </div>
   </details>
@@ -507,6 +508,25 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <h2 id="cfTitle" style="overflow-wrap:anywhere"></h2><p id="cfText" class="muted" style="margin:0;font-size:17px"></p>
   <div class="eq"><button id="cfCancel"></button><button id="cfOk" class="dangerSolid"></button></div>
 </div></div>
+<div class="modal full" id="meetModal" hidden><div class="box">
+  <div class="mtTop"><button id="mtClose" data-i="track.close">Close</button></div>
+  <div id="mtBody"></div>
+  <div class="mtFoot"><div class="eq"><button id="mtBack" data-i="meet.back">◀ Back</button><button id="mtNext" class="big"></button></div><button id="mtSkip" class="linkbtn" data-i="meet.skip">Skip this one</button></div>
+</div></div>
+<style>
+#meetModal{z-index:75}#meetModal .box{display:grid;grid-template-rows:auto 1fr auto;gap:14px}
+.mtTop{display:flex;justify-content:flex-end}.mtFoot{display:grid;gap:10px;justify-items:center}.mtFoot .eq{width:100%}
+#mtBody{display:grid;gap:14px;align-content:start}#mtBody h2{margin:0;font-size:28px}#mtBody p{margin:0}
+.mtStep{color:var(--mute);font-size:16px}.mtList{margin:0;padding-left:20px;display:grid;gap:6px}
+.mtFig{display:grid;justify-items:center}.hpw{width:min(70vw,260px);height:auto}
+.hpw .f,.hpw .ding{fill:none;stroke:#6b7c80;stroke-width:1.4}.hpw .nl,.hpw .dl{fill:var(--mute);text-anchor:middle;font-weight:600;font-family:Outfit,system-ui,sans-serif}
+.hpw .ok{fill:#233a37;stroke:var(--acc2)}.hpw .on{fill:#3d3124;stroke:var(--acc);stroke-width:3}
+.mtHit{font-size:80px;font-weight:700;text-align:center;line-height:1.2}
+.mtStatus{text-align:center;font-size:22px;font-weight:600;min-height:32px;color:var(--mute)}.mtStatus.ok{color:var(--acc2)}.mtStatus.warn{color:var(--acc)}
+.mtScale{font-size:22px;font-weight:600;color:var(--acc2)}
+.mtChips{display:flex;flex-wrap:wrap;gap:8px}.mtChip{display:grid;justify-items:center;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-width:56px;font-size:17px}.mtChip b{font-size:14px;color:var(--mute);font-weight:600}.mtChip.miss{opacity:.5}
+.meetBox{display:grid;gap:10px;margin-bottom:6px}.warnTxt{color:var(--acc)}
+</style>
 <div class="modal" id="trackMenu" hidden><div class="box">
   <div class="tmHead"><h2 id="tmTitle" style="overflow-wrap:anywhere"></h2><button id="tmClose" class="big" data-i="track.close">Close</button></div><div class="row" id="tmMeta"></div>
   <div class="field"><div class="lbl"><label for="tmRole" data-i="track.whatIsIt">What is it?</label><button class="i" data-tip="track.whatIsIt.tip">i</button></div><select id="tmRole"></select></div>
@@ -1465,6 +1485,34 @@ en:{
 "confirm.discard.title":"Discard this recording?",
 "confirm.discard.text":"What you just played won't be saved.",
 "confirm.discard.ok":"Discard",
+/* meet */
+"meet.open":"Meet your handpan",
+"meet.again2":"Meet it again",
+"meet.tip":"Panloop listens to each note and to your hits once, and learns how your handpan sounds. It uses this to tell your notes apart, for example to write sheets from what you play.",
+"meet.title":"Meet your handpan",
+"meet.intro":"Panloop will listen to your handpan once, so it can recognise your notes later.",
+"meet.quiet":"Find a quiet spot and put the phone near the handpan.",
+"meet.once":"Play each note once when Panloop asks, and let it ring.",
+"meet.hitsToo":"At the end, play each hit type three times.",
+"meet.start":"Start",
+"meet.stepOf":"{a} of {b}",
+"meet.playDing":"Play the ding",
+"meet.playNote":"Play note {n}",
+"meet.playHit":"Play a {h} ({n} of 3)",
+"meet.listening":"Listening…",
+"meet.heard":"Heard:",
+"meet.gotHit":"Got it",
+"meet.again":"Didn't catch that. Play it again and let it ring.",
+"meet.back":"◀ Back",
+"meet.skip":"Skip this step",
+"meet.doneTitle":"Nice to meet you",
+"meet.scale":"Looks like a {s}",
+"meet.ding":"Ding",
+"meet.missing":"Some notes were skipped. You can meet your handpan again any time.",
+"meet.save":"Save",
+"meet.saved":"Panloop now knows your handpan",
+"meet.known":"Panloop knows your handpan",
+"meet.outdated":"The number of notes changed. Meet it again so Panloop knows all of them.",
 },
 es:{
 /* common */
@@ -1969,6 +2017,34 @@ es:{
 "confirm.discard.title":"¿Descartar esta grabación?",
 "confirm.discard.text":"Lo que acabás de tocar no se va a guardar.",
 "confirm.discard.ok":"Descartar",
+/* meet */
+"meet.open":"Conocer tu handpan",
+"meet.again2":"Volver a conocerlo",
+"meet.tip":"Panloop escucha cada nota y tus golpes una vez y aprende cómo suena tu handpan. Lo usa para distinguir tus notas, por ejemplo para escribir hojas a partir de lo que tocás.",
+"meet.title":"Conocer tu handpan",
+"meet.intro":"Panloop va a escuchar tu handpan una vez para reconocer tus notas después.",
+"meet.quiet":"Buscá un lugar tranquilo y dejá el celular cerca del handpan.",
+"meet.once":"Tocá cada nota una vez cuando Panloop te la pida y dejala sonar.",
+"meet.hitsToo":"Al final, tocá cada tipo de golpe tres veces.",
+"meet.start":"Empezar",
+"meet.stepOf":"{a} de {b}",
+"meet.playDing":"Tocá el ding",
+"meet.playNote":"Tocá la nota {n}",
+"meet.playHit":"Tocá un {h} ({n} de 3)",
+"meet.listening":"Escuchando…",
+"meet.heard":"Escuché:",
+"meet.gotHit":"Lo escuché",
+"meet.again":"No lo escuché bien. Tocala de nuevo y dejala sonar.",
+"meet.back":"◀ Atrás",
+"meet.skip":"Saltear este paso",
+"meet.doneTitle":"Un gusto conocerte",
+"meet.scale":"Parece un {s}",
+"meet.ding":"Ding",
+"meet.missing":"Algunas notas quedaron sin escuchar. Podés volver a hacerlo cuando quieras.",
+"meet.save":"Guardar",
+"meet.saved":"Panloop ya conoce tu handpan",
+"meet.known":"Panloop conoce tu handpan",
+"meet.outdated":"Cambió la cantidad de notas. Volvé a hacerlo para que Panloop las conozca todas.",
 }};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2504,6 +2580,7 @@ const sortTok=a=>{const rk=x=>x==='D'?0:isNote(x)?+x:1000;return [...new Set(a)]
 $('#panNotes').innerHTML=opts(Array.from({length:11},(_,i)=>i+4));
 $('#panNotes').addEventListener('change',e=>{settings.notes=+e.target.value;saveSettings();LS.set('panAsked',true)});
 function renderPan(){
+  if(typeof renderMeetStatus==='function')renderMeetStatus();
   $('#panNotes').value=settings.notes;
   $('#hitList').innerHTML=settings.hits.map(h=>`<div class="hit" data-id="${esc(h.id)}"><input type="text" class="sym" maxlength="3" value="${esc(h.sym)}" aria-label="${esc(t('handpan.hitSymbol'))}"><input type="text" class="nm" value="${esc(hitName(h))}" aria-label="${esc(t('handpan.hitName'))}"><button class="delbtn" data-act="delhit" aria-label="${esc(t('common.delete'))}">✕</button></div>`).join('')}
 $('#hitList').addEventListener('input',e=>{const row=e.target.closest('.hit');const h=row&&hitById(row.dataset.id);if(!h)return;
@@ -3399,6 +3476,98 @@ $('#trListen').addEventListener('click',()=>{if(tr.src){trStop();drawTrim();retu
 function trDone(ok){trStop();$('#trimModal').hidden=true;const r=tr.resolve;tr.resolve=null;if(r)r(ok?{s:tr.s,e:tr.e}:null)}
 $('#trSave').addEventListener('click',()=>trDone(true));
 $('#trDiscard').addEventListener('click',async()=>{trStop();drawTrim();if(await askConfirm({title:t('confirm.discard.title'),text:t('confirm.discard.text'),ok:t('confirm.discard.ok')}))trDone(false)});
+
+/* ================= meet your handpan =================
+   Panloop listens to the ding, each note and each hit type once and keeps what it heard:
+   the pitch of every note (so it can tell the notes apart later) and what each hit sounds like. */
+const NOTE_NAMES=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'];
+const midiOf=f=>69+12*Math.log2(f/440);
+function noteName(f){const m=Math.round(midiOf(f));return NOTE_NAMES[((m%12)+12)%12]+(Math.floor(m/12)-1)}
+// YIN pitch: returns the fundamental and how clear it is (lower = clearer)
+function yinPitch(x,sr,fmin,fmax){
+  fmin=fmin||60;fmax=fmax||1400;const tmax=Math.floor(sr/fmin),tmin=Math.floor(sr/fmax),W=Math.min(x.length-tmax-1,Math.round(sr*.06));if(W<256)return null;
+  const d=new Float32Array(tmax+1);for(let t=1;t<=tmax;t++){let s=0;for(let i=0;i<W;i++){const v=x[i]-x[i+t];s+=v*v}d[t]=s}
+  const c=new Float32Array(tmax+1);c[0]=1;let run=0;for(let t=1;t<=tmax;t++){run+=d[t];c[t]=run?d[t]*t/run:1}
+  let tau=-1;for(let t=tmin;t<=tmax;t++)if(c[t]<.15){while(t+1<=tmax&&c[t+1]<c[t])t++;tau=t;break}
+  if(tau<0){let m=1;for(let t=tmin;t<=tmax;t++)if(c[t]<m){m=c[t];tau=t}}
+  const a=c[tau-1]||c[tau],b=c[tau],e=c[tau+1]||c[tau],den=a-2*b+e,sh=den?(a-e)/(2*den):0;
+  return{f:sr/(tau+(Math.abs(sh)<1?sh:0)),clarity:b}}
+// what a hit sounds like: brightness, low part, how fast it dies, how tonal it is
+function hitFeatures(x,sr){
+  let zc=0,e=0,lo=0,lp=0,e1=0,e2=0;const n=x.length,q=Math.round(sr*.04);
+  for(let i=0;i<n;i++){const v=x[i];if(i&&((v>=0)!==(x[i-1]>=0)))zc++;e+=v*v;lp+=.04*(v-lp);lo+=lp*lp;if(i<q)e1+=v*v;else if(i<3*q)e2+=v*v}
+  const y=yinPitch(x,sr,60,1400);
+  return[Math.log(1e-3+zc/n*sr/1000),Math.log(1e-4+lo/(e||1)),Math.log(1e-4+e2/2/(e1||1e-9)),y?Math.min(1,y.clarity):1]}
+const SCALES=[['Kurd',[7,8,10,12,14,15,17,19]],['Celtic minor',[7,10,12,14,15,17,19,22]],['Hijaz',[7,8,11,12,14,15,17,19]],
+  ['Integral',[7,8,10,12,14,15,19]],['Amara',[7,10,12,14,15,19,22]],['Pygmy',[2,3,7,10,12,14,15,19]],['Aegean',[4,7,11,12,16,18,19,23]],
+  ['Equinox',[7,8,12,14,15,19,20]],['Mixolydian',[7,9,10,12,14,16,17,19]]];
+function guessScale(notes){
+  if(!notes.D)return null;const root=Math.round(midiOf(notes.D.f));const rel=Object.keys(notes).filter(k=>k!=='D').map(k=>Math.round(midiOf(notes[k].f))-root);if(rel.length<5)return null;
+  let best=null,bs=0;for(const [nm,iv] of SCALES){const hit=rel.filter(r=>iv.includes(r)).length,sc=hit/Math.max(rel.length,iv.length);if(sc>bs){bs=sc;best=nm}}
+  return bs>=.75?NOTE_NAMES[((root%12)+12)%12]+' '+best:null}
+
+const MT={on:false,step:0,seq:[],got:{},hits:{},iv:0,lastT:0,hist:[],busy:false,onset:null,timer:0};
+function meetSeq(){const N=settings.notes||8,s=[{k:'D'}];for(let k=1;k<=N;k++)s.push({k:String(k)});
+  for(const h of settings.hits)for(let r=0;r<3;r++)s.push({hit:h.id,rep:r});return s}
+function openMeet(){Object.assign(MT,{step:-1,seq:meetSeq(),got:{},hits:{},hist:[],onset:null,busy:false});$('#meetModal').hidden=false;drawMeet()}
+function closeMeet(){meetStop();$('#meetModal').hidden=true;renderPan()}
+function meetFig(k){const N=settings.notes||8;return `<svg class="hpw" viewBox="0 0 300 300" aria-hidden="true">${handpanSVG(N,true)}</svg>`}
+function markFig(el,k,done){const fs=el.querySelectorAll('ellipse.f'),ding=el.querySelector('.ding');
+  fs.forEach((f,i)=>{const key=String(i+1);f.classList.toggle('on',key===k);f.classList.toggle('ok',!!done[key])});
+  if(ding){ding.classList.toggle('on',k==='D');ding.classList.toggle('ok',!!done.D)}}
+function drawMeet(){
+  const B=$('#mtBody'),s=MT.seq[MT.step];clearTimeout(MT.timer);
+  if(MT.step<0){B.innerHTML=`<h2>${esc(t('meet.title'))}</h2><p>${esc(t('meet.intro'))}</p>
+      <div class="field"><label for="mtNotes">${esc(t('handpan.notesAroundDing'))}</label><select id="mtNotes" style="width:110px">${opts(Array.from({length:11},(_,i)=>i+4),settings.notes||8)}</select></div>
+      <ul class="mtList"><li>${esc(t('meet.quiet'))}</li><li>${esc(t('meet.once'))}</li><li>${esc(t('meet.hitsToo'))}</li></ul>`;
+    $('#mtNext').textContent=t('meet.start');$('#mtNext').hidden=false;$('#mtBack').hidden=true;$('#mtSkip').hidden=true;return}
+  if(MT.step>=MT.seq.length){meetStop();const sc=guessScale(MT.got);const ks=Object.keys(MT.got);
+    B.innerHTML=`<h2>${esc(t('meet.doneTitle'))}</h2>${sc?`<p class="mtScale">${esc(t('meet.scale',{s:sc}))}</p>`:''}
+      <div class="mtFig">${meetFig()}</div>
+      <div class="mtChips">${['D',...Array.from({length:settings.notes||8},(_,i)=>String(i+1))].map(k=>`<span class="mtChip${MT.got[k]?'':' miss'}"><b>${k==='D'?esc(t('meet.ding')):k}</b>${MT.got[k]?esc(MT.got[k].name):'—'}</span>`).join('')}</div>
+      ${ks.length<(settings.notes||8)+1?`<p class="muted">${esc(t('meet.missing'))}</p>`:''}`;
+    markFig(B,'',MT.got);$('#mtNext').textContent=t('meet.save');$('#mtNext').hidden=false;$('#mtBack').hidden=false;$('#mtSkip').hidden=true;return}
+  const isHit=!!s.hit,h=isHit&&hitById(s.hit);
+  const title=isHit?t('meet.playHit',{h:hitName(h),n:s.rep+1}):s.k==='D'?t('meet.playDing'):t('meet.playNote',{n:s.k});
+  B.innerHTML=`<p class="mtStep">${esc(t('meet.stepOf',{a:MT.step+1,b:MT.seq.length}))}</p><h2>${esc(title)}</h2>
+    ${isHit?`<div class="mtHit">${esc(h.sym)}</div>`:`<div class="mtFig">${meetFig()}</div>`}
+    <div class="mtStatus" id="mtStatus">${esc(t('meet.listening'))}</div><div class="meter"><i id="mtMeter"></i></div>`;
+  if(!isHit)markFig(B,s.k,MT.got);
+  $('#mtNext').hidden=true;$('#mtBack').hidden=MT.step===0;$('#mtSkip').hidden=false;MT.onset=null;MT.busy=false}
+async function meetStart(){if(!await openMic())return false;mic.cap=true;mic.keep=4;mic.batches=[];MT.lastT=0;MT.hist=[];MT.on=true;clearInterval(MT.iv);MT.iv=setInterval(meetTick,40);return true}
+function meetStop(){if(!MT.on)return;MT.on=false;clearInterval(MT.iv);mic.cap=false;mic.keep=0;mic.batches=[];closeMic()}
+function meetTick(){
+  const s=MT.seq[MT.step];const mm=$('#mtMeter');if(mm)mm.style.width=Math.min(100,Math.sqrt(mic.level)*100)+'%';
+  if(!s||MT.busy)return;const sr=ctx.sampleRate,blk=512;
+  for(const m of mic.batches){if(m.t<=MT.lastT)continue;MT.lastT=m.t;const d=m.d;
+    for(let i=0;i+blk<=d.length;i+=blk){let e=0;for(let j=i;j<i+blk;j++)e+=d[j]*d[j];const r=Math.sqrt(e/blk),tt=m.t+i/sr;
+      const prev=MT.hist.length?MT.hist.reduce((a,b)=>a+b,0)/MT.hist.length:0;MT.hist.push(r);if(MT.hist.length>8)MT.hist.shift();
+      if(!MT.onset&&r>.012&&r>prev*2.5+.002){MT.onset=tt;break}}}
+  if(MT.onset&&ctx.currentTime>MT.onset+(s.hit?.25:.6))meetAnalyze()}
+function meetAnalyze(){
+  const s=MT.seq[MT.step],sr=ctx.sampleRate,o=MT.onset;MT.busy=true;const st=$('#mtStatus');
+  if(s.hit){const x=extract(o-.005,o+.16);const f=hitFeatures(x,sr);(MT.hits[s.hit]=MT.hits[s.hit]||[])[s.rep]=f;
+    st.textContent=t('meet.gotHit');st.className='mtStatus ok';MT.timer=setTimeout(()=>{MT.step++;drawMeet()},700);return}
+  const x=extract(o+.08,o+.55),y=yinPitch(x,sr);
+  if(!y||y.clarity>.3){st.textContent=t('meet.again');st.className='mtStatus warn';MT.onset=null;MT.busy=false;MT.hist=[];return}
+  MT.got[s.k]={f:+y.f.toFixed(2),name:noteName(y.f)};st.innerHTML=`${esc(t('meet.heard'))} <b>${esc(MT.got[s.k].name)}</b>`;st.className='mtStatus ok';
+  markFig($('#mtBody'),s.k,MT.got);MT.timer=setTimeout(()=>{MT.step++;drawMeet()},900)}
+$('#mtNext').addEventListener('click',async()=>{
+  if(MT.step<0){if(!await meetStart())return;MT.step=0;drawMeet();return}
+  if(MT.step>=MT.seq.length){const hits={};for(const id in MT.hits){const v=MT.hits[id].filter(Boolean);if(v.length)hits[id]=v}
+    settings.pan={notes:MT.got,hits,scale:guessScale(MT.got),n:settings.notes,date:Date.now()};saveSettings();toast(t('meet.saved'));closeMeet()}});
+$('#mtBack').addEventListener('click',()=>{clearTimeout(MT.timer);if(MT.step>=MT.seq.length){MT.step=MT.seq.length-1;meetStart().then(()=>drawMeet());return}
+  MT.step=Math.max(0,MT.step-1);const s=MT.seq[MT.step];if(s.k)delete MT.got[s.k];drawMeet()});
+$('#mtSkip').addEventListener('click',()=>{clearTimeout(MT.timer);MT.step++;if(MT.step>=MT.seq.length)meetStop();drawMeet()});
+$('#mtClose').addEventListener('click',closeMeet);
+$('#meetModal').addEventListener('change',e=>{if(e.target.id==='mtNotes'){settings.notes=+e.target.value;saveSettings();LS.set('panAsked',true);MT.seq=meetSeq()}});
+$('#meetOpen').addEventListener('click',openMeet);
+function renderMeetStatus(){const p=settings.pan,el=$('#meetState');if(!el)return;
+  if(!p){el.innerHTML='';$('#meetOpen').textContent=t('meet.open');return}
+  const names=['D',...Array.from({length:settings.notes||8},(_,i)=>String(i+1))].map(k=>p.notes[k]?p.notes[k].name:'—').join(' · ');
+  el.innerHTML=`<b>${esc(p.scale||t('meet.known'))}</b><br><span class="muted">${esc(names)}</span>${(p.n||0)!==(settings.notes||8)?`<br><span class="warnTxt">${esc(t('meet.outdated'))}</span>`:''}`;
+  $('#meetOpen').textContent=t('meet.again2')}
+try{Object.assign(window.__panloopTest||(window.__panloopTest={}),{yinPitch,noteName,guessScale,hitFeatures})}catch(e){}
 
 }
 </script>
