@@ -375,6 +375,10 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
         <select id="micSel"><option value="" data-i="sync.micDefault">Phone default</option></select></div>
     </div>
   </details>
+  <details class="card">
+    <summary><span data-i="reset.title">Start over</span></summary>
+    <div class="body"><p class="muted" style="margin:0" data-i="reset.text"></p><div class="eq"><button id="resetAll" class="danger" data-i="reset.button">Delete everything and start over</button></div></div>
+  </details>
   <details class="card" open>
     <summary><span data-i="settings.guideAndDemo">Guide</span></summary>
     <div class="body"><div class="row"><button id="gsAgain" data-i="settings.showGuide">Show the welcome guide again</button></div><div class="row"><button id="demoRestore" data-i="settings.restoreDemo">Restore the demo tracks</button></div></div>
@@ -412,6 +416,10 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .pick-li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;text-align:left;padding:10px 12px;min-height:56px}
 .pick-li[aria-pressed=true]{border-color:var(--acc);background:#2f2a22}
 .pick-li .muted{font-size:13px}
+.tmList{display:grid;gap:8px}.tmList button{min-height:52px;text-align:left;display:grid;align-content:center;gap:2px;padding:8px 14px}.tmList small{color:var(--mute);font-size:13px;font-weight:400}
+.danger{color:#ff9b8a;border-color:#7a3d31;background:transparent}
+.more{min-width:44px;padding:0;font-size:20px;line-height:1;letter-spacing:1px;flex:none}
+.tname{flex:1;font-weight:600;overflow-wrap:anywhere;padding:0 4px}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .photos button{padding:0;min-height:96px;overflow:hidden;border-radius:10px;position:relative}
 .photos img{width:100%;height:96px;object-fit:cover;display:block}
@@ -468,6 +476,23 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <div class="eq"><button id="pickClear" data-i="common.clear">Clear</button><button id="pickDone" class="big" data-i="common.done">Done</button></div>
 </div></div>
 
+<div class="modal" id="trackMenu" hidden><div class="box">
+  <h2 id="tmTitle" style="overflow-wrap:anywhere"></h2><div class="row" id="tmMeta"></div>
+  <div class="tmList">
+    <button id="tmRename" data-i="track.rename">Rename</button>
+    <button id="tmLouder"><span data-i="track.louder">Make louder</span><small data-i="track.louderHint"></small></button>
+    <button id="tmDup" data-i="track.duplicate">Duplicate</button>
+    <button id="tmDownload"><span data-i="track.download">Download</span><small data-i="track.downloadHint"></small></button>
+    <button id="tmShare" data-i="track.share">Share</button>
+    <button id="tmDelete" class="danger" data-i="track.delete">Delete track</button>
+  </div>
+  <div class="eq"><button id="tmClose" data-i="track.close">Close</button></div>
+</div></div>
+<div class="modal" id="renModal" hidden><div class="box">
+  <h2 id="renTitle" data-i="track.renameTitle">Rename track</h2>
+  <input type="text" id="renInput" maxlength="60" aria-labelledby="renTitle">
+  <div class="eq"><button id="renCancel" data-i="common.cancel">Cancel</button><button id="renSave" class="big" data-i="track.save">Save</button></div>
+</div></div>
 <div class="modal" id="photoView" hidden><div class="box">
   <img id="pvImg" alt="">
   <div class="eq"><button id="pvDel" data-i="classNotes.deletePhoto">Delete photo</button><button id="pvClose" class="big" data-i="common.done">Done</button></div>
@@ -1309,6 +1334,30 @@ en:{
 "welcome.where.mySounds":"All your tracks, including class recordings, notes and photos.",
 "welcome.where.settings":"Your handpan, your headphones and delay, and this guide again.",
 "welcome.where.info":"Tap ⓘ on anything to see what it does.",
+/* track actions */
+"track.more":"More actions",
+"track.rename":"Rename",
+"track.renameTitle":"Rename track",
+"track.save":"Save",
+"track.louder":"Make louder",
+"track.louderHint":"Raises the volume as far as it goes without distorting.",
+"track.louderDone":"Louder by {db} dB",
+"track.alreadyLoud":"This track is already at full volume.",
+"track.duplicate":"Duplicate",
+"track.copyName":"{n} (copy)",
+"track.duplicated":"Copy added to My sounds",
+"track.download":"Download",
+"track.downloadHint":"As a WAV file, so loops stay seamless.",
+"track.share":"Share",
+"track.delete":"Delete track",
+"track.close":"Close",
+
+/* start over */
+"reset.title":"Start over",
+"reset.text":"Deletes all your recordings, combinations, notes and photos on this phone, and shows the welcome guide again. Your language stays. This can't be undone.",
+"reset.button":"Delete everything and start over",
+"reset.confirm":"Delete everything on this phone and start over? This can't be undone.",
+"welcome.start":"Start",
 },
 es:{
 /* common */
@@ -1740,6 +1789,30 @@ es:{
 "welcome.where.mySounds":"Todas tus pistas, incluidas las grabaciones de clase, notas y fotos.",
 "welcome.where.settings":"Tu handpan, tus auriculares y el retraso, y esta guía de nuevo.",
 "welcome.where.info":"Tocá ⓘ en cualquier cosa para ver qué hace.",
+/* track actions */
+"track.more":"Más acciones",
+"track.rename":"Renombrar",
+"track.renameTitle":"Renombrar pista",
+"track.save":"Guardar",
+"track.louder":"Subir volumen",
+"track.louderHint":"Sube el volumen al máximo sin que distorsione.",
+"track.louderDone":"Volumen subido {db} dB",
+"track.alreadyLoud":"Esta pista ya está al volumen máximo.",
+"track.duplicate":"Duplicar",
+"track.copyName":"{n} (copia)",
+"track.duplicated":"Copia agregada a Mis sonidos",
+"track.download":"Descargar",
+"track.downloadHint":"Como archivo WAV, así los loops se repiten sin cortes.",
+"track.share":"Compartir",
+"track.delete":"Borrar pista",
+"track.close":"Cerrar",
+
+/* start over */
+"reset.title":"Empezar de cero",
+"reset.text":"Borra todas tus grabaciones, combinaciones, notas y fotos de este celular, y vuelve a mostrar la guía de bienvenida. El idioma se mantiene. No se puede deshacer.",
+"reset.button":"Borrar todo y empezar de cero",
+"reset.confirm":"¿Borrar todo de este celular y empezar de cero? No se puede deshacer.",
+"welcome.start":"Empezar",
 }};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1781,7 +1854,8 @@ function persistCombo(c){c=c||combo;if(!c)return;if(c.temp){c.temp=false;c.surpr
 const saveLayer=l=>DB.put('layers',l).catch(()=>{});
 
 /* ---------------- audio ---------------- */
-let ctx=null;
+let ctx=null,limiter=null;
+function out(c){c=c||AC();if(c!==ctx)return c.destination;if(!limiter){const k=c.createDynamicsCompressor();k.threshold.value=-3;k.knee.value=0;k.ratio.value=20;k.attack.value=.002;k.release.value=.12;k.connect(c.destination);limiter=k}return limiter}
 function AC(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;ctx=new C({latencyHint:'interactive'})}if(ctx.state!=='running')ctx.resume().catch(()=>{});return ctx}
 const bufs=new Map();
 async function loadBuf(id){
@@ -1839,7 +1913,7 @@ async function play(){
   if(tp.state!=='idle'){await stopPressed();return}
   const c=AC();learnEl.pause();stopLadders();await preload();
   const P=Math.max(0,+combo.startAt||0);
-  tp.T0=c.currentTime+.12;tp.P=P;const s=schedule(c,c.destination,tp.T0,P);tp.nodes=s.nodes;applyDrill(s.gains,tp.T0,P);startClick(tp.T0,P);
+  tp.T0=c.currentTime+.12;tp.P=P;const s=schedule(c,out(c),tp.T0,P);tp.nodes=s.nodes;applyDrill(s.gains,tp.T0,P);startClick(tp.T0,P);
   tp.state='play';keepAwake(true);startWatch();renderTransport()}
 
 async function record(){
@@ -1852,7 +1926,7 @@ async function record(){
   await preload();
   const lat=curLat(),P=Math.max(0,+combo.startAt||0),ci=combo.countIn?barLen():0,T0=c.currentTime+.2+ci;
   if(ci)countIn(T0);
-  tp.T0=T0;tp.P=P;const s=schedule(c,c.destination,T0,P);tp.nodes=s.nodes;applyDrill(s.gains,T0,P);startClick(T0,P);
+  tp.T0=T0;tp.P=P;const s=schedule(c,out(c),T0,P);tp.nodes=s.nodes;applyDrill(s.gains,T0,P);startClick(T0,P);
   mic.batches=[];mic.cap=true;
   if(studio.kind==='loop'){const Lx=loopLen(),dur=grooveRecDur(Lx,barLen());tp.rec={kind:'loop',start:T0+lat,end:T0+dur+lat,dur,P,L:Lx,lat}}
   else tp.rec={kind:'take',start:T0+lat,end:0,P,lat};
@@ -1933,6 +2007,7 @@ async function listMics(){
 function nextLayerName(role){const n=layers.filter(l=>l.role===role&&l.src!=='demo').length+1;return t('tracks.defaultName',{role:roleName(role),n})}
 async function newLayerFromAudio(f,meta,offset,name,addToCombo=true){
   const sr=ctx.sampleRate,n=f.length,fade=Math.min(n>>1,Math.round(sr*.006));
+  {let pk=0;for(let i=0;i<n;i++){const a=Math.abs(f[i]);if(a>pk)pk=a}if(pk>1e-3&&pk<.9){const g=Math.min(10,.9/pk);for(let i=0;i<n;i++)f[i]*=g}}
   for(let i=0;i<fade;i++){const g=i/fade;f[i]*=g;f[n-1-i]*=g}
   const i16=new Int16Array(n);for(let i=0;i<n;i++){const v=Math.max(-1,Math.min(1,f[i]));i16[i]=v<0?v*32768:v*32767}
   const id=uid();await DB.put('audio',{id,pcm:i16.buffer,sr});
@@ -2079,16 +2154,16 @@ function offRow(x){return `<div class="off-row"><div class="lb"><span>${esc(t('t
   <button data-act="nudge" data-v="0.02" aria-label="${esc(t('tracks.later'))} 0.02 s">+</button><button data-act="nudge" data-v="0.5" aria-label="${esc(t('tracks.later'))} 0.5 s">+0.5</button></div></div>`}
 function itemRow(x){const l=L(x.id);if(!l)return'';
   return `<div class="tr${x.muted?' off':''}" data-id="${esc(x.id)}">
-    <div class="top">${roleBadge(l.role)}${srcBadge(l)}<input type="text" value="${esc(l.name)}" data-act="name" aria-label="name"></div>
+    <div class="top">${roleBadge(l.role)}${srcBadge(l)}<span class="tname">${esc(l.name)}</span><button class="more" data-act="menu" aria-label="${esc(t('track.more'))}">⋯</button></div>
     <div class="meta">${esc(layerMeta(l))}</div><canvas data-r="${l.role}"></canvas>
     <div class="ctl"><button class="mute" data-act="mute" aria-pressed="${!!x.muted}">${esc(t('tracks.mute'))}</button>
-      <div class="row nw" style="gap:8px"><input type="range" min="0" max="2" step="0.05" value="${x.vol}" data-act="vol" aria-label="${esc(t('tracks.volume'))}"><button class="i" data-tip="tracks.volume.tip">i</button></div></div>
+      <div class="row nw" style="gap:8px"><input type="range" min="0" max="3" step="0.05" value="${x.vol}" data-act="vol" aria-label="${esc(t('tracks.volume'))}"><button class="i" data-tip="tracks.volume.tip">i</button></div></div>
     ${l.kind==='take'?offRow(x):''}
     <div class="acts"><button data-act="sheet">${esc(t('tracks.sheetAndNotes'))}</button><button data-act="remove" class="delbtn">${esc(t('tracks.remove'))}</button></div></div>`}
 function refRow(){const r=combo.ref;return `<div class="tr${r.muted?' off':''}" data-id="ref">
     <div class="top"><span class="badge">${esc(t('types.original'))}</span><input type="text" value="${esc(t('tracks.originalSong'))}" disabled aria-label="name"></div><canvas data-r="ref"></canvas>
     <div class="ctl"><button class="mute" data-act="mute" aria-pressed="${!!r.muted}">${esc(t('tracks.mute'))}</button>
-      <div class="row nw" style="gap:8px"><input type="range" min="0" max="2" step="0.05" value="${r.vol}" data-act="vol" aria-label="${esc(t('tracks.volume'))}"><button class="i" data-tip="tracks.volume.tip">i</button></div></div>
+      <div class="row nw" style="gap:8px"><input type="range" min="0" max="3" step="0.05" value="${r.vol}" data-act="vol" aria-label="${esc(t('tracks.volume'))}"><button class="i" data-tip="tracks.volume.tip">i</button></div></div>
     <label class="row" style="gap:8px;font-size:14px"><input type="checkbox" data-act="incref" ${combo.includeRef?'checked':''}>${esc(t('tracks.inMp3'))}</label></div>`}
 function renderItems(){
   if(!combo||view!=='studio')return;
@@ -2099,12 +2174,12 @@ function renderItems(){
 const findItem=id=>id==='ref'?combo.ref:combo.items.find(x=>x.id===id);
 $('#items').addEventListener('input',e=>{const el=e.target,row=el.closest('.tr');if(!row)return;const x=findItem(row.dataset.id);if(!x)return;
   if(el.dataset.act==='vol'){x.vol=+el.value;saveCombo()}
-  if(el.dataset.act==='name'){const l=L(x.id);if(l){l.name=el.value.slice(0,60);saveLayer(l)}}
   if(el.dataset.act==='incref'){combo.includeRef=el.checked;$('#incRef').checked=el.checked;saveCombo()}});
 $('#items').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const row=el.closest('.tr');const x=findItem(row.dataset.id);if(!x)return;const a=el.dataset.act;
   if(a==='mute'){x.muted=!x.muted;saveCombo();row.classList.toggle('off',x.muted);el.setAttribute('aria-pressed',x.muted);renderCSheet()}
   if(a==='nudge'){x.offset=+((x.offset||0)+ +el.dataset.v).toFixed(3);row.querySelector('output').textContent=x.offset.toFixed(2)+' s';saveCombo()}
   if(a==='sheet')openLayer(L(x.id));
+  if(a==='menu')openTrackMenu(L(x.id));
   if(a==='remove'){combo.items=combo.items.filter(y=>y!==x);saveCombo();renderItems();renderStudioSettings()}});
 
 /* add layers modal */
@@ -2133,23 +2208,21 @@ function renderLibrary(){
   const canAdd=combo&&!combo.temp;
   $('#libList').innerHTML=list.map(l=>{const inn=canAdd&&combo.items.some(x=>x.id===l.id);
     return `<div class="tr" data-id="${esc(l.id)}">
-    <div class="top">${roleBadge(l.role)}${srcBadge(l)}<input type="text" value="${esc(l.name)}" data-act="name" aria-label="name"><button class="delbtn" data-act="del" aria-label="${esc(t('common.delete'))}">✕</button></div>
+    <div class="top">${roleBadge(l.role)}${srcBadge(l)}<span class="tname">${esc(l.name)}</span><button class="more" data-act="menu" aria-label="${esc(t('track.more'))}">⋯</button></div>
     <div class="meta">${esc(layerMeta(l))}</div><canvas data-r="${l.role}"></canvas>
     <div class="acts"><button data-act="prev">${esc(prev.id===l.id?t('mySounds.stopListening'):t('mySounds.listen'))}</button><button data-act="sheet">${esc(t('tracks.sheetAndNotes'))}</button></div>
     <div class="row nw"><span class="muted">${esc(t('roles.label'))}</span><select data-act="role" style="flex:1" aria-label="${esc(t('roles.label'))}">${ROLES.map(r=>`<option value="${r}"${r===l.role?' selected':''}>${esc(roleName(r))}</option>`).join('')}</select></div>
     ${canAdd&&!inn&&fits(l)?`<div class="acts"><button data-act="add">${esc(t('mySounds.addTo'))} “${esc(combo.name)}”</button></div>`:''}</div>`}).join('');
   for(const cv of $$('#libList canvas')){const id=cv.closest('.tr').dataset.id;loadBuf(id).then(b=>wave(cv,b,cv.dataset.r)).catch(()=>{})}}
 $('#libFilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;libF=b.dataset.f;renderLibrary()});
-$('#libList').addEventListener('input',e=>{const el=e.target;if(el.dataset.act!=='name')return;const l=L(el.closest('.tr').dataset.id);l.name=el.value.slice(0,60);saveLayer(l)});
 $('#libList').addEventListener('change',e=>{const el=e.target;if(el.dataset.act!=='role')return;const l=L(el.closest('.tr').dataset.id);l.role=el.value;saveLayer(l);renderLibrary()});
 $('#libList').addEventListener('click',async e=>{const el=e.target.closest('[data-act]');if(!el||el.tagName==='SELECT'||el.tagName==='INPUT')return;const l=L(el.closest('.tr').dataset.id);const a=el.dataset.act;
   if(a==='prev'){if(prev.id===l.id)stopPreview();else await startPreview(l);renderLibrary()}
   if(a==='sheet')openLayer(l);
+  if(a==='menu')openTrackMenu(l);
   if(a==='add'){combo.items.push({id:l.id,vol:1,muted:false,offset:0});saveCombo();toast(t('common.saved'));renderLibrary()}
-  if(a==='del'){if(!confirm(t('mySounds.deleteConfirm',{n:l.name})))return;stopPreview();layers=layers.filter(x=>x!==l);DB.del('layers',l.id).catch(()=>{});DB.del('audio',l.id).catch(()=>{});bufs.delete(l.id);
-    for(const p of l.photos||[])DB.del('audio',p).catch(()=>{});
-    for(const c of combos){const n=c.items.length;c.items=c.items.filter(x=>x.id!==l.id);if(c.items.length!==n)DB.put('combos',c).catch(()=>{})}renderLibrary()}});
-async function startPreview(l){stopPreview();const c=AC();const b=await loadBuf(l.id);if(!b)return;const s=c.createBufferSource();s.buffer=b;s.loop=l.kind==='loop';s.connect(c.destination);s.start();if(s.loop)s.stop(c.currentTime+b.duration*2);
+  if(a==='del'){if(!confirm(t('mySounds.deleteConfirm',{n:l.name})))return;deleteLayer(l)}});
+async function startPreview(l){stopPreview();const c=AC();const b=await loadBuf(l.id);if(!b)return;const s=c.createBufferSource();s.buffer=b;s.loop=l.kind==='loop';s.connect(out(c));s.start();if(s.loop)s.stop(c.currentTime+b.duration*2);
   s.onended=()=>{if(prev.src===s){prev={src:null,id:null};if(view==='library')renderLibrary()}};prev={src:s,id:l.id}}
 function stopPreview(){if(prev.src){try{prev.src.onended=null;prev.src.stop()}catch(e){}}prev={src:null,id:null}}
 
@@ -2723,7 +2796,7 @@ function wpStop(){for(const n of wp.nodes){try{n.stop()}catch(e){}}wp.nodes=[];w
 async function wpPlay(key,ids,loopTimes){
   if(wp.id===key){wpStop();return}wpStop();const c=AC();
   const bs=await Promise.all(ids.map(id=>loadBuf(id)));const T0=c.currentTime+.08;let maxEnd=0;
-  ids.forEach((id,i)=>{const b=bs[i],l=L(id);if(!b||!l)return;const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);
+  ids.forEach((id,i)=>{const b=bs[i],l=L(id);if(!b||!l)return;const s=c.createBufferSource();s.buffer=b;s.connect(out(c));
     if(l.kind==='loop'){s.loop=true;s.start(T0);s.stop(T0+b.duration*loopTimes);maxEnd=Math.max(maxEnd,b.duration*loopTimes)}else{s.start(T0);maxEnd=Math.max(maxEnd,b.duration)}wp.nodes.push(s)});
   wp.id=key;const btn=$(`.wzPlay[data-k="${key}"]`);btn&&btn.setAttribute('aria-pressed','true');
   const my=key;setTimeout(()=>{if(wp.id===my)wpStop()},maxEnd*1000+200)}
@@ -2732,7 +2805,7 @@ const exBufs={};
 async function wpPlayEx(r){
   const key='ex-'+r;if(wp.id===key){wpStop();return}wpStop();const c=AC();
   if(!exBufs[r]){const loop=r==='groove'||r==='both';const o=await synthBars(DEMO[r],DEMO.bpm,loop);const b=c.createBuffer(1,o.f.length,o.sr);b.copyToChannel(o.f,0);exBufs[r]={b,loop}}
-  const {b,loop}=exBufs[r],s=c.createBufferSource();s.buffer=b;s.connect(c.destination);const T0=c.currentTime+.05;
+  const {b,loop}=exBufs[r],s=c.createBufferSource();s.buffer=b;s.connect(out(c));const T0=c.currentTime+.05;
   const dur=loop?b.duration*2:b.duration;if(loop)s.loop=true;s.start(T0);s.stop(T0+dur);wp.nodes.push(s);wp.id=key;
   const btn=$(`.wzPlay[data-k="${key}"]`);btn&&btn.setAttribute('aria-pressed','true');setTimeout(()=>{if(wp.id===key)wpStop()},dur*1000+150)}
 
@@ -2755,7 +2828,7 @@ function drawWiz(){
   $('#wzLangLbl').textContent=t('welcome.language');$$('#wzLang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   $('#wzBack').textContent=t('welcome.back');$('#wzBack').hidden=first;
   $('#wzSkip').textContent=t('welcome.skipGuide');$('#wzSkip').hidden=s==='where';
-  $('#wzNext').textContent=s==='where'?t('welcome.finish'):t('welcome.next');$('#wzNext').hidden=s==='choose';$('#wzNext').disabled=false;
+  $('#wzNext').textContent=s==='where'?t('welcome.finish'):first?t('welcome.start'):t('welcome.next');$('#wzNext').hidden=s==='choose';$('#wzNext').disabled=false;
   const hasDemo=!!(L('demo-groove')&&L('demo-melody'));
   if(s==='welcome')B.innerHTML=`<div class="wzFig" style="margin:8px 0 28px"><svg viewBox="0 0 300 305" style="width:min(60vw,240px)" role="img" aria-label="Handpan">${handpanDeco(settings.notes)}</svg></div>
     <h2>${esc(t('welcome.intro.title'))}</h2><p>${esc(t('welcome.intro.text'))}</p>
@@ -2879,10 +2952,70 @@ function lpLoopData(){const s0=Math.round(lp.start*lp.sr),n=Math.round(lp.L*lp.s
 $('#lpEarlier').addEventListener('click',()=>{lp.start=Math.max(0,lp.start-lp.bl);const pl=!!lp.src;lpStopPlay();drawLp();if(pl)$('#lpListen').click()});
 $('#lpLater').addEventListener('click',()=>{lp.start=Math.min(lp.seg.length/lp.sr-lp.L,lp.start+lp.bl);const pl=!!lp.src;lpStopPlay();drawLp();if(pl)$('#lpListen').click()});
 $('#lpListen').addEventListener('click',()=>{if(lp.src){lpStopPlay();drawLp();return}const c=AC(),f=lpLoopData(),b=c.createBuffer(1,f.length,lp.sr);b.copyToChannel(f,0);
-  const s=c.createBufferSource();s.buffer=b;s.loop=true;s.connect(c.destination);s.start();lp.src=s;drawLp()});
+  const s=c.createBufferSource();s.buffer=b;s.loop=true;s.connect(out(c));s.start();lp.src=s;drawLp()});
 function lpDone(ok){lpStopPlay();$('#lpModal').hidden=true;const r=lp.resolve;lp.resolve=null;if(r)r(ok?lp.start:null)}
 $('#lpUse').addEventListener('click',()=>lpDone(true));
 $('#lpDiscard').addEventListener('click',()=>lpDone(false));
+
+/* ================= track actions: rename, louder, duplicate, download, share, delete ================= */
+let tm=null;
+function refreshTrackViews(){if(view==='library')renderLibrary();if(view==='studio'){renderItems();renderCSheet()}}
+function openTrackMenu(l){if(!l)return;tm=l;$('#tmTitle').textContent=l.name;$('#tmMeta').innerHTML=roleBadge(l.role)+srcBadge(l)+`<span class="muted">${esc(layerMeta(l))}</span>`;$('#trackMenu').hidden=false}
+const closeTrackMenu=()=>{$('#trackMenu').hidden=true};
+$('#tmClose').addEventListener('click',closeTrackMenu);
+$('#trackMenu').addEventListener('click',e=>{if(e.target.id==='trackMenu')closeTrackMenu()});
+
+/* rename */
+$('#tmRename').addEventListener('click',()=>{closeTrackMenu();$('#renInput').value=tm.name;$('#renModal').hidden=false;setTimeout(()=>{$('#renInput').focus();$('#renInput').select()},50)});
+$('#renCancel').addEventListener('click',()=>{$('#renModal').hidden=true});
+function doRename(){const v=$('#renInput').value.trim().slice(0,60);if(v&&tm){tm.name=v;saveLayer(tm);refreshTrackViews()}$('#renModal').hidden=true}
+$('#renSave').addEventListener('click',doRename);
+$('#renInput').addEventListener('keydown',e=>{if(e.key==='Enter')doRename()});
+
+/* make louder: raise to the loudest level that doesn't distort */
+function toPcm(f){const i16=new Int16Array(f.length);for(let i=0;i<f.length;i++){const v=Math.max(-1,Math.min(1,f[i]));i16[i]=v<0?v*32768:v*32767}return i16}
+function monoOf(b){if(b.numberOfChannels===1)return b.getChannelData(0).slice();const n=b.length,o=new Float32Array(n),ch=b.numberOfChannels;for(let c=0;c<ch;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)o[i]+=d[i]/ch}return o}
+$('#tmLouder').addEventListener('click',async()=>{const l=tm;closeTrackMenu();const b=await loadBuf(l.id);if(!b)return;
+  const f=monoOf(b);let pk=0;for(let i=0;i<f.length;i++){const a=Math.abs(f[i]);if(a>pk)pk=a}
+  if(pk<1e-4||pk>=.85){toast(t('track.alreadyLoud'));return}
+  const g=.9/pk;for(let i=0;i<f.length;i++)f[i]*=g;
+  await DB.put('audio',{id:l.id,pcm:toPcm(f).buffer,sr:b.sampleRate});
+  const nb=AC().createBuffer(1,f.length,b.sampleRate);nb.copyToChannel(f,0);bufs.set(l.id,nb);
+  toast(t('track.louderDone',{db:(20*Math.log10(g)).toFixed(1)}));refreshTrackViews()});
+
+/* duplicate */
+$('#tmDup').addEventListener('click',async()=>{const l=tm;closeTrackMenu();const r=await DB.get('audio',l.id);if(!r)return;const id=uid();
+  await DB.put('audio',Object.assign({},r,{id}));
+  const nl=JSON.parse(JSON.stringify(l));Object.assign(nl,{id,name:t('track.copyName',{n:l.name}).slice(0,60),created:Date.now(),photos:[],src:l.src==='demo'?'rec':l.src});
+  layers.push(nl);await saveLayer(nl);toast(t('track.duplicated'));refreshTrackViews()});
+
+/* download / share as WAV (exact length, so loops stay seamless) */
+function wavBlob(b){const ch=Math.min(2,b.numberOfChannels),n=b.length,sr=b.sampleRate,dv=new DataView(new ArrayBuffer(44+n*ch*2));
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');dv.setUint32(4,36+n*ch*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,ch,true);
+  dv.setUint32(24,sr,true);dv.setUint32(28,sr*ch*2,true);dv.setUint16(32,ch*2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*ch*2,true);
+  const data=[];for(let c=0;c<ch;c++)data.push(b.getChannelData(c));let o=44;
+  for(let i=0;i<n;i++)for(let c=0;c<ch;c++){const v=Math.max(-1,Math.min(1,data[c][i]));dv.setInt16(o,v<0?v*32768:v*32767,true);o+=2}
+  return new Blob([dv],{type:'audio/wav'})}
+async function trackFile(l){const b=await loadBuf(l.id);return b?new File([wavBlob(b)],safeName(l.name)+'.wav',{type:'audio/wav'}):null}
+$('#tmDownload').addEventListener('click',async()=>{const l=tm;closeTrackMenu();downloadFile(await trackFile(l))});
+$('#tmShare').addEventListener('click',async()=>{const l=tm;closeTrackMenu();shareFile(await trackFile(l))});
+
+/* delete */
+function deleteLayer(l){stopPreview();layers=layers.filter(x=>x!==l);DB.del('layers',l.id).catch(()=>{});DB.del('audio',l.id).catch(()=>{});bufs.delete(l.id);
+  for(const p of l.photos||[])DB.del('audio',p).catch(()=>{});
+  for(const c of [...combos,...(combo&&combo.temp?[combo]:[])]){const n=c.items.length;c.items=c.items.filter(x=>x.id!==l.id);if(c.items.length!==n&&!c.temp)DB.put('combos',c).catch(()=>{})}
+  refreshTrackViews()}
+$('#tmDelete').addEventListener('click',()=>{const l=tm;if(!confirm(t('mySounds.deleteConfirm',{n:l.name})))return;closeTrackMenu();deleteLayer(l)});
+
+/* start over: delete everything on this phone */
+$('#resetAll').addEventListener('click',async()=>{
+  if(!confirm(t('reset.confirm')))return;
+  try{if(tp.state!=='idle')await stopPressed()}catch(e){}try{jamStop()}catch(e){}try{closeMic(true)}catch(e){}
+  try{const d=await DB.open();d&&d.close()}catch(e){}
+  await new Promise(r=>{try{const q=indexedDB.deleteDatabase('handpan-layers');q.onsuccess=q.onerror=q.onblocked=()=>r()}catch(e){r()}});
+  const keep=lang;try{for(const k of Object.keys(localStorage))if(k.startsWith('hl.'))localStorage.removeItem(k)}catch(e){}
+  LS.set('lang',keep);location.reload()});
 
 }
 </script>
