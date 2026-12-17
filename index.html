@@ -66,6 +66,7 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
     <h1 id="logo">Pan<span>loop</span></h1>
     <div class="lang" role="group" aria-label="Language"><button id="lang-en" aria-pressed="true">EN</button><button id="lang-es" aria-pressed="false">ES</button></div>
   </div>
+  <div class="storeWarn" id="storeWarn" hidden data-i="backup.noStorageBanner"></div>
   <nav class="tabs" aria-label="Sections">
     <button id="navHome" data-view="home" data-i="nav.home">Home</button>
     <button id="navLib" data-view="library" data-i="nav.mySounds">My sounds</button>
@@ -83,7 +84,8 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 .choice.play{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2)}
 .choice.rec{background:var(--rec);color:#fff;border-color:var(--rec)}
 .minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tipwrap{position:relative}.tipwrap>.recHero{padding-right:48px}.tipwrap>.i.corner{position:absolute;top:10px;right:10px;background:var(--s1)}
+.tipwrap{position:relative}.tipwrap>.storeWarn{background:#4a2a22;color:#ffd9cf;border:1px solid #7a3d31;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:16px}
+.recHero{padding-right:48px}.tipwrap>.i.corner{position:absolute;top:10px;right:10px;background:var(--s1)}
 .tipwrap>.recHero+.i.corner{color:#fff;border-color:#fff;background:transparent}
 .withtip{display:flex;gap:8px;align-items:center}.withtip>button:not(.i){flex:1}
 .lockline{display:flex;gap:8px;align-items:center;color:var(--mute)}
@@ -101,7 +103,7 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
   <section id="homeMain">
     <div class="tipwrap"><button class="choice rec recHero" id="hRec"><span data-i="home.record.title">Record something new</span></button><button class="i corner" data-tip="home.record.hint">i</button></div>
     <div class="minis" style="margin-top:12px">
-      <div class="tipwrap"><button id="hPlay"><span data-i="home.play.title">Play with what I have</span></button><button class="i corner" data-tip="home.play.hint">i</button></div>
+      <div class="tipwrap"><button id="hPlay"><span data-i="home.play.title">Play my sounds together</span></button><button class="i corner" data-tip="home.play.hint">i</button></div>
       <div class="tipwrap"><button id="hJam"><span data-i="home.justPlay.title">Jam over a groove</span></button><button class="i corner" data-tip="home.justPlay.hint">i</button></div>
     </div>
     <section class="panel">
@@ -303,6 +305,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 <main id="vLibrary" class="wrap" hidden>
   <section class="panel">
     <div class="row nw"><h2 data-i="mySounds.title" style="flex:1">My sounds</h2><button class="i" data-tip="mySounds.tip">i</button></div>
+    <button id="libTogether" class="big" data-i="mySounds.playTogether">▶ Play several together</button>
     <div class="seg chips" id="libFilter"></div>
     <div class="row nw"><label class="filebtn alt"><span data-i="mySounds.import">+ Import a class recording</span><input type="file" id="importFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac"></label><button class="i" data-tip="mySounds.import.tip">i</button></div>
     <div class="muted" id="noLayers" data-i="mySounds.empty"></div>
@@ -372,6 +375,15 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
     <div class="body">
       <div class="field"><div class="lbl"><span data-i="handpan.hits">Hit types</span><button class="i" data-tip="handpan.hits.tip">i</button></div>
         <div id="hitList" class="tracks"></div><div class="eq"><button id="addHit" data-i="handpan.addHit">+ Add hit type</button></div></div>
+    </div>
+  </details>
+  <details class="card" id="cardBackup">
+    <summary><span data-i="backup.title">Your recordings</span><button class="i" data-tip="backup.tip">i</button></summary>
+    <div class="body">
+      <div id="bkState"></div>
+      <button id="bkMake" class="big" data-i="backup.make">Save a backup</button>
+      <div id="bkRes" class="field" hidden><div class="muted" id="bkInfo"></div><div class="eq"><button id="bkShare" class="big" data-i="common.share">Share</button><button id="bkDl" data-i="common.download">Download</button></div></div>
+      <label class="filebtn alt"><span data-i="backup.restore">Restore from a backup</span><input type="file" id="bkFile" accept=".zip,application/zip"></label>
     </div>
   </details>
   <details class="card" id="cardGuide">
@@ -466,7 +478,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <h2 data-i="addDialog.title">Add layers</h2>
   <div class="muted" id="amHint"></div>
   <div class="tracks" id="amList"></div>
-  <div class="eq"><button id="amDone" class="big" data-i="common.done">Done</button></div>
+  <div class="eq"><button id="amDone" class="big listenbtn" style="margin:0">Done</button></div>
 </div></div>
 
 <div class="modal" id="impModal" hidden><div class="box">
@@ -1003,8 +1015,8 @@ en:{
 "nav.settings":"Settings",
 
 /* home */
-"home.play.title":"Play with what I have",
-"home.play.hint":"Combine your layers and listen.",
+"home.play.title":"Play my sounds together",
+"home.play.hint":"Pick two or more recordings and hear them at the same time. You can save them as a combination.",
 "home.record.title":"Record something new",
 "home.record.hint":"A groove, a melody, a harmony or both hands.",
 "home.justPlay.title":"Jam over a groove",
@@ -1372,7 +1384,7 @@ en:{
 "welcome.melody.playBoth":"Hear them together",
 "welcome.melody.saved":"Saved! Listen to both together.",
 "welcome.where.title":"Where everything is",
-"welcome.where.home":"Record something new, play with what you have, or jam over a groove.",
+"welcome.where.home":"Record something new, play your sounds together, or jam over a groove.",
 "welcome.where.mySounds":"All your tracks, including class recordings, notes and photos.",
 "welcome.where.settings":"Your handpan, your headphones and delay, and this guide again.",
 "welcome.where.info":"Tap ⓘ on anything to see what it does.",
@@ -1513,6 +1525,26 @@ en:{
 "meet.saved":"Panloop now knows your handpan",
 "meet.known":"Panloop knows your handpan",
 "meet.outdated":"The number of notes changed. Meet it again so Panloop knows all of them.",
+/* backup */
+"backup.title":"Your recordings",
+"backup.tip":"Your recordings are saved in this browser on this phone. New versions of Panloop don't erase them. They can be lost if you clear the browser's data, uninstall the browser, change phones, or open Panloop from a different address. A backup is one .zip file with all your recordings (as WAV files you can play anywhere), combinations, notes and photos. Keep it in Google Drive, for example.",
+"backup.make":"Save a backup",
+"backup.making":"Making the backup…",
+"backup.ready":"{n} · {s} MB",
+"backup.failed":"Couldn't make the backup",
+"backup.restore":"Restore from a backup",
+"backup.restored":"Restored {t} track(s) and {c} combination(s)",
+"backup.notBackup":"That file isn't a Panloop backup",
+"backup.kept":"Kept on this phone. The browser won't clear them to free up space.",
+"backup.mayClear":"Saved on this phone. If the phone runs very low on space, the browser could clear them, so save a backup now and then.",
+"backup.noStorage":"This browser isn't letting Panloop save anything right now. Recordings will be lost when you close it.",
+"backup.noStorageBanner":"This browser isn't letting Panloop save your recordings (private mode?). They'll be lost when you close it.",
+"backup.used":"Using {mb} MB.",
+"backup.last":"Last backup: {d}",
+"backup.never":"No backup yet",
+"mySounds.playTogether":"▶ Play several together",
+"addDialog.playTogether":"Play them together",
+"addDialog.play":"Play",
 },
 es:{
 /* common */
@@ -1535,8 +1567,8 @@ es:{
 "nav.settings":"Ajustes",
 
 /* home */
-"home.play.title":"Jugar con lo que tengo",
-"home.play.hint":"Combiná tus pistas y escuchá.",
+"home.play.title":"Escuchar mis sonidos juntos",
+"home.play.hint":"Elegí dos o más grabaciones y escuchalas al mismo tiempo. Podés guardarlas como combinación.",
 "home.record.title":"Grabar algo nuevo",
 "home.record.hint":"Un groove, una melodía, una armonía o las dos manos.",
 "home.justPlay.title":"Zapar sobre un groove",
@@ -1904,7 +1936,7 @@ es:{
 "welcome.melody.playBoth":"Escucharlos juntos",
 "welcome.melody.saved":"¡Guardada! Escuchá los dos juntos.",
 "welcome.where.title":"Dónde está cada cosa",
-"welcome.where.home":"Grabá algo nuevo, jugá con lo que tenés o zapá sobre un groove.",
+"welcome.where.home":"Grabá algo nuevo, escuchá tus sonidos juntos o zapá sobre un groove.",
 "welcome.where.mySounds":"Todas tus pistas, incluidas las grabaciones de clase, notas y fotos.",
 "welcome.where.settings":"Tu handpan, tus auriculares y el retraso, y esta guía de nuevo.",
 "welcome.where.info":"Tocá ⓘ en cualquier cosa para ver qué hace.",
@@ -2045,6 +2077,26 @@ es:{
 "meet.saved":"Panloop ya conoce tu handpan",
 "meet.known":"Panloop conoce tu handpan",
 "meet.outdated":"Cambió la cantidad de notas. Volvé a hacerlo para que Panloop las conozca todas.",
+/* backup */
+"backup.title":"Tus grabaciones",
+"backup.tip":"Tus grabaciones se guardan en este navegador, en este celular. Las versiones nuevas de Panloop no las borran. Se pueden perder si borrás los datos del navegador, lo desinstalás, cambiás de celular o abrís Panloop desde otra dirección. Una copia de seguridad es un solo archivo .zip con todas tus grabaciones (en WAV, que se escuchan en cualquier lado), combinaciones, notas y fotos. Guardala, por ejemplo, en Google Drive.",
+"backup.make":"Guardar una copia de seguridad",
+"backup.making":"Armando la copia…",
+"backup.ready":"{n} · {s} MB",
+"backup.failed":"No se pudo armar la copia",
+"backup.restore":"Recuperar desde una copia",
+"backup.restored":"Se recuperaron {t} pista(s) y {c} combinación(es)",
+"backup.notBackup":"Ese archivo no es una copia de Panloop",
+"backup.kept":"Guardadas en este celular. El navegador no las borra para liberar espacio.",
+"backup.mayClear":"Guardadas en este celular. Si el celular se queda casi sin espacio, el navegador podría borrarlas: guardá una copia cada tanto.",
+"backup.noStorage":"Este navegador no deja que Panloop guarde nada ahora. Las grabaciones se pierden al cerrarlo.",
+"backup.noStorageBanner":"Este navegador no deja que Panloop guarde tus grabaciones (¿modo incógnito?). Se pierden al cerrarlo.",
+"backup.used":"Ocupan {mb} MB.",
+"backup.last":"Última copia: {d}",
+"backup.never":"Todavía no hay copias",
+"mySounds.playTogether":"▶ Escuchar varias juntas",
+"addDialog.playTogether":"Escucharlas juntas",
+"addDialog.play":"Reproducir",
 }};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2305,7 +2357,7 @@ function showView(v){
   for(const [id,name] of [['#vHome','home'],['#vStudio','studio'],['#vLibrary','library'],['#vJam','jam'],['#vSettings','settings']])$(id).hidden=name!==v;
   $('#tbar').hidden=v!=='studio';document.body.classList.toggle('studio',v==='studio');
   $$('nav.tabs button').forEach(b=>{if(b.dataset.view===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  if(v==='home')renderHome();if(v==='library')renderLibrary();if(v==='settings'){renderPan();renderSync()}if(v==='jam')renderJam();if(v==='studio')renderStudio();
+  if(v==='home')renderHome();if(v==='library')renderLibrary();if(v==='settings'){renderPan();renderSync();if(typeof renderBackup==='function')renderBackup()}if(v==='jam')renderJam();if(v==='studio')renderStudio();
   hideTip();window.scrollTo(0,0)}
 $$('nav.tabs button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 $('#logo').addEventListener('click',()=>showView('home'));
@@ -2321,7 +2373,8 @@ function renderHome(){
   $('#noCombos').hidden=list.length>0;
   $('#comboList').innerHTML=list.map(c=>`<button class="li" data-id="${esc(c.id)}"><b>${esc(c.name)}</b><span class="dots3">${[...new Set(c.items.map(i=>L(i.id)&&L(i.id).role).filter(Boolean))].map(r=>roleBadge(r)).join('')}</span><span class="muted">${esc(t('combination.meta',{n:c.items.length,bpm:c.bpm,b:c.beat}))}</span></button>`).join('')}
 $('#comboList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const c=combos.find(x=>x.id===b.dataset.id);if(c)openStudio(c)});
-$('#hPlay').addEventListener('click',()=>{combo=newCombo(t('combination.defaultName',{n:combos.length+1}));openStudio();openAdd()});
+function playTogether(){combo=newCombo(t('combination.defaultName',{n:combos.length+1}));openStudio();openAdd(true)}
+$('#hPlay').addEventListener('click',playTogether);
 $('#hRec').addEventListener('click',()=>openRecModal());
 $('#hJam').addEventListener('click',()=>showView('jam'));
 
@@ -2425,8 +2478,10 @@ $('#items').addEventListener('click',e=>{const el=e.target.closest('[data-act]')
 
 /* add layers modal */
 const fits=l=>!combo.items.length||(l.bpm===combo.bpm&&l.beat===combo.beat);
-function openAdd(){drawAdd();$('#addModal').hidden=false}
+let addPlay=false;
+function openAdd(play){addPlay=!!play;drawAdd();$('#addModal').hidden=false}
 function drawAdd(){
+  $('#amDone').innerHTML=addPlay&&combo.items.length?`<span class="tri"></span>${esc(t(combo.items.length>1?'addDialog.playTogether':'addDialog.play'))}`:esc(t('common.done'));
   $('#amHint').textContent=combo.items.length?t('addDialog.hint',{bpm:combo.bpm,b:combo.beat}):t('addDialog.hintAny');
   const sorted=[...layers].sort((a,b)=>(fits(b)-fits(a))||ROLES.indexOf(a.role)-ROLES.indexOf(b.role)||b.created-a.created);
   $('#amList').innerHTML=sorted.length?sorted.map(l=>{const inn=combo.items.some(x=>x.id===l.id),ok=inn||fits(l);
@@ -2437,7 +2492,7 @@ $('#amList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');
   else{if(!combo.items.length){combo.bpm=l.bpm;combo.beat=l.beat;if(l.kind==='loop'&&l.bars)combo.bars=l.bars}combo.items.push({id:l.id,vol:1,muted:false,offset:0})}
   if(combo.items.length&&combo.temp&&!combo.surprise)persistCombo();else saveCombo();
   drawAdd();renderItems();renderStudioSettings()});
-$('#amDone').addEventListener('click',()=>{$('#addModal').hidden=true;renderStudio()});
+$('#amDone').addEventListener('click',()=>{$('#addModal').hidden=true;renderStudio();if(addPlay&&combo.items.length&&tp.state==='idle')play();addPlay=false});
 $('#addLayers').addEventListener('click',()=>{$('#addChoice').hidden=false});
 const closeChoice=()=>{$('#addChoice').hidden=true};
 $('#acCancel').addEventListener('click',closeChoice);
@@ -2451,7 +2506,7 @@ let libF='all',prev={src:null,id:null};
 function renderLibrary(){
   $('#libFilter').innerHTML=['all',...ROLES,'class'].map(f=>`<button data-f="${f}" aria-pressed="${f===libF}">${esc(f==='all'?t('mySounds.filterAll'):f==='class'?t('tracks.fromClass'):roleName(f))}</button>`).join('');
   const list=layers.filter(l=>libF==='all'||(libF==='class'?l.src==='class':l.role===libF)).sort((a,b)=>b.created-a.created);
-  $('#noLayers').hidden=layers.length>0;
+  $('#noLayers').hidden=layers.length>0;$('#libTogether').hidden=layers.length<2;
   const canAdd=combo&&!combo.temp;
   $('#libList').innerHTML=list.map(l=>{const inn=canAdd&&combo.items.some(x=>x.id===l.id);
     return `<div class="tr" data-id="${esc(l.id)}">
@@ -2460,6 +2515,7 @@ function renderLibrary(){
     <div class="acts"><button data-act="prev">${esc(prev.id===l.id?t('mySounds.stopListening'):t('mySounds.listen'))}</button><button data-act="sheet">${esc(t('tracks.sheetAndNotes'))}</button></div>
     ${canAdd&&!inn&&fits(l)?`<div class="acts"><button data-act="add">${esc(t('mySounds.addTo'))} “${esc(combo.name)}”</button></div>`:''}</div>`}).join('');
   for(const cv of $$('#libList canvas')){const id=cv.closest('.tr').dataset.id;loadBuf(id).then(b=>wave(cv,b,cv.dataset.r)).catch(()=>{})}}
+$('#libTogether').addEventListener('click',()=>{stopPreview();playTogether()});
 $('#libFilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;libF=b.dataset.f;renderLibrary()});
 $('#libList').addEventListener('click',async e=>{const el=e.target.closest('[data-act]');if(!el||el.tagName==='SELECT'||el.tagName==='INPUT')return;const l=L(el.closest('.tr').dataset.id);const a=el.dataset.act;
   if(a==='prev'){if(prev.id===l.id)stopPreview();else await startPreview(l);renderLibrary()}
@@ -3568,6 +3624,75 @@ function renderMeetStatus(){const p=settings.pan,el=$('#meetState');if(!el)retur
   el.innerHTML=`<b>${esc(p.scale||t('meet.known'))}</b><br><span class="muted">${esc(names)}</span>${(p.n||0)!==(settings.notes||8)?`<br><span class="warnTxt">${esc(t('meet.outdated'))}</span>`:''}`;
   $('#meetOpen').textContent=t('meet.again2')}
 try{Object.assign(window.__panloopTest||(window.__panloopTest={}),{yinPitch,noteName,guessScale,hitFeatures})}catch(e){}
+
+/* ================= keeping recordings safe =================
+   Recordings live in this browser's storage on this phone. New versions of Panloop don't touch them,
+   but the browser can clear them (low space, clearing site data), so: ask the browser to keep them,
+   warn if storage isn't available, and let people save and restore a backup file (.zip with WAVs). */
+let storeOk=true,persisted=null;
+async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){persisted=await navigator.storage.persisted();if(!persisted)persisted=await navigator.storage.persist()}}catch(e){}return persisted}
+DB.open().then(d=>{if(!d){storeOk=false;$('#storeWarn').hidden=false}else askPersist().then(renderBackup)});
+// --- zip (stored, no compression) ---
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function makeZip(files){const parts=[],cen=[];let off=0;const enc=new TextEncoder();
+  for(const f of files){const name=enc.encode(f.name),d=f.data,crc=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,name.length,true);
+    parts.push(h.buffer,name,d);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+    cen.push(c.buffer,name);off+=30+name.length+d.length}
+  const cs=cen.reduce((a,b)=>a+(b.byteLength||b.length),0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e.buffer],{type:'application/zip'})}
+async function readZip(blob){const b=new Uint8Array(await blob.arrayBuffer()),v=new DataView(b.buffer);let e=-1;
+  for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}if(e<0)throw new Error('zip');
+  const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const out={},dec=new TextDecoder();
+  for(let k=0;k<n;k++){const meth=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+    const name=dec.decode(b.subarray(p+46,p+46+nl));const lnl=v.getUint16(lo+26,true),lxl=v.getUint16(lo+28,true),ds=lo+30+lnl+lxl;let data=b.subarray(ds,ds+cs);
+    if(meth===8)data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    out[name]=data;p+=46+nl+xl+cl}return out}
+function wavBytes(src,sr){const i16=src instanceof ArrayBuffer?new Int16Array(src):src,n=i16.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  new Int16Array(b,44).set(i16);return new Uint8Array(b)}
+function wavPcm(u){const v=new DataView(u.buffer,u.byteOffset,u.byteLength);let p=12,sr=44100,data=null;
+  while(p+8<=u.length){const id=String.fromCharCode(u[p],u[p+1],u[p+2],u[p+3]),sz=v.getUint32(p+4,true);if(id==='fmt ')sr=v.getUint32(p+12,true);if(id==='data'){data=u.slice(p+8,p+8+sz);break}p+=8+sz+(sz&1)}
+  return{pcm:data.buffer,sr}}
+const extOf=t=>(/jpeg|jpg/.test(t)?'jpg':/png/.test(t)?'png':/webp/.test(t)?'webp':/mpeg|mp3/.test(t)?'mp3':/wav/.test(t)?'wav':/ogg/.test(t)?'ogg':/mp4|m4a|aac/.test(t)?'m4a':'bin');
+const safeFile=s=>String(s||'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,40)||'track';
+async function makeBackup(){
+  const audio=await DB.all('audio'),files=[],index=[];const enc=new TextEncoder();
+  for(const r of audio){const l=layers.find(x=>x.id===r.id);
+    if(r.pcm){const name=`audio/${safeFile(l&&l.name)} - ${r.id}.wav`;files.push({name,data:wavBytes(r.pcm,r.sr)});index.push({id:r.id,file:name,pcm:true})}
+    else if(r.blob){const ty=r.blob.type||'',name=`files/${r.id}.${extOf(ty)}`;files.push({name,data:new Uint8Array(await r.blob.arrayBuffer())});index.push({id:r.id,file:name,type:ty,fname:r.blob.name||''})}}
+  const manifest={app:'Panloop',version:1,date:new Date().toISOString(),layers,combos,audio:index,
+    settings:{notes:settings.notes,hits:settings.hits,pan:settings.pan||null,examples:settings.examples||null}};
+  files.unshift({name:'panloop.json',data:enc.encode(JSON.stringify(manifest))});
+  const d=new Date(),stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  return new File([makeZip(files)],`Panloop backup ${stamp}.zip`,{type:'application/zip'})}
+async function restoreBackup(file){
+  const z=await readZip(file);if(!z['panloop.json'])throw new Error('not a Panloop backup');
+  const m=JSON.parse(new TextDecoder().decode(z['panloop.json']));let nl=0,nc=0;
+  for(const a of m.audio||[]){if(await DB.get('audio',a.id))continue;const u=z[a.file];if(!u)continue;
+    if(a.pcm){const w=wavPcm(u);await DB.put('audio',{id:a.id,pcm:w.pcm,sr:w.sr})}
+    else{const bl=a.fname?new File([u],a.fname,{type:a.type}):new Blob([u],{type:a.type});await DB.put('audio',{id:a.id,blob:bl})}}
+  for(const l of m.layers||[])if(!layers.some(x=>x.id===l.id)){layers.push(l);await saveLayer(l);nl++}
+  for(const c of m.combos||[])if(!combos.some(x=>x.id===c.id)){c.temp=false;combos.push(c);await DB.put('combos',c);nc++}
+  const s=m.settings||{};if(s.pan&&!settings.pan)settings.pan=s.pan;
+  for(const h of s.hits||[])if(!settings.hits.some(x=>x.id===h.id))settings.hits.push(h);
+  if(s.examples&&!settings.examples)settings.examples=s.examples;saveSettings();
+  return{nl,nc}}
+let backupFile=null;
+$('#bkMake').addEventListener('click',async()=>{const b=$('#bkMake');b.disabled=true;$('#bkState').textContent=t('backup.making');
+  try{backupFile=await makeBackup();LS.set('lastBackup',Date.now());$('#bkRes').hidden=false;$('#bkInfo').textContent=t('backup.ready',{n:backupFile.name,s:(backupFile.size/1048576).toFixed(1)})}
+  catch(e){console.error(e);toast(t('backup.failed'))}finally{b.disabled=false;renderBackup()}});
+$('#bkShare').addEventListener('click',()=>backupFile&&shareFile(backupFile));
+$('#bkDl').addEventListener('click',()=>backupFile&&downloadFile(backupFile));
+$('#bkFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const r=await restoreBackup(f);toast(t('backup.restored',{t:r.nl,c:r.nc}));renderHome();if(view==='library')renderLibrary();renderPan()}
+  catch(err){console.error(err);toast(t('backup.notBackup'))}});
+async function renderBackup(){const el=$('#bkState');if(!el)return;let used='';
+  try{const est=await navigator.storage.estimate();used=t('backup.used',{mb:((est.usage||0)/1048576).toFixed(1)})}catch(e){}
+  const last=LS.get('lastBackup',0);
+  el.innerHTML=`${!storeOk?`<span class="warnTxt">${esc(t('backup.noStorage'))}</span>`:persisted?esc(t('backup.kept')):esc(t('backup.mayClear'))}${used?' '+esc(used):''}<br><span class="muted">${esc(last?t('backup.last',{d:new Date(last).toLocaleDateString(lang==='es'?'es-AR':'en-GB')}):t('backup.never'))}</span>`}
 
 }
 </script>
