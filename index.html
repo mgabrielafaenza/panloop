@@ -294,28 +294,28 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
     </div>
   </details>
 
-  <details class="card" id="cardCSheet">
-    <summary><span data-i="combinationSheet.title">Sheet</span><button class="i" data-tip="combinationSheet.tip">i</button></summary>
-    <div class="body">
-      <div class="muted" id="csEmpty" data-i="combinationSheet.empty"></div>
-      <div id="csPreview" class="tracks"></div>
-      <div id="csPdf"></div>
-    </div>
-  </details>
-
   <details class="card" id="cardClass">
     <summary><span data-i="classNotes.title">Class notes &amp; photos</span><button class="i" data-tip="classNotes.tip">i</button></summary>
     <div class="body" id="comboClass"></div>
   </details>
 
-  <details class="card exp" id="cardExport">
-    <summary><span data-i="mp3.title">Export MP3</span><button class="i" data-tip="mp3.tip">i</button></summary>
+  <details class="card" id="cardShare">
+    <summary><span data-i="share.sectionTitle">Save &amp; share</span><button class="i" data-tip="share.sectionTip">i</button></summary>
     <div class="body">
+      <div class="sub" style="border:0;padding:0">
+        <h3><span data-i="share.pdfTitle">Sheet (PDF)</span><button class="i" data-tip="combinationSheet.tip">i</button></h3>
+        <div class="muted" id="csEmpty" data-i="combinationSheet.empty"></div>
+        <div id="csPdf"></div>
+        <div id="csPreview" class="tracks"></div>
+      </div>
+      <div class="sub">
+        <h3><span data-i="share.mp3Title">Audio (MP3)</span><button class="i" data-tip="mp3.tip">i</button></h3>
       <div class="row"><label class="row" style="gap:8px"><input type="checkbox" id="incRef"><span data-i="mp3.includeOriginal">Include original song</span></label><button class="i" data-tip="mp3.includeOriginal.tip">i</button></div>
       <div class="field"><div class="lbl"><label for="repeats" data-i="mp3.loopRepeats">Loop repeats</label><button class="i" data-tip="mp3.loopRepeats.tip">i</button></div><select id="repeats" style="width:110px"></select></div>
       <div class="row"><button id="mkMp3" class="big" data-i="mp3.create">Create MP3</button><span class="muted" id="expProg"></span></div>
       <div id="expBox" hidden class="field"><div class="muted" id="expInfo"></div><audio id="expAudio" controls style="width:100%"></audio>
         <div class="eq"><button id="shareBtn" class="big" data-i="common.share">Share</button><button id="dlBtn" data-i="common.download">Download</button><button class="i" data-tip="share.tip">i</button></div></div>
+      </div>
     </div>
   </details>
 </main>
@@ -1114,7 +1114,6 @@ en:{
 "drill.hint":"Applies when you press Play.",
 
 /* combinationSheet */
-"combinationSheet.title":"Sheet",
 "combinationSheet.tip":"The sheets of the layers in this combination, put together: groove on top, melody in the boxes. Muted layers are left out.",
 "combinationSheet.empty":"None of these layers has a written sheet yet. Tap “Sheet & notes” on a layer to write one.",
 
@@ -1128,7 +1127,6 @@ en:{
 "classNotes.noPhotos":"No photos yet. Add a photo of the whiteboard, for example.",
 
 /* mp3 */
-"mp3.title":"Export MP3",
 "mp3.tip":"Mixes all unmuted layers into one MP3 file. Then share it straight to a Google Drive folder.",
 "mp3.includeOriginal":"Include original song",
 "mp3.includeOriginal.tip":"When on, the original song is mixed into the MP3. Turn it off to export only your playing.",
@@ -1434,6 +1432,10 @@ en:{
 "sync.tip":"Headphones, delay correction and microphone. Set this up once so your recordings line up.",
 "print.title":"Sheets & PDF",
 "print.tip":"Only matters when you write sheets or make a PDF.",
+"share.sectionTitle":"Save & share",
+"share.sectionTip":"Save this combination as a PDF to print, or as an MP3 to listen to anywhere.",
+"share.pdfTitle":"Sheet (PDF)",
+"share.mp3Title":"Audio (MP3)",
 },
 es:{
 /* common */
@@ -1598,7 +1600,6 @@ es:{
 "drill.hint":"Se aplica al tocar Reproducir.",
 
 /* combinationSheet */
-"combinationSheet.title":"Hoja",
 "combinationSheet.tip":"Las hojas de las pistas de esta combinación, juntas: groove arriba, melodía en las casillas. Las pistas silenciadas no se incluyen.",
 "combinationSheet.empty":"Ninguna de estas pistas tiene una hoja escrita. Tocá “Hoja y notas” en una pista para escribirla.",
 
@@ -1612,7 +1613,6 @@ es:{
 "classNotes.noPhotos":"Todavía no hay fotos. Agregá, por ejemplo, una foto del pizarrón.",
 
 /* mp3 */
-"mp3.title":"Exportar MP3",
 "mp3.tip":"Mezcla todas las pistas activas en un solo MP3. Después compartilo directo a una carpeta de Google Drive.",
 "mp3.includeOriginal":"Incluir la canción original",
 "mp3.includeOriginal.tip":"Si está activado, la canción original se mezcla en el MP3. Desactivalo para exportar solo lo que tocaste.",
@@ -1918,6 +1918,10 @@ es:{
 "sync.tip":"Auriculares, corrección de retraso y micrófono. Configuralo una vez para que tus grabaciones queden a tiempo.",
 "print.title":"Hojas y PDF",
 "print.tip":"Solo importa cuando escribís hojas o armás un PDF.",
+"share.sectionTitle":"Guardar y compartir",
+"share.sectionTip":"Guardá esta combinación como PDF para imprimir o como MP3 para escuchar donde quieras.",
+"share.pdfTitle":"Hoja (PDF)",
+"share.mp3Title":"Audio (MP3)",
 }};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
