@@ -132,12 +132,10 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 .microw button{min-height:36px;font-size:16px}
 .nextrec{width:100%;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
 .nextrec .seg button{min-height:40px;padding:0 12px;font-size:17px}
-.startat{width:100%}
 .stack{display:grid;gap:12px}
 .bpmrow{gap:6px}.bpmrow input{width:72px;text-align:center}.bpmrow #bpmDown,.bpmrow #bpmUp{flex:0 0 44px;padding:0;font-size:22px}
 .listenbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:8px;font-weight:600}.listenbtn[aria-pressed=true]{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2)}
 .listenbtn .tri{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}.listenbtn .sq{width:11px;height:11px;background:currentColor;border-radius:2px}
-.startat input{width:90px}
 details.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
 details.card>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;font-size:20px;display:flex;align-items:center;gap:10px;min-height:52px}
 details.card>summary::-webkit-details-marker{display:none}
@@ -173,11 +171,6 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
       <div class="muted" id="loopLenTxt"></div>
     </div>
     <div class="row microw" id="micRow" hidden><span class="muted" data-i="studio.mic.on">Mic on</span><button id="micOff" data-i="studio.mic.turnOff">Turn mic off</button></div>
-    <div class="row startat">
-      <label for="startAt" data-i="studio.startFrom.label">Start from</label><button class="i" data-tip="studio.startFrom.tip">i</button>
-      <input id="startAt" type="number" min="0" step="0.1" inputmode="decimal"><span class="muted">s</span>
-      <div class="eq" style="width:100%"><button id="markHere" data-i="studio.startFrom.markHere">Mark here</button><button id="toZero" data-i="studio.startFrom.backToZero">Back to 0:00</button></div>
-    </div>
   </section>
 
   <details class="card" id="cardTempo">
@@ -1027,10 +1020,6 @@ en:{
 "studio.beatDots.tip":"Each dot is one beat. A dot with an orange ring starts a bar. While playing, the current beat lights up.",
 "studio.nextRecording.title":"What are you recording?",
 "studio.nextRecording.tip":"Choose what the next recording is. Its role helps you find and combine it later, and decides how its sheet looks.",
-"studio.startFrom.label":"Start from",
-"studio.startFrom.markHere":"Mark here",
-"studio.startFrom.backToZero":"Back to 0:00",
-"studio.startFrom.tip":"Where playback and recording begin, in seconds. While playing, tap “Mark here” to start from that moment next time.",
 
 /* tempo */
 "tempo.title":"Tempo & beat",
@@ -1520,10 +1509,6 @@ es:{
 "studio.beatDots.tip":"Cada punto es un tiempo. El punto con borde naranja empieza un compás. Mientras suena, se ilumina el tiempo actual.",
 "studio.nextRecording.title":"¿Qué vas a grabar?",
 "studio.nextRecording.tip":"Elegí qué es la próxima grabación. Su función te ayuda a encontrarla y combinarla después, y define cómo se ve su hoja.",
-"studio.startFrom.label":"Empezar desde",
-"studio.startFrom.markHere":"Marcar acá",
-"studio.startFrom.backToZero":"Volver a 0:00",
-"studio.startFrom.tip":"Dónde empiezan la reproducción y la grabación, en segundos. Mientras suena, tocá “Marcar acá” para empezar desde ese momento la próxima vez.",
 
 /* tempo */
 "tempo.title":"Tempo y compás",
@@ -2047,7 +2032,7 @@ async function play(){
   tempoPreviewStop();
   if(tp.state!=='idle'){await stopPressed();return}
   const c=AC();learnEl.pause();stopLadders();await preload();
-  const P=Math.max(0,+combo.startAt||0);
+  const P=0;
   tp.T0=c.currentTime+.12;tp.P=P;const s=schedule(c,out(c),tp.T0,P);tp.nodes=s.nodes;applyDrill(s.gains,tp.T0,P);startClick(tp.T0,P);
   tp.state='play';keepAwake(true);startWatch();renderTransport()}
 
@@ -2060,7 +2045,7 @@ async function record(){
   if(!await openMic())return;
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   await preload();
-  const lat=curLat(),P=Math.max(0,+combo.startAt||0),ci=combo.countIn?barLen():0,T0=c.currentTime+.2+ci;
+  const lat=curLat(),P=0,ci=combo.countIn?barLen():0,T0=c.currentTime+.2+ci;
   if(ci)countIn(T0);
   tp.T0=T0;tp.P=P;const s=schedule(c,out(c),T0,P);tp.nodes=s.nodes;applyDrill(s.gains,T0,P);startClick(T0,P);
   mic.batches=[];mic.cap=true;
@@ -2258,7 +2243,6 @@ function renderStudioSettings(){
   $('#lockNote').hidden=!locked;
   $('#loopLenTxt').textContent=t('tempo.loopLength',{s:loopLen().toFixed(1)});
   $('#click').checked=combo.click;$('#countIn').checked=combo.countIn;$('#clickVol').value=combo.clickVol;
-  $('#startAt').value=(+combo.startAt||0).toFixed(1);
   $('#incRef').checked=combo.includeRef;$('#repeats').value=combo.repeats;
   renderRing()}
 const setC=(k,v)=>{combo[k]=v;if(['bpm','beat','bars'].includes(k)){settings['last'+k[0].toUpperCase()+k.slice(1)]=v;saveSettings()}saveCombo();renderStudioSettings()};
@@ -2272,9 +2256,6 @@ $('#bars').addEventListener('change',e=>setC('bars',+e.target.value));
 $('#click').addEventListener('change',e=>{combo.click=e.target.checked;saveCombo()});
 $('#countIn').addEventListener('change',e=>{combo.countIn=e.target.checked;saveCombo()});
 $('#clickVol').addEventListener('input',e=>{combo.clickVol=+e.target.value;saveCombo()});
-$('#startAt').addEventListener('change',e=>setC('startAt',Math.max(0,+e.target.value||0)));
-$('#markHere').addEventListener('click',()=>{if(tp.state==='play')combo.startAt=+Math.max(0,pos()).toFixed(1);else if(learnEl.currentTime>0)combo.startAt=+learnEl.currentTime.toFixed(1);saveCombo();renderStudioSettings()});
-$('#toZero').addEventListener('click',()=>setC('startAt',0));
 $('#incRef').addEventListener('change',e=>{combo.includeRef=e.target.checked;saveCombo();renderItems()});
 $('#repeats').addEventListener('change',e=>{combo.repeats=+e.target.value;saveCombo()});
 let taps=[];
@@ -2756,7 +2737,7 @@ function renderRing(){
   const nb=beatCount();let bh='';for(let b=0;b<nb;b+=combo.beat){bh+='<span>';for(let i=b;i<Math.min(nb,b+combo.beat);i++)bh+=`<i data-b="${i}"${i%combo.beat===0?' class="dn"':''}></i>`;bh+='</span>'}
   $('#beatRow').innerHTML=bh;lastBeat=-1;frameOnce()}
 function frameOnce(){
-  if(!combo||view!=='studio')return;const svg=$('#statusBox');const st=tp.state;let p=+combo.startAt||0,label=t('studio.status.ready');
+  if(!combo||view!=='studio')return;const svg=$('#statusBox');const st=tp.state;let p=0,label=t('studio.status.ready');
   const live=ctx&&st!=='idle'&&st!=='saving'&&st!=='choosing';
   if(live){const now=ctx.currentTime;p=pos();label=now<tp.T0?t('studio.status.countIn'):st==='rec'?t('studio.status.recording'):t('studio.status.playing')}
   if(st==='saving')label=t('studio.status.saving');
