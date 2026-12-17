@@ -15,13 +15,13 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 body.studio{padding-bottom:120px}
 button,select,input,textarea{font:inherit;color:inherit}
 button{background:var(--s2);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
 button:active{transform:translateY(1px)}
 button:disabled{opacity:.4;cursor:default}
-select,input[type=number],input[type=text],textarea{background:var(--s1);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;font-size:16px}
+select,input[type=number],input[type=text],textarea{background:var(--s1);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;font-size:18px}
 textarea{padding:10px;width:100%;min-height:90px;resize:vertical}
 input[type=range]{accent-color:var(--acc);width:100%;min-height:32px}
 input[type=checkbox]{accent-color:var(--acc);width:22px;height:22px}
@@ -29,19 +29,20 @@ input[type=checkbox]{accent-color:var(--acc);width:22px;height:22px}
 .wrap{max-width:720px;margin:0 auto;padding-left:16px;padding-right:16px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .nw{flex-wrap:nowrap}
-.muted{color:var(--mute);font-size:14px}
+.muted{color:var(--mute);font-size:16px}
 .big{background:var(--acc);color:#1b1208;border-color:var(--acc);font-weight:600}
-.i{width:26px;height:26px;padding:0;border-radius:50%;font-size:13px;font-weight:700;color:var(--acc);background:transparent;border:1.5px solid var(--acc);display:inline-grid;place-items:center;flex:none;font-style:italic;font-family:Georgia,serif;position:relative}
+.i{width:26px;height:26px;padding:0;border-radius:50%;font-size:15px;font-weight:700;color:var(--acc);background:transparent;border:1.5px solid var(--acc);display:inline-grid;place-items:center;flex:none;font-style:italic;font-family:Georgia,serif;position:relative}
 button.i{min-height:0!important;height:26px!important;padding:0!important;align-self:center}
 .i::after{content:"";position:absolute;inset:-9px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}.seg.chips::-webkit-scrollbar{display:none}.seg.chips>button:not(.i){flex:none;min-width:auto;white-space:nowrap;padding:0 16px}
 .eq{display:flex;gap:10px;align-items:center}
 .seg>button:not(.i),.eq>button:not(.i),.eq>select,.eq>.filebtn,.acts>button,.sba>button{flex:1 1 0;min-width:0}
 .grid2c{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.grid3c{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
-.panask{background:#2b2620;border:1px solid #5b4a35;border-radius:12px;padding:12px;display:grid;gap:8px;font-size:15px}
+.panask{background:#2b2620;border:1px solid #5b4a35;border-radius:12px;padding:12px;display:grid;gap:8px;font-size:17px}
 .seg button[aria-pressed=true]{background:var(--acc);color:#1b1208;border-color:var(--acc);font-weight:600}
-.badge{font-size:12px;padding:2px 8px;border-radius:99px;background:#33403f;flex:none;font-weight:600;white-space:nowrap}
-.r-groove{color:var(--gr);background:#3d3124}.r-melody{color:var(--me);background:#233a37}.r-harmony{color:var(--ha);background:#322a43}.r-both{color:var(--bo);background:#3b3520}
+.badge{font-size:13px;padding:2px 8px;border-radius:99px;background:#33403f;flex:none;font-weight:600;white-space:nowrap}
+.r-groove{color:var(--gr);background:#3d3124}.r-melody{color:var(--me);background:#233a37}.r-harmony{color:var(--ha);background:#322a43}.r-both{color:var(--bo);background:#3b3520}.r-free{color:#e690ad;background:#3f2a33}
 .cls{color:#f2e9dd;background:#4a3b5c}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -51,13 +52,13 @@ button.i{min-height:0!important;height:26px!important;padding:0!important;align-
 <style>
 header{padding:12px 0 4px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
-h1{font-size:24px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em;cursor:pointer}
+h1{font-size:27px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em;cursor:pointer}
 h1 span{color:var(--acc)}
 .lang{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
 .lang button{border:0;border-radius:0;min-width:46px;background:transparent}
 .lang button[aria-pressed=true]{background:var(--acc);color:#1b1208;font-weight:600}
 nav.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-nav.tabs button{padding:0 6px;font-size:15px;white-space:nowrap}
+nav.tabs button{padding:0 6px;font-size:17px;white-space:nowrap}
 nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);color:var(--acc);font-weight:600}
 </style>
 <header class="wrap">
@@ -75,17 +76,21 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 <!-- ================= HOME ================= -->
 <style>
 .panel{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;display:grid;gap:12px}
-.panel h2{font-size:21px;margin:0;line-height:1.2}
+.panel h2{font-size:24px;margin:0;line-height:1.2}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.choice{min-height:120px;border-radius:18px;display:grid;align-content:center;gap:4px;text-align:left;padding:16px;font-size:19px;font-weight:600}
-.choice small{font-weight:400;font-size:14px;color:inherit;opacity:.8;line-height:1.35}
+.choice{min-height:120px;border-radius:18px;display:grid;align-content:center;gap:4px;text-align:left;padding:16px;font-size:21px;font-weight:600}
+.choice small{font-weight:400;font-size:16px;color:inherit;opacity:.8;line-height:1.35}
 .choice.play{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2)}
 .choice.rec{background:var(--rec);color:#fff;border-color:var(--rec)}
 .minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.hero{width:100%;min-height:136px;margin-top:16px;font-size:23px;box-shadow:0 10px 28px rgba(226,85,63,.28)}
-.hero small{font-size:15px}
-.minis button{min-height:84px;text-align:left;display:grid;gap:2px;align-content:center;font-weight:600}
-.minis small{font-weight:400;color:var(--mute);font-size:13px}
+.tipwrap{position:relative}.tipwrap>.hero{padding-right:48px}.tipwrap>.i.corner{position:absolute;top:10px;right:10px;background:var(--s1)}
+.tipwrap>.hero+.i.corner{color:#fff;border-color:#fff;background:transparent}
+.withtip{display:flex;gap:8px;align-items:center}.withtip>button:not(.i){flex:1}
+.lockline{display:flex;gap:8px;align-items:center;color:var(--mute)}
+.hero{width:100%;min-height:136px;margin-top:16px;font-size:26px;box-shadow:0 10px 28px rgba(226,85,63,.28)}
+.hero small{font-size:17px}
+.minis .tipwrap{display:grid}.minis button:not(.i){width:100%;padding-right:42px;min-height:84px;text-align:left;display:grid;gap:2px;align-content:center;font-weight:600}
+.minis small{font-weight:400;color:var(--mute);font-size:15px}
 .list{display:grid;gap:8px}
 .li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;text-align:left;padding:10px 14px;min-height:56px}
 .li b{font-weight:600}
@@ -94,10 +99,10 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 </style>
 <main id="vHome" class="wrap">
   <section id="homeMain">
-    <button class="choice rec hero" id="hRec"><span data-i="home.record.title">Record something new</span><small data-i="home.record.hint"></small></button>
+    <div class="tipwrap"><button class="choice rec hero" id="hRec"><span data-i="home.record.title">Record something new</span></button><button class="i corner" data-tip="home.record.hint">i</button></div>
     <div class="minis" style="margin-top:12px">
-      <button id="hPlay"><span data-i="home.play.title">Play with what I have</span><small data-i="home.play.hint"></small></button>
-      <button id="hJam"><span data-i="home.justPlay.title">Jam over a groove</span><small data-i="home.justPlay.hint"></small></button>
+      <div class="tipwrap"><button id="hPlay"><span data-i="home.play.title">Play with what I have</span></button><button class="i corner" data-tip="home.play.hint">i</button></div>
+      <div class="tipwrap"><button id="hJam"><span data-i="home.justPlay.title">Jam over a groove</span></button><button class="i corner" data-tip="home.justPlay.hint">i</button></div>
     </div>
     <section class="panel">
       <div class="row nw"><h2 data-i="home.combinations.title" style="flex:1">Your combinations</h2><button class="i" data-tip="home.combinations.tip">i</button></div>
@@ -110,7 +115,7 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 <!-- ================= STUDIO ================= -->
 <style>
 .shead{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:12px}
-.shead h2{margin:0;font-size:20px;overflow-wrap:anywhere;line-height:1.2}
+.shead h2{margin:0;font-size:22px;overflow-wrap:anywhere;line-height:1.2}
 .hero{display:grid;justify-items:center;padding-top:6px}
 #ring{width:min(76vw,300px);height:auto;display:block}
 #ring .shell{fill:none;stroke:#4a5a5e;stroke-width:1.5}
@@ -135,23 +140,23 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 .meter{width:min(76vw,300px);height:6px;background:var(--s2);border-radius:3px;overflow:hidden;margin-top:8px}
 .meter i{display:block;height:100%;width:0;background:var(--acc2)}
 .microw{width:min(76vw,300px);justify-content:space-between;margin-top:4px}
-.microw button{min-height:36px;font-size:14px}
+.microw button{min-height:36px;font-size:16px}
 .nextrec{width:100%;margin-top:12px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
-.nextrec .seg button{min-height:40px;padding:0 12px;font-size:15px}
+.nextrec .seg button{min-height:40px;padding:0 12px;font-size:17px}
 .startat{width:100%;margin-top:10px}
 .startat input{width:90px}
 details.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
-details.card>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;font-size:18px;display:flex;align-items:center;gap:10px;min-height:52px}
+details.card>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;font-size:20px;display:flex;align-items:center;gap:10px;min-height:52px}
 details.card>summary::-webkit-details-marker{display:none}
 details.card>summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .15s;flex:none}
 details.card[open]>summary::after{transform:rotate(-135deg)}
 .body{padding:0 16px 16px;display:grid;gap:14px}
 .field{display:grid;gap:6px}
 .lbl{display:flex;align-items:center;gap:8px;font-weight:500}
-.note{background:#2b2620;border:1px solid #5b4a35;border-radius:10px;padding:8px 10px;font-size:14px;color:#ecd3b4}
+.note{background:#2b2620;border:1px solid #5b4a35;border-radius:10px;padding:8px 10px;font-size:16px;color:#ecd3b4}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
 .sub{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
-.sub h3{margin:0;font-size:16px;display:flex;gap:8px;align-items:center}
+.sub h3{margin:0;font-size:18px;display:flex;gap:8px;align-items:center}
 </style>
 <main id="vStudio" class="wrap" hidden>
   <div class="shead">
@@ -179,7 +184,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <details class="card" id="cardTempo">
     <summary><span data-i="tempo.title">Tempo &amp; beat</span></summary>
     <div class="body">
-      <div class="note" id="lockNote" hidden data-i="tempo.locked"></div>
+      <div class="lockline" id="lockNote" hidden><span data-i="common.locked">Locked</span><button class="i" data-tip="tempo.locked">i</button></div>
       <div class="grid2">
         <div class="field"><div class="lbl"><label for="bpm" data-i="tempo.bpm">Tempo (BPM)</label><button class="i" data-tip="tempo.bpm.tip">i</button></div>
           <div class="row nw"><input id="bpm" type="number" min="30" max="240" step="1" inputmode="numeric" style="width:90px"><button id="tap" data-i="tempo.tap">Tap</button><button class="i" data-tip="tempo.tap.tip">i</button></div></div>
@@ -203,14 +208,14 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .tr .top input{flex:1;min-height:40px;background:transparent;border-color:transparent;padding:0 6px;font-weight:600}
 .tr .top input:focus{border-color:var(--line);background:var(--s1)}
 .tr canvas{width:100%;height:34px;display:block}
-.tr .meta{font-size:13px;color:var(--mute)}
+.tr .meta{font-size:15px;color:var(--mute)}
 .tr .ctl{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
 .tr .ctl button{min-height:40px}
 .tr .mute[aria-pressed=true]{background:#4a2a24;border-color:#7a3d31}
-.off-row{display:grid;gap:6px;font-size:14px}.off-row .lb{display:flex;gap:8px;align-items:center}.off-row .nb{display:flex;gap:6px;align-items:center}
+.off-row{display:grid;gap:6px;font-size:16px}.off-row .lb{display:flex;gap:8px;align-items:center}.off-row .nb{display:flex;gap:6px;align-items:center}
 .off-row .nb button{min-height:40px;padding:0;flex:1 1 0}
 .off-row output{font-variant-numeric:tabular-nums;flex:1.3 1 0;text-align:center}
-.acts{display:flex;flex-wrap:wrap;gap:8px}.acts button{min-height:38px;font-size:14px;padding:0 12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts button{min-height:38px;font-size:16px;padding:0 12px}
 .delbtn{background:transparent;border-color:transparent;color:var(--mute);padding:0 8px}
 </style>
   <details class="card" id="cardItems" open>
@@ -224,13 +229,13 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 
 <style>
 .refname{font-weight:600;overflow-wrap:anywhere}
-.seek{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-variant-numeric:tabular-nums;font-size:14px}
+.seek{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-variant-numeric:tabular-nums;font-size:16px}
 .ab button[aria-pressed=true],.tog[aria-pressed=true]{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2);font-weight:600}
 .filebtn{position:relative;overflow:hidden;display:inline-grid;place-items:center;background:var(--acc);color:#1b1208;border-radius:12px;min-height:44px;padding:0 14px;font-weight:600;cursor:pointer}
 .filebtn.alt{background:var(--s2);color:var(--ink);border:1px solid var(--line);font-weight:500}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.ladder label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.ladder label{display:grid;gap:4px;font-size:16px;color:var(--mute)}
 .now{font-weight:600;color:var(--acc2)}
 </style>
   <details class="card" id="cardRef">
@@ -268,7 +273,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
           <label><span data-i="drill.grooveBars">Groove plays (bars)</span><select id="drPlay"></select></label>
           <label><span data-i="drill.soloBars">You alone (bars)</span><select id="drRest"></select></label>
         </div>
-        <div class="row"><button id="drOn" class="tog" aria-pressed="false" data-i="drill.on">Drill: off</button><span class="muted" data-i="drill.hint"></span></div>
+        <div class="row"><button id="drOn" class="tog" aria-pressed="false" data-i="drill.on">Drill: off</button><button class="i" data-tip="drill.hint">i</button></div>
       </div>
       <div class="sub">
         <h3><span data-i="ladder.click.title">Speed ladder with the click</span><button class="i" data-tip="ladder.click.tip">i</button></h3>
@@ -313,7 +318,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 <main id="vLibrary" class="wrap" hidden>
   <section class="panel">
     <div class="row nw"><h2 data-i="mySounds.title" style="flex:1">My sounds</h2><button class="i" data-tip="mySounds.tip">i</button></div>
-    <div class="seg grid3c" id="libFilter"></div>
+    <div class="seg chips" id="libFilter"></div>
     <div class="row nw"><label class="filebtn alt"><span data-i="mySounds.import">+ Import a class recording</span><input type="file" id="importFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac"></label><button class="i" data-tip="mySounds.import.tip">i</button></div>
     <div class="muted" id="noLayers" data-i="mySounds.empty"></div>
     <div class="tracks" id="libList"></div>
@@ -322,10 +327,10 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 
 <!-- ================= JUST PLAY ================= -->
 <style>
-.keep{min-height:84px;font-size:21px;font-weight:700;border-radius:20px;background:var(--rec);color:#fff;border-color:var(--rec)}
+.keep{min-height:84px;font-size:24px;font-weight:700;border-radius:20px;background:var(--rec);color:#fff;border-color:var(--rec)}
 .keep.busy{background:var(--s2);color:var(--ink);border-color:var(--line)}
-.jamBpm output{font-size:26px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;flex:1 1 0}
-.jamBpm button{font-size:22px;flex:0 0 64px}
+.jamBpm output{font-size:29px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;flex:1 1 0}
+.jamBpm button{font-size:25px;flex:0 0 64px}
 .jamTempo{display:grid;grid-template-columns:1fr 104px;gap:12px;align-items:start}
 .pulse{width:120px;height:120px;border-radius:50%;margin:6px auto;background:var(--s2);border:3px solid var(--line)}
 .pulse.hit{background:var(--acc)}
@@ -334,7 +339,6 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 <main id="vJam" class="wrap" hidden>
   <section class="panel">
     <div class="row nw"><button id="jamBack" aria-label="Back">←</button><h2 data-i="justPlay.title" style="flex:1">Jam over a groove</h2><button class="i" data-tip="justPlay.tip">i</button></div>
-    <p class="muted" style="margin:0" data-i="justPlay.intro"></p>
     <div class="field"><label for="jamSrc" data-i="justPlay.source">Groove</label>
       <select id="jamSrc"></select><button id="jamShuffle" data-i="justPlay.another">Another surprise</button></div>
     <div class="jamTempo">
@@ -343,7 +347,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
         <input type="range" id="jamBpm" min="50" max="180" step="1" aria-labelledby="jamBpmLbl"></div>
       <div class="field"><label class="lbl" for="jamBeat" data-i="tempo.beatOf">Beat of</label><select id="jamBeat"></select></div>
     </div>
-    <div class="note" id="jamLockNote" hidden></div>
+    <div class="lockline" id="jamLockNote" hidden><span data-i="common.locked">Locked</span><button class="i" data-tip="justPlay.ownLocked">i</button></div>
     <label class="row" style="gap:8px"><input type="checkbox" id="jamClick"><span data-i="tempo.click">Click</span></label>
     <div class="beats jamdots" id="jamBeats"></div>
     <button id="jamPlay" class="big" style="min-height:56px"></button>
@@ -355,7 +359,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 <!-- ================= SETTINGS ================= -->
 <style>
 .hit{display:grid;grid-template-columns:64px 1fr auto;gap:8px;align-items:center}
-.hit .sym{text-align:center;font-weight:700;font-size:20px}
+.hit .sym{text-align:center;font-weight:700;font-size:22px}
 </style>
 <main id="vSettings" class="wrap" hidden>
   <details class="card" id="cardPan" open>
@@ -381,7 +385,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   </details>
   <details class="card">
     <summary><span data-i="reset.title">Start over</span></summary>
-    <div class="body"><p class="muted" style="margin:0" data-i="reset.text"></p><div class="eq"><button id="resetAll" class="danger" data-i="reset.button">Delete everything and start over</button></div></div>
+    <div class="body"><div class="withtip"><button id="resetAll" class="danger" data-i="reset.button">Delete everything and start over</button><button class="i" data-tip="reset.text">i</button></div></div>
   </details>
   <details class="card" open>
     <summary><span data-i="settings.guideAndDemo">Guide</span></summary>
@@ -393,7 +397,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 <style>
 .tbar{position:fixed;left:0;right:0;bottom:0;background:rgba(20,24,26,.96);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(6px);z-index:5}
 .tbar .wrap{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center}
-.tbar button{min-height:56px;font-size:16px;font-weight:600;border-radius:16px;padding:0 10px}
+.tbar button{min-height:56px;font-size:18px;font-weight:600;border-radius:16px;padding:0 10px}
 #playBtn{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2)}
 #recBtn{background:var(--rec);color:#fff;border-color:var(--rec)}
 #recBtn.busy,#playBtn.busy{background:var(--s2);color:var(--ink);border-color:var(--line)}
@@ -407,25 +411,27 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 
 <!-- ================= MODALS ================= -->
 <style>
-#tip{position:absolute;z-index:60;max-width:min(320px,calc(100vw - 32px));background:#f2e9dd;color:#1d1a16;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.5)}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#f2e9dd;color:#1d1a16;padding:10px 16px;border-radius:12px;font-size:15px;z-index:70;max-width:calc(100vw - 32px);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+#tip{position:absolute;z-index:100;max-width:min(320px,calc(100vw - 32px));background:#f2e9dd;color:#1d1a16;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#f2e9dd;color:#1d1a16;padding:10px 16px;border-radius:12px;font-size:17px;z-index:70;max-width:calc(100vw - 32px);box-shadow:0 8px 30px rgba(0,0,0,.4)}
 .modal{position:fixed;inset:0;background:rgba(8,10,11,.86);z-index:40;display:grid;place-items:center;padding:16px}
 .modal .box{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:18px;max-width:480px;width:100%;display:grid;gap:12px;max-height:92vh;overflow:auto}
-.modal h2{margin:0;font-size:21px}
+.modal h2{margin:0;font-size:24px}
 .modal.full{padding:0;place-items:stretch}
 .modal.full .box{max-width:720px;margin:0 auto;border-radius:0;max-height:none;height:100%;align-content:start;padding:16px 16px 40px}
-.rolebtn{display:grid;text-align:left;gap:2px;padding:12px 14px;min-height:64px}
-.rolebtn small{color:var(--mute);font-size:13px}
+.rolebtn{display:flex;align-items:center;text-align:left;gap:12px;padding:10px 14px;min-height:56px;font-weight:600}
+.rdot{width:14px;height:14px;border-radius:50%;flex:none;background:currentColor}.rdot.r-groove{color:var(--gr)}.rdot.r-melody{color:var(--me)}.rdot.r-harmony{color:var(--ha)}.rdot.r-both{color:var(--bo)}.rdot.r-free{color:#e690ad}
+.rolebtn small{color:var(--mute);font-size:15px}
 .rolebtn[aria-pressed=true]{border-color:var(--acc);background:#2f2a22}
 .pick-li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;text-align:left;padding:10px 12px;min-height:56px}
 .pick-li[aria-pressed=true]{border-color:var(--acc);background:#2f2a22}
-.pick-li .muted{font-size:13px}
-.tmList{display:grid;gap:8px}.tmList button{min-height:52px;text-align:left;display:grid;align-content:center;gap:2px;padding:8px 14px}.tmList small{color:var(--mute);font-size:13px;font-weight:400}
-.trimrow{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;font-size:15px;color:var(--mute)}
+.pick-li .muted{font-size:15px}
+.tmList{display:grid;gap:8px}.tmList button{min-height:52px;text-align:left;display:grid;align-content:center;gap:2px;padding:8px 14px}.tmList small{color:var(--mute);font-size:15px;font-weight:400}
+.trimrow{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;font-size:17px;color:var(--mute)}
 .dangerSolid{background:#c4412e;color:#fff;border-color:#c4412e;font-weight:600}
 .danger{color:#ff9b8a;border-color:#7a3d31;background:transparent}
-.more{min-width:44px;padding:0;font-size:20px;line-height:1;letter-spacing:1px;flex:none}
+.more{min-width:44px;padding:0;font-size:22px;line-height:1;letter-spacing:1px;flex:none}
 .tname{flex:1;font-weight:600;overflow-wrap:anywhere;padding:0 4px}
+.tr .top{flex-wrap:wrap;row-gap:4px}.tr .top .tname{order:-2;flex:1 1 calc(100% - 60px);padding:0}.tr .top .more{order:-1}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .photos button{padding:0;min-height:96px;overflow:hidden;border-radius:10px;position:relative}
 .photos img{width:100%;height:96px;object-fit:cover;display:block}
@@ -458,9 +464,8 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <div class="field"><label for="imName" data-i="handpan.hitName">Name</label><input type="text" id="imName"></div>
   <div class="field"><span class="lbl" data-i="roles.label">Role</span><div class="seg grid2c" id="imRole"></div></div>
   <div class="field"><span class="lbl"><span data-i="types.label">Type</span><button class="i" data-tip="types.tip">i</button></span><div class="seg" id="imKind"><button data-k="take" aria-pressed="true" data-i="types.take">Take</button><button data-k="loop" aria-pressed="false" data-i="types.loop">Loop</button></div></div>
-  <div class="grid2"><div class="field"><label for="imBpm" data-i="tempo.bpm">Tempo (BPM)</label><input id="imBpm" type="number" min="30" max="240" inputmode="numeric"></div>
+  <div class="grid2"><div class="field"><div class="lbl"><label for="imBpm" data-i="tempo.bpm">Tempo (BPM)</label><button class="i" data-tip="importDialog.hint">i</button></div><input id="imBpm" type="number" min="30" max="240" inputmode="numeric"></div>
     <div class="field"><label for="imBeat" data-i="tempo.beatOf">Beat of</label><select id="imBeat"></select></div></div>
-  <div class="muted" data-i="importDialog.hint"></div>
   <div class="eq"><button id="imCancel" data-i="common.cancel">Cancel</button><button id="imGo" class="big" data-i="importDialog.import">Import</button></div>
 </div></div>
 
@@ -481,7 +486,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 </div></div>
 
 <div class="modal" id="trimModal" hidden style="z-index:66"><div class="box">
-  <h2 data-i="trim.title">Your take</h2><p class="muted" data-i="trim.text" style="margin:0;font-size:15px"></p>
+  <div class="row nw"><h2 data-i="trim.title" style="flex:1">Your take</h2><button class="i" data-tip="trim.text">i</button></div>
   <canvas id="trimWave" style="width:100%;height:80px;display:block;border-radius:8px;background:var(--s2)"></canvas>
   <div class="trimrow"><span data-i="trim.start">Start</span><div class="eq"><button id="trSE" data-i="trim.earlier">◀ Earlier</button><button id="trSL" data-i="trim.later">Later ▶</button></div></div>
   <div class="trimrow"><span data-i="trim.end">End</span><div class="eq"><button id="trEE" data-i="trim.earlier">◀ Earlier</button><button id="trEL" data-i="trim.later">Later ▶</button></div></div>
@@ -489,7 +494,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <div class="eq"><button id="trDiscard" data-i="trim.discard">Discard</button><button id="trSave" class="big" data-i="trim.save">Save take</button></div>
 </div></div>
 <div class="modal" id="cfModal" hidden role="alertdialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cfText" style="z-index:80"><div class="box">
-  <h2 id="cfTitle" style="overflow-wrap:anywhere"></h2><p id="cfText" class="muted" style="margin:0;font-size:15px"></p>
+  <h2 id="cfTitle" style="overflow-wrap:anywhere"></h2><p id="cfText" class="muted" style="margin:0;font-size:17px"></p>
   <div class="eq"><button id="cfCancel"></button><button id="cfOk" class="dangerSolid"></button></div>
 </div></div>
 <div class="modal" id="trackMenu" hidden><div class="box">
@@ -497,11 +502,11 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <div class="tmList">
     <button id="tmListen">Listen</button>
     <button id="tmRename" data-i="track.rename">Rename</button>
-    <button id="tmLouder"><span data-i="track.louder">Make louder</span><small data-i="track.louderHint"></small></button>
+    <div class="withtip"><button id="tmLouder" data-i="track.louder">Make louder</button><button class="i" data-tip="track.louderHint">i</button></div>
     <button id="tmDup" data-i="track.duplicate">Duplicate</button>
-    <button id="tmDownload"><span data-i="track.download">Download</span><small data-i="track.downloadHint"></small></button>
+    <div class="withtip"><button id="tmDownload" data-i="track.download">Download</button><button class="i" data-tip="track.downloadHint">i</button></div>
     <button id="tmShare" data-i="track.share">Share</button>
-    <button id="tmExample"><span>Use as example</span><small></small></button>
+    <div class="withtip"><button id="tmExample">Use as example</button><button class="i" id="tmExampleTip" data-tip="track.useExampleHint">i</button></div>
     <button id="tmDelete" class="danger" data-i="track.delete">Delete track</button>
   </div>
   <div class="eq"><button id="tmClose" data-i="track.close">Close</button></div>
@@ -555,44 +560,44 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .wzDots{justify-content:center;padding-bottom:4px}
 .wzTop{display:flex;justify-content:flex-end;align-items:center;gap:10px}
 body:has(#wiz:not([hidden])) #toast{bottom:190px}
-.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;justify-self:center;min-height:40px;font-size:15px}
+.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;justify-self:center;min-height:40px;font-size:17px}
 #wiz .box{display:flex;flex-direction:column;min-height:100%}
 .wzDots{display:flex;gap:6px}
 .wzDots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .wzDots i.on{background:var(--acc);width:22px;border-radius:4px}
 #wzBody{display:grid;gap:16px;align-content:start}
-#wzBody h2{font-size:28px;line-height:1.1;margin:0}
-#wzBody p{margin:0;font-size:17px;line-height:1.5;color:#e4dacd}
+#wzBody h2{font-size:32px;line-height:1.1;margin:0}
+#wzBody p{margin:0;font-size:19px;line-height:1.5;color:#e4dacd}
 .wzFig{display:grid;justify-items:center}
 .wzFig svg{width:min(62vw,240px);height:auto}
 .wzRoles{display:grid;gap:8px}
 .wzPlay.wzMini{min-height:48px;width:48px;padding:0;justify-content:center;flex:none;gap:0}.wzPlay.wzMini .tri{margin:0 0 0 3px}.wzPlay.wzMini[aria-pressed=true] .tri{border:0;width:12px;height:12px;background:currentColor;margin:0}
-.wzRole{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.wzRole{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:17px}
 .eq>.wzPlay{flex:1 1 0}.eq>button{min-height:52px}
-.wzPlay{min-height:56px;font-size:17px;justify-content:flex-start;display:flex;align-items:center;gap:10px;text-align:left}
+.wzPlay{min-height:56px;font-size:19px;justify-content:flex-start;display:flex;align-items:center;gap:10px;text-align:left}
 .wzPlay[aria-pressed=true]{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2)}
-.wzBig{min-height:72px;font-size:20px;font-weight:700;border-radius:18px;background:var(--rec);color:#fff;border-color:var(--rec)}
+.wzBig{min-height:72px;font-size:22px;font-weight:700;border-radius:18px;background:var(--rec);color:#fff;border-color:var(--rec)}
 .wzBig.busy{background:var(--s2);color:var(--ink);border-color:var(--line)}
-.wzStatus{font-size:18px;font-weight:600;text-align:center;min-height:28px;color:var(--acc2)}
+.wzStatus{font-size:20px;font-weight:600;text-align:center;min-height:28px;color:var(--acc2)}
 .wzStatus.rec{color:var(--rec)}
 .wzChoice{display:grid;gap:12px}
-.wzChoice button{min-height:96px;text-align:left;display:grid;gap:4px;align-content:center;padding:14px 16px;border-radius:18px;font-size:19px;font-weight:600}
-.wzChoice small{font-size:14px;font-weight:400;opacity:.85}
+.wzChoice button{min-height:96px;text-align:left;display:grid;gap:4px;align-content:center;padding:14px 16px;border-radius:18px;font-size:21px;font-weight:600}
+.wzChoice small{font-size:16px;font-weight:400;opacity:.85}
 .wzNav{gap:10px}
-.wzNav button{min-height:52px;font-size:17px}
+.wzNav button{min-height:52px;font-size:19px}
 .wzWhere{display:grid;gap:10px}
 .wzWhere div{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.wzWhere b{display:block;font-size:17px;margin-bottom:2px}
-.wzNote{font-size:14px;color:var(--mute)}
+.wzWhere b{display:block;font-size:19px;margin-bottom:2px}
+.wzNote{font-size:16px;color:var(--mute)}
 .wzLang{display:flex;gap:10px}
 .wzLang button{flex:1;min-height:52px}
 .wzLang button[aria-pressed=true]{background:var(--acc);color:#1b1208;border-color:var(--acc);font-weight:600}
-.hpd .shell{fill:#20292c;stroke:#3a484c;stroke-width:2}.hpd .f{fill:#2c373a;stroke:#4a5a5e;stroke-width:1.5}.hpd .ding{fill:#2a3437;stroke:#56676b;stroke-width:2}.hpd text{fill:var(--mute);text-anchor:middle;font-family:Outfit,system-ui,sans-serif;font-weight:600;font-size:15px}
+.hpd .shell{fill:#20292c;stroke:#3a484c;stroke-width:2}.hpd .f{fill:#2c373a;stroke:#4a5a5e;stroke-width:1.5}.hpd .ding{fill:#2a3437;stroke:#56676b;stroke-width:2}.hpd text{fill:var(--mute);text-anchor:middle;font-family:Outfit,system-ui,sans-serif;font-weight:600;font-size:17px}
 #calModal{z-index:60}
 .badge.demo{color:#1b1208;background:#cfc3b2}
 </style>
 <div class="modal" id="lpModal" hidden style="z-index:65"><div class="box">
-  <h2 data-i="loopPicker.title">Your loop</h2><p class="muted" id="lpP" style="margin:0;font-size:15px"></p>
+  <h2 data-i="loopPicker.title">Your loop</h2><p class="muted" id="lpP" style="margin:0;font-size:17px"></p>
   <canvas id="lpWave" style="width:100%;height:80px;display:block;border-radius:8px;background:var(--s2)"></canvas>
   <div class="eq"><button id="lpEarlier" data-i="loopPicker.earlier">◀ Earlier</button><button id="lpLater" data-i="loopPicker.later">Later ▶</button></div>
   <button id="lpListen" class="tog" data-i="loopPicker.listen">Listen to the loop</button>
@@ -1202,8 +1207,7 @@ en:{
 
 /* justPlay */
 "justPlay.title":"Jam over a groove",
-"justPlay.tip":"Nothing is saved until you press Record. When you stop, Panloop keeps the part where you played and saves your take together with the groove as a new combination.",
-"justPlay.intro":"Panloop plays a groove: a surprise one, or one of yours. Change the tempo and the beat while it plays until it feels right. When you're ready, press Record and play as long as you like.",
+"justPlay.tip":"Panloop plays a groove: a surprise one, or one of yours. Change the tempo and the beat while it plays. Press Record and play as long as you like. When you stop, Panloop keeps the part where you played and saves it with the groove as a new combination.",
 "justPlay.kept":"Saved to “{n}”",
 "justPlay.trackName":"Jam {t}",
 
@@ -1398,6 +1402,10 @@ en:{
 "trim.stop":"Stop",
 "trim.save":"Save take",
 "trim.discard":"Discard",
+"roles.free":"Go with the flow",
+"roles.free.description":"Not sure what you'll play? Just play and see what comes out. You can change it later in My sounds.",
+"tracks.freeName":"Improv {n}",
+"common.locked":"Locked",
 },
 es:{
 /* common */
@@ -1679,8 +1687,7 @@ es:{
 
 /* justPlay */
 "justPlay.title":"Zapar sobre un groove",
-"justPlay.tip":"No se guarda nada hasta que tocás Grabar. Cuando parás, Panloop se queda con la parte en la que tocaste y guarda tu toma junto con el groove como una combinación nueva.",
-"justPlay.intro":"Panloop toca un groove: uno sorpresa o uno tuyo. Cambiá el tempo y el compás mientras suena, hasta que te guste. Cuando quieras, tocá Grabar y tocá todo lo que quieras.",
+"justPlay.tip":"Panloop toca un groove: uno sorpresa o uno tuyo. Cambiá el tempo y el compás mientras suena. Tocá Grabar y tocá todo lo que quieras. Cuando parás, Panloop se queda con la parte en la que tocaste y la guarda con el groove como una combinación nueva.",
 "justPlay.kept":"Guardado en “{n}”",
 "justPlay.trackName":"Zapada {t}",
 
@@ -1875,6 +1882,10 @@ es:{
 "trim.stop":"Detener",
 "trim.save":"Guardar toma",
 "trim.discard":"Descartar",
+"roles.free":"Lo que salga",
+"roles.free.description":"¿No sabés qué vas a tocar? Tocá y fijate qué sale. Después lo podés cambiar en Mis sonidos.",
+"tracks.freeName":"Impro {n}",
+"common.locked":"Bloqueado",
 }};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1887,8 +1898,8 @@ const nowHM=()=>new Date().toLocaleTimeString(lang==='es'?'es':'en',{hour:'2-dig
 const LS={get(k,d){try{const v=localStorage.getItem('hl.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hl.'+k,JSON.stringify(v))}catch(e){}}};
 let lang=LS.get('lang',null)||((navigator.language||'en').toLowerCase().startsWith('es')?'es':'en');
 const t=(k,v)=>{if(!(k in T.en)||!(k in T.es))(window.__missingTexts=window.__missingTexts||new Set).add(k);let s=(T[lang]&&T[lang][k])??T.en[k]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
-const ROLES=['groove','harmony','melody','both'];
-const roleKey={groove:'roles.groove',melody:'roles.melody',harmony:'roles.harmony',both:'roles.both'};
+const ROLES=['groove','harmony','melody','both','free'];
+const roleKey={groove:'roles.groove',melody:'roles.melody',harmony:'roles.harmony',both:'roles.both',free:'roles.free'};
 const roleName=r=>t(roleKey[r]||'roles.melody');
 
 /* ---------------- storage ---------------- */
@@ -2067,7 +2078,7 @@ async function listMics(){
     sel.value=settings.mic||'';if(sel.value!==(settings.mic||''))sel.value=''}catch(e){}}
 
 /* ---------------- layers ---------------- */
-function nextLayerName(role){const n=layers.filter(l=>l.role===role&&l.src!=='demo').length+1;return t('tracks.defaultName',{role:roleName(role),n})}
+function nextLayerName(role){const n=layers.filter(l=>l.role===role&&l.src!=='demo').length+1;return role==='free'?t('tracks.freeName',{n}):t('tracks.defaultName',{role:roleName(role),n})}
 async function newLayerFromAudio(f,meta,offset,name,addToCombo=true){
   const sr=ctx.sampleRate,n=f.length,fade=Math.min(n>>1,Math.round(sr*.006));
   {let pk=0;for(let i=0;i<n;i++){const a=Math.abs(f[i]);if(a>pk)pk=a}if(pk>1e-3&&pk<.9){const g=Math.min(10,.9/pk);for(let i=0;i<n;i++)f[i]*=g}}
@@ -2085,7 +2096,7 @@ function wave(cv,b,role){
   cv.width=w*dpr;cv.height=h*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);
   const d=b.getChannelData(0),cols=Math.floor(w/2),step=Math.max(1,Math.floor(d.length/cols));
   let mx=.0001;const pk=[];for(let c=0;c<cols;c++){let m=0;for(let i=c*step,e=Math.min(d.length,i+step);i<e;i+=4){const a=Math.abs(d[i]);if(a>m)m=a}pk.push(m);if(m>mx)mx=m}
-  g.fillStyle={groove:'#d8914f',melody:'#82bdb5',harmony:'#b69ae0',both:'#e0c25a',ref:'#8a8f8c'}[role]||'#82bdb5';
+  g.fillStyle={groove:'#d8914f',melody:'#82bdb5',harmony:'#b69ae0',both:'#e0c25a',free:'#e690ad',ref:'#8a8f8c'}[role]||'#82bdb5';
   pk.forEach((m,c)=>{const v=Math.max(1,m/mx*h*.9);g.fillRect(c*2,(h-v)/2,1.4,v)})}
 const exBadge=l=>settings.examples&&settings.examples[l.role]===l.id?`<span class="badge cls">${esc(t('track.exampleBadge'))}</span>`:'';
 const srcBadge=l=>exBadge(l)+(l.src==='class'?`<span class="badge cls">${esc(t('tracks.fromClass'))}</span>`:l.src==='demo'?`<span class="badge demo">${esc(t('demo.badge'))}</span>`:'');
@@ -2097,7 +2108,7 @@ const tip=$('#tip');
 function hideTip(){tip.hidden=true;tip.dataset.for=''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tip]');
   if(b){e.preventDefault();e.stopPropagation();if(tip.dataset.for===b.dataset.tip&&!tip.hidden){hideTip();return}
-    tip.textContent=t(b.dataset.tip);tip.hidden=false;tip.dataset.for=b.dataset.tip;
+    tip.textContent=b.dataset.tipText||t(b.dataset.tip);tip.hidden=false;tip.dataset.for=b.dataset.tip;
     const r=b.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
     const left=Math.min(window.innerWidth-tw-12,Math.max(12,r.left+r.width/2-tw/2));
     let top=r.bottom+8;if(top+th>window.innerHeight-20)top=Math.max(8,r.top-th-8);
@@ -2143,9 +2154,9 @@ $('#hJam').addEventListener('click',()=>showView('jam'));
 /* ================= record modal ================= */
 let rm={role:'groove'};
 function openRecModal(){
-  $('#rmRoles').innerHTML=ROLES.map(r=>`<button class="rolebtn" data-r="${r}" aria-pressed="${r===rm.role}"><span>${roleBadge(r)}</span>${t(roleKey[r]+'.description')?`<small>${esc(t(roleKey[r]+'.description'))}</small>`:''}</button>`).join('');
+  $('#rmRoles').innerHTML=ROLES.map(r=>`<div class="withtip"><button class="rolebtn" data-r="${r}" aria-pressed="${r===rm.role}"><span class="rdot r-${r}"></span>${esc(roleName(r))}</button>${t(roleKey[r]+'.description')?`<button class="i" data-tip="${roleKey[r]}.description">i</button>`:'<span style="width:26px"></span>'}</div>`).join('');
   $('#recModal').hidden=false}
-$('#rmRoles').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;rm.role=b.dataset.r;$$('#rmRoles button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#rmRoles').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;rm.role=b.dataset.r;$$('#rmRoles .rolebtn').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('#rmCancel').addEventListener('click',()=>$('#recModal').hidden=true);
 $('#rmGo').addEventListener('click',()=>{$('#recModal').hidden=true;
   const c=newCombo(t('combination.defaultName',{n:combos.length+1}));
@@ -2219,7 +2230,7 @@ function refRow(){const r=combo.ref;return `<div class="tr${r.muted?' off':''}" 
     <div class="top"><span class="badge">${esc(t('types.original'))}</span><input type="text" value="${esc(t('tracks.originalSong'))}" disabled aria-label="name"></div><canvas data-r="ref"></canvas>
     <div class="ctl"><button class="mute" data-act="mute" aria-pressed="${!!r.muted}">${esc(t('tracks.mute'))}</button>
       <div class="row nw" style="gap:8px"><input type="range" min="0" max="3" step="0.05" value="${r.vol}" data-act="vol" aria-label="${esc(t('tracks.volume'))}"><button class="i" data-tip="tracks.volume.tip">i</button></div></div>
-    <label class="row" style="gap:8px;font-size:14px"><input type="checkbox" data-act="incref" ${combo.includeRef?'checked':''}>${esc(t('tracks.inMp3'))}</label></div>`}
+    <label class="row" style="gap:8px;font-size:16px"><input type="checkbox" data-act="incref" ${combo.includeRef?'checked':''}>${esc(t('tracks.inMp3'))}</label></div>`}
 function renderItems(){
   if(!combo||view!=='studio')return;
   const rows=[];if(combo.ref)rows.push(refRow());for(const x of combo.items)rows.push(itemRow(x));
@@ -2849,7 +2860,7 @@ function drawWiz(){
     <h2>${esc(t('welcome.intro.title'))}</h2><p>${esc(t('welcome.intro.text'))}</p>
     `;
   if(s==='tracks')B.innerHTML=`<h2>${esc(t('welcome.tracks.title'))}</h2><p>${esc(t('welcome.tracks.text'))}</p>
-    <div class="wzRoles">${ROLES.map(r=>`<div class="wzRole">${roleBadge(r)}<span>${esc(t(roleKey[r]+'.description'))}</span><button class="wzPlay wzMini" data-k="ex-${r}" aria-pressed="${wp.id==='ex-'+r}" aria-label="${esc(t('welcome.tracks.listenExample')+': '+roleName(r))}"><span class="tri"></span></button></div>`).join('')}</div>`;
+    <div class="wzRoles">${ROLES.filter(r=>r!=='free').map(r=>`<div class="wzRole">${roleBadge(r)}<span>${esc(t(roleKey[r]+'.description'))}</span><button class="wzPlay wzMini" data-k="ex-${r}" aria-pressed="${wp.id==='ex-'+r}" aria-label="${esc(t('welcome.tracks.listenExample')+': '+roleName(r))}"><span class="tri"></span></button></div>`).join('')}</div>`;
   if(s==='loops')B.innerHTML=`<h2>${esc(t('welcome.loops.title'))}</h2><p>${esc(t('welcome.loops.text'))}</p>${hasDemo?wzPlayBtn('g',t('welcome.loops.playLoop'))+wzPlayBtn('m',t('welcome.loops.playTake')):''}`;
   if(s==='combine')B.innerHTML=`<h2>${esc(t('welcome.combine.title'))}</h2><p>${esc(t('welcome.combine.text'))}</p>${hasDemo?wzPlayBtn('gm',t('welcome.combine.playBoth'))+`<div class="wzNote">${esc(t('welcome.combine.demoNote'))}</div>`:''}`;
   if(s==='choose')B.innerHTML=`<h2>${esc(t('welcome.choose.title'))}</h2><p>${esc(t('welcome.choose.text'))}</p>
@@ -2988,8 +2999,8 @@ function refreshTrackViews(){if(view==='library')renderLibrary();if(view==='stud
 function openTrackMenu(l,saved){if(!l)return;tm=l;tmStopListen();$('#tmTitle').textContent=saved?t('track.savedTitle',{n:l.name}):l.name;
   $('#tmClose').textContent=saved?t('common.done'):t('track.close');
   const ex=settings.examples&&settings.examples[l.role]===l.id;
-  $('#tmExample').querySelector('span').textContent=ex?t('track.stopExample'):t('track.useExample');
-  $('#tmExample').querySelector('small').textContent=ex?'':t('track.useExampleHint',{role:roleName(l.role).toLowerCase()});
+  $('#tmExample').textContent=ex?t('track.stopExample'):t('track.useExample');
+  $('#tmExampleTip').dataset.tipText=t('track.useExampleHint',{role:roleName(l.role).toLowerCase()});$('#tmExampleTip').hidden=ex;$('#tmExample').parentElement.hidden=l.role==='free'&&!ex;
   $('#tmListen').textContent=t('track.listen');$('#tmMeta').innerHTML=roleBadge(l.role)+srcBadge(l)+`<span class="muted">${esc(layerMeta(l))}</span>`;$('#trackMenu').hidden=false}
 const closeTrackMenu=()=>{tmStopListen();$('#trackMenu').hidden=true};
 let tmSrc=null;function tmStopListen(){if(tmSrc){try{tmSrc.stop()}catch(e){}tmSrc=null;$('#tmListen').textContent=t('track.listen')}}
@@ -3079,7 +3090,7 @@ function renderJam(){
   const lock=jamLocked();
   for(const id of ['#jamSlower','#jamFaster','#jamBpm','#jamBeat','#jamShuffle'])$(id).disabled=lock;$('#jamSrc').disabled=!!JAM.rec||!$('#trimModal').hidden;
   $('#jamBpm').value=JAM.bpm;$('#jamBpmOut').textContent=JAM.bpm;$('#jamBeat').value=JAM.beat;
-  $('#jamLockNote').hidden=!own;$('#jamLockNote').textContent=own?t('justPlay.ownLocked'):'';
+  $('#jamLockNote').hidden=!own;
   $('#jamPlay').textContent=JAM.on?t('justPlay.stopGroove'):t('justPlay.play');$('#jamPlay').disabled=!!JAM.rec;
   $('#jamRec').innerHTML=JAM.rec?`<span class="sq"></span>${esc(t('justPlay.stopRec'))}`:`<span class="dot"></span>${esc(t('justPlay.record'))}`;
   $('#jamRec').classList.toggle('busy',!!JAM.rec);
