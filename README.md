@@ -1,2 +1,2 @@
 # panloop
-A practice app for handpan players: record parts, combine them, write sheets, export audio files and PDFs.
+Record handpan grooves, melodies and harmonies, stack them as loops, and practise with them. Works in your phone's browser.
