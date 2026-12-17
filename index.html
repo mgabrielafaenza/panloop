@@ -145,6 +145,9 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 .nextrec .seg button{min-height:40px;padding:0 12px;font-size:17px}
 .startat{width:100%;margin-top:10px}
 .stack{display:grid;gap:12px}
+.bpmrow{gap:6px}.bpmrow input{width:72px;text-align:center}.bpmrow #bpmDown,.bpmrow #bpmUp{flex:0 0 44px;padding:0;font-size:22px}
+.listenbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:8px;font-weight:600}.listenbtn[aria-pressed=true]{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2)}
+.listenbtn .tri{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}.listenbtn .sq{width:11px;height:11px;background:currentColor;border-radius:2px}
 #roleSeg>button:last-child:nth-child(odd){grid-column:1/-1}
 .startat input{width:90px}
 details.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
@@ -189,7 +192,8 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
       <div class="lockline" id="lockNote" hidden><span data-i="common.locked">Locked</span><button class="i" data-tip="tempo.locked">i</button></div>
       <div class="stack">
         <div class="field"><div class="lbl"><label for="bpm" data-i="tempo.bpm">Tempo (BPM)</label><button class="i" data-tip="tempo.bpm.tip">i</button></div>
-          <div class="row nw"><input id="bpm" type="number" min="30" max="240" step="1" inputmode="numeric" style="width:100px"><button id="tap" data-i="tempo.tap" style="flex:1">Tap</button><button class="i" data-tip="tempo.tap.tip">i</button></div></div>
+          <div class="row nw bpmrow"><button id="bpmDown" aria-label="−">−</button><input id="bpm" type="number" min="30" max="240" step="1" inputmode="numeric"><button id="bpmUp" aria-label="+">+</button><button id="tap" data-i="tempo.tap" style="flex:1">Tap</button><button class="i" data-tip="tempo.tap.tip">i</button></div>
+          <button id="bpmListen" class="listenbtn"></button></div>
         <div class="field"><div class="lbl"><label for="beatOf" data-i="tempo.beatOf">Beat of</label><button class="i" data-tip="tempo.beatOf.tip">i</button></div><select id="beatOf"></select></div>
         <div class="field"><div class="lbl"><label for="bars" data-i="tempo.barsPerLoop">Bars per loop</label><button class="i" data-tip="tempo.barsPerLoop.tip">i</button></div><select id="bars"></select></div>
       </div>
@@ -1420,6 +1424,8 @@ en:{
 "roles.free.description":"Not sure what you'll play? Just play and see what comes out. You can change it later in My sounds.",
 "tracks.freeName":"Improv {n}",
 "common.locked":"Locked",
+"tempo.listen":"Listen to this tempo",
+"tempo.stopListening":"Stop",
 },
 es:{
 /* common */
@@ -1899,6 +1905,8 @@ es:{
 "roles.free.description":"¿No sabés qué vas a tocar? Tocá y fijate qué sale. Después lo podés cambiar en Mis sonidos.",
 "tracks.freeName":"Impro {n}",
 "common.locked":"Bloqueado",
+"tempo.listen":"Escuchar este tempo",
+"tempo.stopListening":"Detener",
 }};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1995,7 +2003,16 @@ function applyDrill(gains,T0,P){
       g.gain.setValueAtTime(0,Math.max(ctx.currentTime,b-.03));g.gain.linearRampToValueAtTime(v,Math.max(ctx.currentTime+.01,b))}}}
 function inRest(p){if(!combo||!combo.drill.on||!combo.items.some(x=>!x.muted&&L(x.id)&&L(x.id).role==='groove'))return false;const bl=barLen(),C=(combo.drill.play+combo.drill.rest)*bl;const m=((p%C)+C)%C;return m>=combo.drill.play*bl}
 
+/* listen to a tempo */
+const TPV={on:false,iv:0,next:0,k:0,get:null,btn:null};
+function tempoPreview(get,btn){if(TPV.on&&TPV.btn===btn){tempoPreviewStop();return}tempoPreviewStop();const c=AC();
+  Object.assign(TPV,{on:true,get,btn,k:0,next:c.currentTime+.08});
+  const tick=()=>{if(!TPV.btn||!TPV.btn.isConnected){tempoPreviewStop();return}while(TPV.next<c.currentTime+.15){const v=TPV.get();blip(c,TPV.next,TPV.k%v.beat===0,.9);TPV.k++;TPV.next+=60/Math.max(30,Math.min(240,v.bpm||90))}};
+  tick();TPV.iv=setInterval(tick,25);keepAwake(true);tempoPreviewUi()}
+function tempoPreviewStop(){if(!TPV.on)return;clearInterval(TPV.iv);TPV.on=false;const b=TPV.btn;TPV.btn=null;if(tp.state==='idle')keepAwake(false);tempoPreviewUi(b)}
+function tempoPreviewUi(b){b=b||TPV.btn;if(!b)return;const on=TPV.on&&TPV.btn===b;b.setAttribute('aria-pressed',on);b.innerHTML=on?`<span class="sq"></span>${esc(t('tempo.stopListening'))}`:`<span class="tri"></span>${esc(t('tempo.listen'))}`}
 async function play(){
+  tempoPreviewStop();
   if(tp.state!=='idle'){await stopPressed();return}
   const c=AC();learnEl.pause();stopLadders();await preload();
   const P=Math.max(0,+combo.startAt||0);
@@ -2003,6 +2020,7 @@ async function play(){
   tp.state='play';keepAwake(true);startWatch();renderTransport()}
 
 async function record(){
+  tempoPreviewStop();
   if(tp.state==='rec'){await stopPressed();return}
   if(tp.state!=='idle')await stopPressed();
   if(!navigator.mediaDevices||!window.AudioWorkletNode){toast(t('common.noRecording'));return}
@@ -2140,6 +2158,7 @@ const studio={role:'groove',kind:'loop'};
 function showView(v){
   if(view==='studio'&&v!=='studio'){if(tp.state!=='idle')stopPressed();learnEl.pause();stopLadders();stopPreview()}
   if(view==='jam'&&v!=='jam')jamStop();
+  tempoPreviewStop();
   view=v;
   for(const [id,name] of [['#vHome','home'],['#vStudio','studio'],['#vLibrary','library'],['#vJam','jam'],['#vSettings','settings']])$(id).hidden=name!==v;
   $('#tbar').hidden=v!=='studio';document.body.classList.toggle('studio',v==='studio');
@@ -2202,7 +2221,7 @@ function renderStudioSettings(){
   if(!combo||view!=='studio')return;
   const locked=combo.items.length>0;
   $('#bpm').value=combo.bpm;$('#beatOf').value=combo.beat;$('#bars').value=combo.bars;
-  for(const s of ['#bpm','#beatOf','#bars','#tap'])$(s).disabled=locked;
+  for(const s of ['#bpm','#beatOf','#bars','#tap','#bpmDown','#bpmUp'])$(s).disabled=locked;
   $('#lockNote').hidden=!locked;
   $('#loopLenTxt').textContent=t('tempo.loopLength',{s:loopLen().toFixed(1)});
   $('#click').checked=combo.click;$('#countIn').checked=combo.countIn;$('#clickVol').value=combo.clickVol;
@@ -2211,6 +2230,10 @@ function renderStudioSettings(){
   renderRing()}
 const setC=(k,v)=>{combo[k]=v;if(['bpm','beat','bars'].includes(k)){settings['last'+k[0].toUpperCase()+k.slice(1)]=v;saveSettings()}saveCombo();renderStudioSettings()};
 $('#bpm').addEventListener('change',e=>setC('bpm',Math.max(30,Math.min(240,Math.round(+e.target.value||90)))));
+const bpmStep=d=>{if($('#bpm').disabled)return;setC('bpm',Math.max(30,Math.min(240,(combo.bpm||90)+d)))};
+$('#bpmDown').addEventListener('click',()=>bpmStep(-2));$('#bpmUp').addEventListener('click',()=>bpmStep(2));
+$('#bpmListen').addEventListener('click',()=>tempoPreview(()=>({bpm:+$('#bpm').value||combo.bpm,beat:combo.beat}),$('#bpmListen')));
+tempoPreviewUi($('#bpmListen'));
 $('#beatOf').addEventListener('change',e=>setC('beat',+e.target.value));
 $('#bars').addEventListener('change',e=>setC('bars',+e.target.value));
 $('#click').addEventListener('change',e=>{combo.click=e.target.checked;saveCombo()});
@@ -2829,7 +2852,7 @@ $('#demoRestore').addEventListener('click',async()=>{await makeDemo();toast(t('s
 
 /* simple player for the wizard */
 const wp={nodes:[],id:null};
-function wpStop(){for(const n of wp.nodes){try{n.stop()}catch(e){}}wp.nodes=[];wp.id=null;$$('.wzPlay').forEach(b=>b.setAttribute('aria-pressed','false'))}
+function wpStop(){tempoPreviewStop();for(const n of wp.nodes){try{n.stop()}catch(e){}}wp.nodes=[];wp.id=null;$$('.wzPlay').forEach(b=>b.setAttribute('aria-pressed','false'))}
 async function wpPlay(key,ids,loopTimes){
   if(wp.id===key){wpStop();return}wpStop();const c=AC();
   const bs=await Promise.all(ids.map(id=>loadBuf(id)));const T0=c.currentTime+.08;let maxEnd=0;
@@ -2883,10 +2906,11 @@ function drawWiz(){
     B.innerHTML=`<h2>${esc(t('welcome.groove.title'))}</h2><p>${esc(t('welcome.groove.text',{s:Math.round(grooveRecDur(loopLen(),barLen())),b:c.bars}))}</p>
       <div class="grid2"><div class="field"><label class="lbl">${esc(t('tempo.bpm'))}</label><div class="row nw"><input id="wzBpm" type="number" min="30" max="240" value="${c.bpm}" style="width:90px"${locked?' disabled':''}><button id="wzTap"${locked?' disabled':''}>${esc(t('tempo.tap'))}</button></div></div>
         <div class="field"><label class="lbl">${esc(t('tempo.beatOf'))}</label><select id="wzBeat"${locked?' disabled':''}>${opts([2,3,4,5,6,7,8,9,10,11,12],c.beat)}</select></div></div>
+      <button id="wzListen" class="listenbtn" style="margin-top:0"></button>
       <button class="wzBig" id="wzRec"><span class="dot"></span>${esc(t('welcome.groove.record'))}</button>
       <div class="wzStatus" id="wzStatus">${g?esc(t('welcome.groove.saved')):''}</div>
       ${g?`<div class="eq">${wzPlayBtn('mine',t('welcome.groove.listen'))}<button id="wzAgain">${esc(t('welcome.groove.again'))}</button></div>`:''}`;
-    $('#wzNext').hidden=!g;if(g)$('#wzRec').hidden=true}
+    tempoPreviewUi($('#wzListen'));$('#wzNext').hidden=!g;if(g)$('#wzRec').hidden=true}
   if(s==='phones'){const done=settings.lat[settings.profile]!=null;
     B.innerHTML=`<h2>${esc(t('welcome.headphones.title'))}</h2><p>${esc(t('welcome.headphones.text'))}</p>
       <div class="field"><label class="lbl" for="wzHp">${esc(t('sync.headphones'))}</label><select id="wzHp">${['bt','wired','none'].map(v=>`<option value="${v}"${v===settings.profile?' selected':''}>${esc(t({bt:'sync.bluetooth',wired:'sync.wired',none:'sync.none'}[v]))}</option>`).join('')}</select></div>
@@ -2917,9 +2941,10 @@ $('#wzBody').addEventListener('click',async e=>{
   const id=(e.target.closest('button')||{}).id;
   if(id==='wzRecPath'){WZ.path='record';WZ.step++;drawWiz();return}
   if(id==='wzExpPath'){WZ.path='explore';WZ.step++;drawWiz();return}
+  if(id==='wzListen'){tempoPreview(()=>({bpm:+$('#wzBpm').value||WZ.combo.bpm,beat:+$('#wzBeat').value||WZ.combo.beat}),$('#wzListen'));return}
   if(id==='wzTap'){const n=performance.now();taps=taps.filter(x=>n-x<2500);taps.push(n);try{const c=AC();blip(c,c.currentTime+.005,false,.4)}catch(_){}
     if(taps.length>=3){const iv=[];for(let i=1;i<taps.length;i++)iv.push(taps[i]-taps[i-1]);const avg=iv.slice(-6).reduce((a,b)=>a+b,0)/Math.min(6,iv.length);WZ.combo.bpm=Math.max(30,Math.min(240,Math.round(60000/avg)));wzSaveCombo();$('#wzBpm').value=WZ.combo.bpm;$('#wzStatus').textContent='';const p=$('#wzBody p');if(p)p.textContent=t('welcome.groove.text',{s:loopLen().toFixed(0)})}return}
-  if(id==='wzRec'){wpStop();const s=wzSteps()[WZ.step];
+  if(id==='wzRec'){wpStop();tempoPreviewStop();const s=wzSteps()[WZ.step];
     if(tp.state==='rec'){await record();return}
     combo=wzCombo();studio.role=s==='groove'?'groove':'melody';studio.kind=s==='groove'?'loop':'take';combo.startAt=0;
     const before=combo.items.length;await record();if(tp.state!=='rec')return;wzWatch(before);return}
@@ -2929,8 +2954,9 @@ $('#wzBody').addEventListener('click',async e=>{
   if(id==='wzSkipCal'){WZ.step++;drawWiz();return}});
 $('#wzBody').addEventListener('change',e=>{
   if(e.target.id==='wzNotes'){settings.notes=+e.target.value;saveSettings();$('#wzPan').innerHTML='<circle class="shell" cx="150" cy="150" r="146"/>'+handpanSVG(settings.notes,true)}
-  if(e.target.id==='wzBpm'){WZ.combo.bpm=Math.max(30,Math.min(240,Math.round(+e.target.value||80)));wzSaveCombo();drawWiz()}
-  if(e.target.id==='wzBeat'){WZ.combo.beat=+e.target.value;wzSaveCombo();drawWiz()}
+  if(e.target.id==='wzBpm'||e.target.id==='wzBeat'){const keep=TPV.on&&TPV.btn&&TPV.btn.id==='wzListen';
+    if(e.target.id==='wzBpm')WZ.combo.bpm=Math.max(30,Math.min(240,Math.round(+e.target.value||80)));else WZ.combo.beat=+e.target.value;
+    wzSaveCombo();drawWiz();if(keep){TPV.btn=$('#wzListen');tempoPreviewUi()}}
   if(e.target.id==='wzHp'){settings.profile=e.target.value;saveSettings();drawWiz()}});
 function wzWatch(before){
   const btn=$('#wzRec'),st=$('#wzStatus'),s=wzSteps()[WZ.step];
