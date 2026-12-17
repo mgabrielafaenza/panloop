@@ -340,7 +340,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <section class="panel">
     <div class="row nw"><button id="jamBack" aria-label="Back">←</button><h2 data-i="justPlay.title" style="flex:1">Jam over a groove</h2><button class="i" data-tip="justPlay.tip">i</button></div>
     <div class="field"><label for="jamSrc" data-i="justPlay.source">Groove</label>
-      <select id="jamSrc"></select><button id="jamShuffle" data-i="justPlay.another">Another surprise</button></div>
+      <select id="jamSrc"></select><button id="jamShuffle" data-i="justPlay.another">Another groove</button></div>
     <div class="jamTempo">
       <div class="field"><span class="lbl" id="jamBpmLbl" data-i="tempo.bpm">Tempo (BPM)</span>
         <div class="eq jamBpm"><button id="jamSlower" aria-label="−5 BPM">−</button><output id="jamBpmOut" aria-labelledby="jamBpmLbl"></output><button id="jamFaster" aria-label="+5 BPM">+</button></div>
@@ -572,7 +572,8 @@ body:has(#wiz:not([hidden])) #toast{bottom:190px}
 .wzFig svg{width:min(62vw,240px);height:auto}
 .wzRoles{display:grid;gap:8px}
 .wzPlay.wzMini{min-height:48px;width:48px;padding:0;justify-content:center;flex:none;gap:0}.wzPlay.wzMini .tri{margin:0 0 0 3px}.wzPlay.wzMini[aria-pressed=true] .tri{border:0;width:12px;height:12px;background:currentColor;margin:0}
-.wzRole{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:17px}
+.wzRole{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:6px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:19px;line-height:1.4}
+.wzRole>.badge{justify-self:start;font-size:16px;padding:3px 10px}.wzRole>span:not(.badge){grid-column:1}.wzRole>.wzMini{grid-column:2;grid-row:1/span 2}.wzRole>span:empty{display:none}.wzRole:has(>span:empty)>.wzMini{grid-row:1}
 .eq>.wzPlay{flex:1 1 0}.eq>button{min-height:52px}
 .wzPlay{min-height:56px;font-size:19px;justify-content:flex-start;display:flex;align-items:center;gap:10px;text-align:left}
 .wzPlay[aria-pressed=true]{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2)}
@@ -964,7 +965,6 @@ en:{
 "combination.firstName":"My first combination",
 "combination.jamName":"Jam · {d}",
 
-/* surprise */
 
 /* roles */
 "roles.label":"Role",
@@ -972,7 +972,7 @@ en:{
 "roles.melody":"Melody",
 "roles.harmony":"Harmony",
 "roles.both":"Groove + melody",
-"roles.groove.description":"Repeating rhythm: ding, low notes, slaps, taks, knocks, ghost notes.",
+"roles.groove.description":"A rhythm that repeats: ding, slaps, taks, ghost notes.",
 "roles.melody.description":"The tune on top.",
 "roles.harmony.description":"Notes played together to support the melody.",
 "roles.both.description":"",
@@ -1207,7 +1207,7 @@ en:{
 
 /* justPlay */
 "justPlay.title":"Jam over a groove",
-"justPlay.tip":"Panloop plays a groove: a surprise one, or one of yours. Change the tempo and the beat while it plays. Press Record and play as long as you like. When you stop, Panloop keeps the part where you played and saves it with the groove as a new combination.",
+"justPlay.tip":"Panloop plays a groove: one it makes up, or one of yours. Change the tempo and the beat while it plays. Press Record and play as long as you like. When you stop, Panloop keeps the part where you played and saves it with the groove as a new combination.",
 "justPlay.kept":"Saved to “{n}”",
 "justPlay.trackName":"Jam {t}",
 
@@ -1382,15 +1382,15 @@ en:{
 "track.exampleBadge":"Guide example",
 /* jam */
 "justPlay.source":"Groove",
-"justPlay.surprise":"Surprise groove",
-"justPlay.another":"Another surprise",
+"justPlay.surprise":"Panloop groove",
+"justPlay.another":"Another groove",
 "justPlay.ownLocked":"This groove is one of your recordings, so it keeps the tempo and beat it was recorded with.",
 "justPlay.play":"Play groove",
 "justPlay.stopGroove":"Stop groove",
 "justPlay.record":"Record",
 "justPlay.stopRec":"Stop",
 "justPlay.recording":"Recording… {s}",
-"justPlay.grooveName":"Surprise groove · {bpm} BPM",
+"justPlay.grooveName":"Panloop groove · {bpm} BPM",
 /* trim */
 "trim.title":"Your take",
 "trim.text":"Panloop kept the part where you played. Move the start or the end if you like, then save it.",
@@ -1444,7 +1444,6 @@ es:{
 "combination.firstName":"Mi primera combinación",
 "combination.jamName":"Zapada · {d}",
 
-/* surprise */
 
 /* roles */
 "roles.label":"Función",
@@ -1452,7 +1451,7 @@ es:{
 "roles.melody":"Melodía",
 "roles.harmony":"Armonía",
 "roles.both":"Groove + melodía",
-"roles.groove.description":"Ritmo que se repite: ding, notas graves, slaps, taks, nudillos, notas fantasmas.",
+"roles.groove.description":"Ritmo que se repite: ding, slaps, taks, notas fantasmas.",
 "roles.melody.description":"La melodía que va arriba.",
 "roles.harmony.description":"Notas juntas que acompañan la melodía.",
 "roles.both.description":"",
@@ -1687,7 +1686,7 @@ es:{
 
 /* justPlay */
 "justPlay.title":"Zapar sobre un groove",
-"justPlay.tip":"Panloop toca un groove: uno sorpresa o uno tuyo. Cambiá el tempo y el compás mientras suena. Tocá Grabar y tocá todo lo que quieras. Cuando parás, Panloop se queda con la parte en la que tocaste y la guarda con el groove como una combinación nueva.",
+"justPlay.tip":"Panloop toca un groove: uno que arma la app o uno tuyo. Cambiá el tempo y el compás mientras suena. Tocá Grabar y tocá todo lo que quieras. Cuando parás, Panloop se queda con la parte en la que tocaste y la guarda con el groove como una combinación nueva.",
 "justPlay.kept":"Guardado en “{n}”",
 "justPlay.trackName":"Zapada {t}",
 
@@ -1862,15 +1861,15 @@ es:{
 "track.exampleBadge":"Ejemplo de la guía",
 /* jam */
 "justPlay.source":"Groove",
-"justPlay.surprise":"Groove sorpresa",
-"justPlay.another":"Otra sorpresa",
+"justPlay.surprise":"Groove de Panloop",
+"justPlay.another":"Otro groove",
 "justPlay.ownLocked":"Este groove es una grabación tuya, así que mantiene el tempo y el compás con que lo grabaste.",
 "justPlay.play":"Reproducir groove",
 "justPlay.stopGroove":"Detener groove",
 "justPlay.record":"Grabar",
 "justPlay.stopRec":"Detener",
 "justPlay.recording":"Grabando… {s}",
-"justPlay.grooveName":"Groove sorpresa · {bpm} BPM",
+"justPlay.grooveName":"Groove de Panloop · {bpm} BPM",
 /* trim */
 "trim.title":"Tu toma",
 "trim.text":"Panloop se quedó con la parte en la que tocaste. Mové el inicio o el final si querés y guardala.",
@@ -1882,7 +1881,7 @@ es:{
 "trim.stop":"Detener",
 "trim.save":"Guardar toma",
 "trim.discard":"Descartar",
-"roles.free":"Lo que salga",
+"roles.free":"Dejo que fluya",
 "roles.free.description":"¿No sabés qué vas a tocar? Tocá y fijate qué sale. Después lo podés cambiar en Mis sonidos.",
 "tracks.freeName":"Impro {n}",
 "common.locked":"Bloqueado",
