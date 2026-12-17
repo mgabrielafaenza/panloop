@@ -133,6 +133,7 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 .nextrec{width:100%;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
 .nextrec .seg button{min-height:40px;padding:0 12px;font-size:17px}
 .stack{display:grid;gap:12px}
+.comboDanger{margin-top:36px;border-top:0}
 .bpmrow{gap:6px}.bpmrow input{width:72px;text-align:center}.bpmrow #bpmDown,.bpmrow #bpmUp{flex:0 0 44px;padding:0;font-size:22px}
 .listenbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:8px;font-weight:600}.listenbtn[aria-pressed=true]{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2)}
 .listenbtn .tri{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}.listenbtn .sq{width:11px;height:11px;background:currentColor;border-radius:2px}
@@ -153,7 +154,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <div class="shead">
     <button id="backHome" aria-label="Back">←</button>
     <h2 id="comboName"></h2>
-    <div class="eq"><button id="comboRen" data-i="common.rename">Rename</button><button id="comboDel" data-i="common.delete">Delete</button></div>
+    <div class="eq"><button id="comboRen" data-i="common.rename">Rename</button></div>
   </div>
   <section class="studioTop">
     <div class="nextrec">
@@ -295,6 +296,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
       </div>
     </div>
   </details>
+  <div class="dangerZone comboDanger"><button id="comboDel" class="danger" data-i="combination.delete">Delete this combination</button></div>
 </main>
 
 <!-- ================= LIBRARY ================= -->
@@ -422,7 +424,9 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .pick-li{display:grid;gap:6px;text-align:left;padding:10px 14px;min-height:56px}.pmeta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .pick-li[aria-pressed=true]{border-color:var(--acc);background:#2f2a22}
 .pick-li .muted{font-size:15px}
-.tmList{display:grid;gap:8px}.tmList .acImp{min-height:52px;justify-items:start;padding:8px 14px;font-weight:400;font-size:inherit}.tmList button{min-height:52px;text-align:left;display:grid;align-content:center;gap:2px;padding:8px 14px}.tmList small{color:var(--mute);font-size:15px;font-weight:400}
+.tmList{display:grid;gap:8px}
+.tmHead{display:flex;align-items:flex-start;gap:12px}.tmHead h2{flex:1;margin:0}.tmHead button{flex:none;min-width:88px}
+.dangerZone{display:grid;gap:8px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}.dangerZone button{min-height:48px}.tmList .acImp{min-height:52px;justify-items:start;padding:8px 14px;font-weight:400;font-size:inherit}.tmList button{min-height:52px;text-align:left;display:grid;align-content:center;gap:2px;padding:8px 14px}.tmList small{color:var(--mute);font-size:15px;font-weight:400}
 .trimrow{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;font-size:17px;color:var(--mute)}
 .dangerSolid{background:#c4412e;color:#fff;border-color:#c4412e;font-weight:600}
 .danger{color:#ff9b8a;border-color:#7a3d31;background:transparent}
@@ -468,7 +472,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <h2 data-i="importDialog.title">Import a class recording</h2>
   <div class="muted" id="imFile"></div>
   <div class="field"><label for="imName" data-i="handpan.hitName">Name</label><input type="text" id="imName"></div>
-  <div class="field"><span class="lbl" data-i="roles.label">Role</span><div class="seg grid2c" id="imRole"></div></div>
+  <div class="field"><span class="lbl" data-i="track.whatIsIt">What is it?</span><div class="seg grid2c" id="imRole"></div></div>
   <div class="field"><span class="lbl"><span data-i="types.label">Type</span><button class="i" data-tip="types.tip">i</button></span><div class="seg" id="imKind"><button data-k="take" aria-pressed="true" data-i="types.take">Take</button><button data-k="loop" aria-pressed="false" data-i="types.loop">Loop</button></div></div>
   <div class="grid2"><div class="field"><div class="lbl"><label for="imBpm" data-i="tempo.bpm">Tempo (BPM)</label><button class="i" data-tip="importDialog.hint">i</button></div><input id="imBpm" type="number" min="30" max="240" inputmode="numeric"></div>
     <div class="field"><label for="imBeat" data-i="tempo.beatOf">Beat of</label><select id="imBeat"></select></div></div>
@@ -504,7 +508,8 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <div class="eq"><button id="cfCancel"></button><button id="cfOk" class="dangerSolid"></button></div>
 </div></div>
 <div class="modal" id="trackMenu" hidden><div class="box">
-  <h2 id="tmTitle" style="overflow-wrap:anywhere"></h2><div class="row" id="tmMeta"></div>
+  <div class="tmHead"><h2 id="tmTitle" style="overflow-wrap:anywhere"></h2><button id="tmClose" class="big" data-i="track.close">Close</button></div><div class="row" id="tmMeta"></div>
+  <div class="field"><div class="lbl"><label for="tmRole" data-i="track.whatIsIt">What is it?</label><button class="i" data-tip="track.whatIsIt.tip">i</button></div><select id="tmRole"></select></div>
   <div class="tmList">
     <button id="tmListen">Listen</button>
     <button id="tmRename" data-i="track.rename">Rename</button>
@@ -513,9 +518,11 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
     <div class="withtip"><button id="tmDownload" data-i="track.download">Download</button><button class="i" data-tip="track.downloadHint">i</button></div>
     <button id="tmShare" data-i="track.share">Share</button>
     <div class="withtip"><button id="tmExample">Use as example</button><button class="i" id="tmExampleTip" data-tip="track.useExampleHint">i</button></div>
+  </div>
+  <div class="dangerZone">
+    <button id="tmRemove" class="danger" data-i="track.removeFromCombo">Remove from this combination</button>
     <button id="tmDelete" class="danger" data-i="track.delete">Delete track</button>
   </div>
-  <div class="eq"><button id="tmClose" data-i="track.close">Close</button></div>
 </div></div>
 <div class="modal" id="renModal" hidden><div class="box">
   <h2 id="renTitle" data-i="track.renameTitle">Rename track</h2>
@@ -994,7 +1001,6 @@ en:{
 
 
 /* roles */
-"roles.label":"Role",
 "roles.groove":"Groove",
 "roles.melody":"Melody",
 "roles.harmony":"Harmony",
@@ -1058,7 +1064,6 @@ en:{
 "tracks.position.tip":"Moves this take earlier or later, in seconds, to line it up.",
 "tracks.earlier":"Earlier",
 "tracks.later":"Later",
-"tracks.remove":"Remove",
 "tracks.sheetAndNotes":"Sheet & notes",
 "tracks.fromClass":"From class",
 "tracks.meta":"{kind} · {bpm} BPM · beat of {b} · {s}",
@@ -1422,7 +1427,7 @@ en:{
 "trim.save":"Save take",
 "trim.discard":"Discard",
 "roles.free":"Go with the flow",
-"roles.free.description":"Not sure what you'll play? Just play and see what comes out. You can change it later in My sounds.",
+"roles.free.description":"Not sure what you'll play? Just play and see what comes out. You can change it later in the track's ⋯ menu.",
 "tracks.freeName":"Improv {n}",
 "common.locked":"Locked",
 "tempo.listen":"Listen to this tempo",
@@ -1450,6 +1455,16 @@ en:{
 "loopPicker.length":"{n} bar(s) · {s} s",
 "loopPicker.tipFree":"Panloop measured the tempo and the beat of what you played. Drag the box to choose the part to loop, and drag its edges to make it longer or shorter. ÷2 and ×2 fix a tempo that came out half or double.",
 "loopPicker.tipFixed":"Drag the box to choose the part to loop. The length stays the same so it fits the other tracks.",
+/* track actions */
+"track.whatIsIt":"What is it?",
+"track.whatIsIt.tip":"Planned a melody and played a groove? Change it here. If the track still has its automatic name, the name changes too.",
+"track.roleChanged":"Now: {role}",
+"track.removeFromCombo":"Remove from this combination",
+"track.removed":"Removed from this combination. It's still in My sounds.",
+"combination.delete":"Delete this combination",
+"confirm.discard.title":"Discard this recording?",
+"confirm.discard.text":"What you just played won't be saved.",
+"confirm.discard.ok":"Discard",
 },
 es:{
 /* common */
@@ -1490,7 +1505,6 @@ es:{
 
 
 /* roles */
-"roles.label":"Función",
 "roles.groove":"Groove",
 "roles.melody":"Melodía",
 "roles.harmony":"Armonía",
@@ -1554,7 +1568,6 @@ es:{
 "tracks.position.tip":"Mueve esta toma antes o después, en segundos, para alinearla.",
 "tracks.earlier":"Antes",
 "tracks.later":"Después",
-"tracks.remove":"Quitar",
 "tracks.sheetAndNotes":"Hoja y notas",
 "tracks.fromClass":"De clase",
 "tracks.meta":"{kind} · {bpm} BPM · compás de {b} · {s}",
@@ -1918,7 +1931,7 @@ es:{
 "trim.save":"Guardar toma",
 "trim.discard":"Descartar",
 "roles.free":"Dejo que fluya",
-"roles.free.description":"¿No sabés qué vas a tocar? Tocá y fijate qué sale. Después lo podés cambiar en Mis sonidos.",
+"roles.free.description":"¿No sabés qué vas a tocar? Tocá y fijate qué sale. Después lo podés cambiar en el menú ⋯ de la pista.",
 "tracks.freeName":"Impro {n}",
 "common.locked":"Bloqueado",
 "tempo.listen":"Escuchar este tempo",
@@ -1946,6 +1959,16 @@ es:{
 "loopPicker.length":"{n} compás(es) · {s} s",
 "loopPicker.tipFree":"Panloop midió el tempo y el compás de lo que tocaste. Arrastrá el recuadro para elegir la parte que se repite y arrastrá sus bordes para alargarlo o acortarlo. ÷2 y ×2 corrigen un tempo que salió a la mitad o al doble.",
 "loopPicker.tipFixed":"Arrastrá el recuadro para elegir la parte que se repite. El largo no cambia, así encaja con las otras pistas.",
+/* track actions */
+"track.whatIsIt":"¿Qué es?",
+"track.whatIsIt.tip":"¿Ibas a tocar una melodía y salió un groove? Cambialo acá. Si la pista todavía tiene el nombre automático, el nombre también cambia.",
+"track.roleChanged":"Ahora: {role}",
+"track.removeFromCombo":"Quitar de esta combinación",
+"track.removed":"Se quitó de esta combinación. Sigue en Mis sonidos.",
+"combination.delete":"Borrar esta combinación",
+"confirm.discard.title":"¿Descartar esta grabación?",
+"confirm.discard.text":"Lo que acabás de tocar no se va a guardar.",
+"confirm.discard.ok":"Descartar",
 }};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2101,7 +2124,7 @@ async function finishRec(){
     else{const P2=r.P+pick.start,n=seg.length,shift=Math.round((((P2%r.L)+r.L)%r.L)*sr)%n;if(shift){const o=new Float32Array(n);for(let i=0;i<n;i++)o[(i+shift)%n]=seg[i];seg=o}}}
   const nl=await newLayerFromAudio(seg,{role:studio.role,kind:r.kind,bpm:combo.bpm,beat:combo.beat,bars:combo.bars},r.kind==='loop'?0:r.P);
   if(typeof renderStudioSettings==='function')renderStudioSettings();
-  if($('#wiz').hidden)openTrackMenu(nl,true);
+  if($('#wiz').hidden)openTrackMenu(nl,true,true);
   tp.state='idle';keepAwake(false);renderTransport()}
 
 function startWatch(){
@@ -2301,7 +2324,7 @@ function itemRow(x){const l=L(x.id);if(!l)return'';
     <div class="ctl"><button class="mute" data-act="mute" aria-pressed="${!!x.muted}">${esc(t('tracks.mute'))}</button>
       <div class="row nw" style="gap:8px"><input type="range" min="0" max="3" step="0.05" value="${x.vol}" data-act="vol" aria-label="${esc(t('tracks.volume'))}"><button class="i" data-tip="tracks.volume.tip">i</button></div></div>
     ${l.kind==='take'?offRow(x):''}
-    <div class="acts"><button data-act="sheet">${esc(t('tracks.sheetAndNotes'))}</button><button data-act="remove" class="delbtn">${esc(t('tracks.remove'))}</button></div></div>`}
+    <div class="acts"><button data-act="sheet">${esc(t('tracks.sheetAndNotes'))}</button></div></div>`}
 function refRow(){const r=combo.ref;return `<div class="tr${r.muted?' off':''}" data-id="ref">
     <div class="top"><span class="badge">${esc(t('types.original'))}</span><input type="text" value="${esc(t('tracks.originalSong'))}" disabled aria-label="name"></div><canvas data-r="ref"></canvas>
     <div class="ctl"><button class="mute" data-act="mute" aria-pressed="${!!r.muted}">${esc(t('tracks.mute'))}</button>
@@ -2321,8 +2344,8 @@ $('#items').addEventListener('click',e=>{const el=e.target.closest('[data-act]')
   if(a==='mute'){x.muted=!x.muted;saveCombo();row.classList.toggle('off',x.muted);el.setAttribute('aria-pressed',x.muted);renderCSheet()}
   if(a==='nudge'){x.offset=+((x.offset||0)+ +el.dataset.v).toFixed(3);row.querySelector('output').textContent=x.offset.toFixed(2)+' s';saveCombo()}
   if(a==='sheet')openLayer(L(x.id));
-  if(a==='menu')openTrackMenu(L(x.id));
-  if(a==='remove'){combo.items=combo.items.filter(y=>y!==x);saveCombo();renderItems();renderStudioSettings()}});
+  if(a==='menu')openTrackMenu(L(x.id),false,true);
+});
 
 /* add layers modal */
 const fits=l=>!combo.items.length||(l.bpm===combo.bpm&&l.beat===combo.beat);
@@ -2359,11 +2382,9 @@ function renderLibrary(){
     <div class="top">${roleBadge(l.role)}${srcBadge(l)}<span class="tname">${esc(l.name)}</span><button class="more" data-act="menu" aria-label="${esc(t('track.more'))}">⋯</button></div>
     <div class="meta">${esc(layerMeta(l))}</div><canvas data-r="${l.role}"></canvas>
     <div class="acts"><button data-act="prev">${esc(prev.id===l.id?t('mySounds.stopListening'):t('mySounds.listen'))}</button><button data-act="sheet">${esc(t('tracks.sheetAndNotes'))}</button></div>
-    <div class="row nw"><span class="muted">${esc(t('roles.label'))}</span><select data-act="role" style="flex:1" aria-label="${esc(t('roles.label'))}">${ROLES.map(r=>`<option value="${r}"${r===l.role?' selected':''}>${esc(roleName(r))}</option>`).join('')}</select></div>
     ${canAdd&&!inn&&fits(l)?`<div class="acts"><button data-act="add">${esc(t('mySounds.addTo'))} “${esc(combo.name)}”</button></div>`:''}</div>`}).join('');
   for(const cv of $$('#libList canvas')){const id=cv.closest('.tr').dataset.id;loadBuf(id).then(b=>wave(cv,b,cv.dataset.r)).catch(()=>{})}}
 $('#libFilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;libF=b.dataset.f;renderLibrary()});
-$('#libList').addEventListener('change',e=>{const el=e.target;if(el.dataset.act!=='role')return;const l=L(el.closest('.tr').dataset.id);l.role=el.value;saveLayer(l);renderLibrary()});
 $('#libList').addEventListener('click',async e=>{const el=e.target.closest('[data-act]');if(!el||el.tagName==='SELECT'||el.tagName==='INPUT')return;const l=L(el.closest('.tr').dataset.id);const a=el.dataset.act;
   if(a==='prev'){if(prev.id===l.id)stopPreview();else await startPreview(l);renderLibrary()}
   if(a==='sheet')openLayer(l);
@@ -3141,7 +3162,7 @@ $('#lpLater').addEventListener('click',()=>{lp.start+=lpSpb();lpChanged()});
 $('#lpListen').addEventListener('click',()=>{if(lp.src){lpStopPlay();drawLp();return}lpPlay()});
 function lpDone(ok){lpStopPlay();$('#lpModal').hidden=true;const r=lp.resolve;lp.resolve=null;if(r)r(ok?{start:lp.start,L:lpL(),bpm:lp.bpm,beat:lp.beat,bars:lp.bars}:null)}
 $('#lpUse').addEventListener('click',()=>lpDone(true));
-$('#lpDiscard').addEventListener('click',()=>lpDone(false));
+$('#lpDiscard').addEventListener('click',async()=>{lpStopPlay();drawLp();if(await askConfirm({title:t('confirm.discard.title'),text:t('confirm.discard.text'),ok:t('confirm.discard.ok')}))lpDone(false)});
 try{window.__panloopTest={detectTempo,hpVoice,randomGroove:typeof randomGroove!=='undefined'?randomGroove:null}}catch(e){}
 
 /* ================= confirmation dialog for destructive actions ================= */
@@ -3156,12 +3177,21 @@ const confirmDelete=(kind,v)=>askConfirm({title:t('confirm.'+kind+'.title',v),te
 /* ================= track actions: rename, louder, duplicate, download, share, delete ================= */
 let tm=null;
 function refreshTrackViews(){if(view==='library')renderLibrary();if(view==='studio'){renderItems();renderCSheet()}}
-function openTrackMenu(l,saved){if(!l)return;tm=l;tmStopListen();$('#tmTitle').textContent=saved?t('track.savedTitle',{n:l.name}):l.name;
+let tmSaved=false,tmInCombo=false;
+function openTrackMenu(l,saved,inCombo){if(!l)return;tm=l;tmSaved=!!saved;tmInCombo=!!inCombo&&!!combo&&combo.items.some(x=>x.id===l.id);$('#tmRemove').hidden=!tmInCombo;tmStopListen();$('#tmTitle').textContent=saved?t('track.savedTitle',{n:l.name}):l.name;
   $('#tmClose').textContent=saved?t('common.done'):t('track.close');
   const ex=settings.examples&&settings.examples[l.role]===l.id;
   $('#tmExample').textContent=ex?t('track.stopExample'):t('track.useExample');
   $('#tmExampleTip').dataset.tipText=t('track.useExampleHint',{role:roleName(l.role).toLowerCase()});$('#tmExampleTip').hidden=ex;$('#tmExample').parentElement.hidden=l.role==='free'&&!ex;
+  $('#tmRole').innerHTML=ROLES.map(r=>`<option value="${r}"${r===l.role?' selected':''}>${esc(roleName(r))}</option>`).join('');
   $('#tmListen').textContent=t('track.listen');$('#tmMeta').innerHTML=roleBadge(l.role)+srcBadge(l)+`<span class="muted">${esc(layerMeta(l))}</span>`;$('#trackMenu').hidden=false}
+/* change what a track is (you planned a melody and played a groove) */
+function isDefaultName(l){const tpl=l.role==='free'?t('tracks.freeName',{n:'#'}):t('tracks.defaultName',{role:roleName(l.role),n:'#'});
+  const re=new RegExp('^'+tpl.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace('#','\\d+')+'$');return re.test(l.name)}
+function setLayerRole(l,r){if(!l||l.role===r)return;const rename=isDefaultName(l);
+  if(settings.examples&&settings.examples[l.role]===l.id){delete settings.examples[l.role];saveSettings()}
+  if(rename)l.name=nextLayerName(r);l.role=r;saveLayer(l)}
+$('#tmRole').addEventListener('change',e=>{const l=tm;setLayerRole(l,e.target.value);openTrackMenu(l,tmSaved,tmInCombo);refreshTrackViews();toast(t('track.roleChanged',{role:roleName(l.role)}))});
 const closeTrackMenu=()=>{tmStopListen();$('#trackMenu').hidden=true};
 let tmSrc=null;function tmStopListen(){if(tmSrc){try{tmSrc.stop()}catch(e){}tmSrc=null;$('#tmListen').textContent=t('track.listen')}}
 $('#tmListen').addEventListener('click',async()=>{if(tmSrc){tmStopListen();return}const c=AC(),b=await loadBuf(tm.id);if(!b)return;const s=c.createBufferSource();s.buffer=b;s.loop=tm.kind==='loop';s.connect(out(c));s.start();if(s.loop)s.stop(c.currentTime+b.duration*2);
@@ -3214,6 +3244,7 @@ function deleteLayer(l){stopPreview();if(settings.examples)for(const r in settin
   for(const p of l.photos||[])DB.del('audio',p).catch(()=>{});
   for(const c of [...combos,...(combo&&combo.temp?[combo]:[])]){const n=c.items.length;c.items=c.items.filter(x=>x.id!==l.id);if(c.items.length!==n&&!c.temp)DB.put('combos',c).catch(()=>{})}
   refreshTrackViews()}
+$('#tmRemove').addEventListener('click',()=>{const l=tm;closeTrackMenu();combo.items=combo.items.filter(y=>y.id!==l.id);saveCombo();renderItems();renderStudioSettings();renderCSheet();toast(t('track.removed'))});
 $('#tmDelete').addEventListener('click',async()=>{const l=tm;closeTrackMenu();if(!await confirmDelete('track',{n:l.name}))return;deleteLayer(l)});
 
 /* start over: delete everything on this phone */
@@ -3367,7 +3398,7 @@ $('#trListen').addEventListener('click',()=>{if(tr.src){trStop();drawTrim();retu
   const s=c.createBufferSource();s.buffer=b;s.connect(out(c));s.onended=()=>{if(tr.src===s){tr.src=null;drawTrim()}};s.start();tr.src=s;drawTrim()});
 function trDone(ok){trStop();$('#trimModal').hidden=true;const r=tr.resolve;tr.resolve=null;if(r)r(ok?{s:tr.s,e:tr.e}:null)}
 $('#trSave').addEventListener('click',()=>trDone(true));
-$('#trDiscard').addEventListener('click',()=>trDone(false));
+$('#trDiscard').addEventListener('click',async()=>{trStop();drawTrim();if(await askConfirm({title:t('confirm.discard.title'),text:t('confirm.discard.text'),ok:t('confirm.discard.ok')}))trDone(false)});
 
 }
 </script>
