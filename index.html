@@ -18,7 +18,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 body.studio{padding-bottom:120px}
 button,select,input,textarea{font:inherit;color:inherit}
-button{background:var(--s2);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button{background:var(--s2);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer;touch-action:manipulation;line-height:1.2;text-align:center}
 button:active{transform:translateY(1px)}
 button:disabled{opacity:.4;cursor:default}
 select,input[type=number],input[type=text],textarea{background:var(--s1);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;font-size:18px}
@@ -83,23 +83,23 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 .choice.play{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2)}
 .choice.rec{background:var(--rec);color:#fff;border-color:var(--rec)}
 .minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tipwrap{position:relative}.tipwrap>.hero{padding-right:48px}.tipwrap>.i.corner{position:absolute;top:10px;right:10px;background:var(--s1)}
-.tipwrap>.hero+.i.corner{color:#fff;border-color:#fff;background:transparent}
+.tipwrap{position:relative}.tipwrap>.recHero{padding-right:48px}.tipwrap>.i.corner{position:absolute;top:10px;right:10px;background:var(--s1)}
+.tipwrap>.recHero+.i.corner{color:#fff;border-color:#fff;background:transparent}
 .withtip{display:flex;gap:8px;align-items:center}.withtip>button:not(.i){flex:1}
 .lockline{display:flex;gap:8px;align-items:center;color:var(--mute)}
-.hero{width:100%;min-height:136px;margin-top:16px;font-size:26px;box-shadow:0 10px 28px rgba(226,85,63,.28)}
-.hero small{font-size:17px}
+.recHero{width:100%;min-height:136px;margin-top:16px;font-size:26px;box-shadow:0 10px 28px rgba(226,85,63,.28)}
+.recHero small{font-size:17px}
 .minis .tipwrap{display:grid}.minis button:not(.i){width:100%;padding-right:42px;min-height:84px;text-align:left;display:grid;gap:2px;align-content:center;font-weight:600}
 .minis small{font-weight:400;color:var(--mute);font-size:15px}
 .list{display:grid;gap:8px}
 .li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;text-align:left;padding:10px 14px;min-height:56px}
 .li b{font-weight:600}
-.li .muted{grid-column:1}
+.li .muted{grid-column:1/-1}
 .dots3{display:flex;gap:4px}
 </style>
 <main id="vHome" class="wrap">
   <section id="homeMain">
-    <div class="tipwrap"><button class="choice rec hero" id="hRec"><span data-i="home.record.title">Record something new</span></button><button class="i corner" data-tip="home.record.hint">i</button></div>
+    <div class="tipwrap"><button class="choice rec recHero" id="hRec"><span data-i="home.record.title">Record something new</span></button><button class="i corner" data-tip="home.record.hint">i</button></div>
     <div class="minis" style="margin-top:12px">
       <div class="tipwrap"><button id="hPlay"><span data-i="home.play.title">Play with what I have</span></button><button class="i corner" data-tip="home.play.hint">i</button></div>
       <div class="tipwrap"><button id="hJam"><span data-i="home.justPlay.title">Jam over a groove</span></button><button class="i corner" data-tip="home.justPlay.hint">i</button></div>
@@ -114,7 +114,7 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 
 <!-- ================= STUDIO ================= -->
 <style>
-.shead{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:12px}
+.shead{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:12px}.shead>.eq{grid-column:1/-1}
 .shead h2{margin:0;font-size:22px;overflow-wrap:anywhere;line-height:1.2}
 .hero{display:grid;justify-items:center;padding-top:6px}
 #ring{width:min(76vw,300px);height:auto;display:block}
@@ -144,6 +144,8 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 .nextrec{width:100%;margin-top:12px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
 .nextrec .seg button{min-height:40px;padding:0 12px;font-size:17px}
 .startat{width:100%;margin-top:10px}
+.stack{display:grid;gap:12px}
+#roleSeg>button:last-child:nth-child(odd){grid-column:1/-1}
 .startat input{width:90px}
 details.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
 details.card>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;font-size:20px;display:flex;align-items:center;gap:10px;min-height:52px}
@@ -162,7 +164,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <div class="shead">
     <button id="backHome" aria-label="Back">←</button>
     <h2 id="comboName"></h2>
-    <div class="eq" style="gap:6px"><button id="comboRen" data-i="common.rename">Rename</button><button id="comboDel" data-i="common.delete">Delete</button></div>
+    <div class="eq"><button id="comboRen" data-i="common.rename">Rename</button><button id="comboDel" data-i="common.delete">Delete</button></div>
   </div>
   <section class="hero">
     <svg id="ring" viewBox="0 0 300 300" role="img" aria-label="Handpan"></svg>
@@ -185,9 +187,9 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
     <summary><span data-i="tempo.title">Tempo &amp; beat</span></summary>
     <div class="body">
       <div class="lockline" id="lockNote" hidden><span data-i="common.locked">Locked</span><button class="i" data-tip="tempo.locked">i</button></div>
-      <div class="grid2">
+      <div class="stack">
         <div class="field"><div class="lbl"><label for="bpm" data-i="tempo.bpm">Tempo (BPM)</label><button class="i" data-tip="tempo.bpm.tip">i</button></div>
-          <div class="row nw"><input id="bpm" type="number" min="30" max="240" step="1" inputmode="numeric" style="width:90px"><button id="tap" data-i="tempo.tap">Tap</button><button class="i" data-tip="tempo.tap.tip">i</button></div></div>
+          <div class="row nw"><input id="bpm" type="number" min="30" max="240" step="1" inputmode="numeric" style="width:100px"><button id="tap" data-i="tempo.tap" style="flex:1">Tap</button><button class="i" data-tip="tempo.tap.tip">i</button></div></div>
         <div class="field"><div class="lbl"><label for="beatOf" data-i="tempo.beatOf">Beat of</label><button class="i" data-tip="tempo.beatOf.tip">i</button></div><select id="beatOf"></select></div>
         <div class="field"><div class="lbl"><label for="bars" data-i="tempo.barsPerLoop">Bars per loop</label><button class="i" data-tip="tempo.barsPerLoop.tip">i</button></div><select id="bars"></select></div>
       </div>
@@ -216,7 +218,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .off-row .nb button{min-height:40px;padding:0;flex:1 1 0}
 .off-row output{font-variant-numeric:tabular-nums;flex:1.3 1 0;text-align:center}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts button{min-height:38px;font-size:16px;padding:0 12px}
-.delbtn{background:transparent;border-color:transparent;color:var(--mute);padding:0 8px}
+.delbtn{background:transparent;border-color:transparent;color:var(--mute);padding:0 8px}.acts>.delbtn{flex:0 0 auto;min-width:72px}
 </style>
   <details class="card" id="cardItems" open>
     <summary><span data-i="tracks.title">Layers in this combination</span><button class="i" data-tip="tracks.tip">i</button></summary>
@@ -231,7 +233,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .refname{font-weight:600;overflow-wrap:anywhere}
 .seek{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-variant-numeric:tabular-nums;font-size:16px}
 .ab button[aria-pressed=true],.tog[aria-pressed=true]{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2);font-weight:600}
-.filebtn{position:relative;overflow:hidden;display:inline-grid;place-items:center;background:var(--acc);color:#1b1208;border-radius:12px;min-height:44px;padding:0 14px;font-weight:600;cursor:pointer}
+.filebtn{position:relative;overflow:hidden;display:inline-grid;place-items:center;text-align:center;line-height:1.2;background:var(--acc);color:#1b1208;border-radius:12px;min-height:44px;padding:0 14px;font-weight:600;cursor:pointer}
 .filebtn.alt{background:var(--s2);color:var(--ink);border:1px solid var(--line);font-weight:500}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
@@ -389,7 +391,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   </details>
   <details class="card" open>
     <summary><span data-i="settings.guideAndDemo">Guide</span></summary>
-    <div class="body"><div class="row"><button id="gsAgain" data-i="settings.showGuide">Show the welcome guide again</button></div><div class="row"><button id="demoRestore" data-i="settings.restoreDemo">Restore the demo tracks</button></div></div>
+    <div class="body"><div class="stack"><button id="gsAgain" data-i="settings.showGuide">See the welcome guide again</button><button id="demoRestore" data-i="settings.restoreDemo">Restore the example tracks</button></div></div>
   </details>
 </main>
 
@@ -422,7 +424,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .rdot{width:14px;height:14px;border-radius:50%;flex:none;background:currentColor}.rdot.r-groove{color:var(--gr)}.rdot.r-melody{color:var(--me)}.rdot.r-harmony{color:var(--ha)}.rdot.r-both{color:var(--bo)}.rdot.r-free{color:#e690ad}
 .rolebtn small{color:var(--mute);font-size:15px}
 .rolebtn[aria-pressed=true]{border-color:var(--acc);background:#2f2a22}
-.pick-li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;text-align:left;padding:10px 12px;min-height:56px}
+.pick-li{display:grid;gap:6px;text-align:left;padding:10px 14px;min-height:56px}.pmeta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .pick-li[aria-pressed=true]{border-color:var(--acc);background:#2f2a22}
 .pick-li .muted{font-size:15px}
 .tmList{display:grid;gap:8px}.tmList button{min-height:52px;text-align:left;display:grid;align-content:center;gap:2px;padding:8px 14px}.tmList small{color:var(--mute);font-size:15px;font-weight:400}
@@ -520,6 +522,18 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <img id="pvImg" alt="">
   <div class="eq"><button id="pvDel" data-i="classNotes.deletePhoto">Delete photo</button><button id="pvClose" class="big" data-i="common.done">Done</button></div>
 </div></div>
+<style>
+/* small phones: keep labels on one line */
+@media (max-width:380px){
+  button,.filebtn{font-size:16px;padding-left:10px;padding-right:10px}
+  nav.tabs button{font-size:15px;padding:0 4px}
+  .tbar button{font-size:17px;padding:0 8px;white-space:nowrap}
+  .recHero{font-size:24px}
+  .trimrow{grid-template-columns:46px 1fr;font-size:16px}
+  .acts>button{padding-left:6px;padding-right:6px}
+  .sba button{font-size:14px}
+}
+</style>
 
 <style>
 .sb{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:10px}
@@ -541,12 +555,12 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .cells.try{background:#eef3f6}.cells.try .mn{color:#1f5fa8}
 .ro .cell{cursor:default}
 .rp{align-self:center;font-weight:700;color:var(--acc)}
-.sba{display:flex;flex-wrap:wrap;gap:8px}.sba button{min-height:38px;font-size:14px}
+.sba{display:flex;flex-wrap:wrap;gap:8px}.sba button{min-height:38px;font-size:14px}.sba>button[data-act=up],.sba>button[data-act=down]{flex:0 0 44px;padding:0}
 .tok{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
 .tok button{min-height:52px;font-size:20px;font-weight:600;padding:2px;display:grid;place-items:center;line-height:1.1}
 .tok button[aria-pressed=true]{background:var(--acc);color:#1b1208;border-color:var(--acc)}
 .tok small{display:block;font-size:11px;font-weight:400}
-.pdfv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pdfv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pdfv button{padding:6px 8px}
 .pdfv button[aria-pressed=true]{background:var(--acc);color:#1b1208;border-color:var(--acc);font-weight:600}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .legend b{color:var(--ink)}
@@ -1259,8 +1273,8 @@ en:{
 
 /* settings */
 "settings.guideAndDemo":"Guide and demo",
-"settings.showGuide":"Show the welcome guide again",
-"settings.restoreDemo":"Restore the demo tracks",
+"settings.showGuide":"See the welcome guide again",
+"settings.restoreDemo":"Restore the example tracks",
 "settings.demoRestored":"Demo tracks restored",
 
 /* demo */
@@ -1353,7 +1367,7 @@ en:{
 /* start over */
 "reset.title":"Start over",
 "reset.text":"Deletes all your recordings, combinations, notes and photos on this phone, and shows the welcome guide again. Your language stays. This can't be undone.",
-"reset.button":"Delete everything and start over",
+"reset.button":"Delete everything",
 "welcome.start":"Start",
 /* confirmation dialogs */
 "confirm.track.title":"Delete “{n}”?",
@@ -1604,7 +1618,7 @@ es:{
 "mySounds.title":"Mis sonidos",
 "mySounds.tip":"Todas las pistas que grabaste o importaste. Filtrá por función, escuchá, escribí su hoja o agregala a la combinación abierta.",
 "mySounds.filterAll":"Todas",
-"mySounds.import":"+ Importar una grabación de clase",
+"mySounds.import":"+ Importar audio de clase",
 "mySounds.import.tip":"Agregá una grabación que compartió tu profe, como un MP3 o un audio. Se convierte en una pista marcada “De clase” que podés combinar con las tuyas.",
 "mySounds.empty":"Todavía no hay pistas. Grabá algo o importá una grabación de clase.",
 "mySounds.listen":"Escuchar",
@@ -1738,7 +1752,7 @@ es:{
 
 /* settings */
 "settings.guideAndDemo":"Guía y ejemplo",
-"settings.showGuide":"Mostrar la guía de bienvenida otra vez",
+"settings.showGuide":"Ver la guía de nuevo",
 "settings.restoreDemo":"Recuperar las pistas de ejemplo",
 "settings.demoRestored":"Pistas de ejemplo recuperadas",
 
@@ -1832,7 +1846,7 @@ es:{
 /* start over */
 "reset.title":"Empezar de cero",
 "reset.text":"Borra todas tus grabaciones, combinaciones, notas y fotos de este celular, y vuelve a mostrar la guía de bienvenida. El idioma se mantiene. No se puede deshacer.",
-"reset.button":"Borrar todo y empezar de cero",
+"reset.button":"Borrar todo",
 "welcome.start":"Empezar",
 /* confirmation dialogs */
 "confirm.track.title":"¿Borrar “{n}”?",
@@ -2254,7 +2268,7 @@ function drawAdd(){
   $('#amHint').textContent=combo.items.length?t('addDialog.hint',{bpm:combo.bpm,b:combo.beat}):t('addDialog.hintAny');
   const sorted=[...layers].sort((a,b)=>(fits(b)-fits(a))||ROLES.indexOf(a.role)-ROLES.indexOf(b.role)||b.created-a.created);
   $('#amList').innerHTML=sorted.length?sorted.map(l=>{const inn=combo.items.some(x=>x.id===l.id),ok=inn||fits(l);
-    return `<button class="pick-li" data-id="${esc(l.id)}" aria-pressed="${inn}"${ok?'':' disabled'}><span>${roleBadge(l.role)}</span><span><b>${esc(l.name)}</b><br><span class="muted">${esc(ok?layerMeta(l):t('addDialog.otherTempo')+' · '+layerMeta(l))}</span></span></button>`}).join(''):`<div class="muted">${esc(t('mySounds.empty'))}</div>`}
+    return `<button class="pick-li" data-id="${esc(l.id)}" aria-pressed="${inn}"${ok?'':' disabled'}><b>${esc(l.name)}</b><span class="pmeta">${roleBadge(l.role)}<span class="muted">${esc(ok?layerMeta(l):t('addDialog.otherTempo')+' · '+layerMeta(l))}</span></span></button>`}).join(''):`<div class="muted">${esc(t('mySounds.empty'))}</div>`}
 $('#amList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b||b.disabled)return;const l=L(b.dataset.id);
   const i=combo.items.findIndex(x=>x.id===l.id);
   if(i>=0)combo.items.splice(i,1);
