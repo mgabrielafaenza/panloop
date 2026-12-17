@@ -16,7 +16,7 @@
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-body.studio{padding-bottom:120px}
+body.studio{padding-bottom:190px}
 button,select,input,textarea{font:inherit;color:inherit}
 button{background:var(--s2);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer;touch-action:manipulation;line-height:1.2;text-align:center}
 button:active{transform:translateY(1px)}
@@ -116,39 +116,27 @@ nav.tabs button[aria-current=page]{background:var(--s1);border-color:var(--acc);
 <style>
 .shead{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:12px}.shead>.eq{grid-column:1/-1}
 .shead h2{margin:0;font-size:22px;overflow-wrap:anywhere;line-height:1.2}
-.hero{display:grid;justify-items:center;padding-top:6px}
-#ring{width:min(76vw,300px);height:auto;display:block}
-#ring .shell{fill:none;stroke:#4a5a5e;stroke-width:1.5}
-#ring .f{fill:none;stroke:#6b7c80;stroke-width:1.2}
-#ring .nl{font-size:15px;font-weight:600;fill:var(--mute);text-anchor:middle}
-#ring .dl{font-size:13px;font-weight:600;fill:var(--mute);text-anchor:middle}
-#ring .ding{fill:none;stroke:#6b7c80;stroke-width:1.2}
-#ring .prog{fill:none;stroke:var(--acc2);stroke-width:4;stroke-linecap:round}
-#ring.rec .prog{stroke:var(--rec)}
-#ring text{fill:var(--ink);text-anchor:middle;font-family:Outfit,system-ui,sans-serif}
-#ring .time{font-size:24px;font-weight:600}
-#ring .st{font-size:12px;fill:var(--mute)}
-#ring.rec .st{fill:var(--rec)}
-#ring.turn .st{fill:var(--acc)}
-.beatwrap{justify-content:center;gap:10px;margin-top:8px;flex-wrap:nowrap}
+.studioTop{display:grid;gap:12px;margin-top:12px}
+.progbar{height:6px;background:var(--s2);border-radius:3px;overflow:hidden}.progbar i{display:block;height:100%;width:0;background:var(--acc2)}
+.statusbox.rec .progbar i{background:var(--rec)}
+.beatwrap{justify-content:center;gap:10px;flex-wrap:nowrap}
 .beats{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center}
 .beats span{display:flex;gap:5px}
 .beats i{width:12px;height:12px;border-radius:50%;background:var(--s2);border:1.5px solid var(--line)}
 .beats i.dn{border-color:var(--acc)}
 .beats i.on{background:var(--acc);border-color:var(--acc)}
 .beats.rec i.on{background:var(--rec);border-color:var(--rec)}
-.meter{width:min(76vw,300px);height:6px;background:var(--s2);border-radius:3px;overflow:hidden;margin-top:8px}
+.meter{width:100%;height:6px;background:var(--s2);border-radius:3px;overflow:hidden;margin-top:8px}
 .meter i{display:block;height:100%;width:0;background:var(--acc2)}
-.microw{width:min(76vw,300px);justify-content:space-between;margin-top:4px}
+.microw{width:100%;justify-content:space-between;margin-top:4px}
 .microw button{min-height:36px;font-size:16px}
-.nextrec{width:100%;margin-top:12px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
+.nextrec{width:100%;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
 .nextrec .seg button{min-height:40px;padding:0 12px;font-size:17px}
-.startat{width:100%;margin-top:10px}
+.startat{width:100%}
 .stack{display:grid;gap:12px}
 .bpmrow{gap:6px}.bpmrow input{width:72px;text-align:center}.bpmrow #bpmDown,.bpmrow #bpmUp{flex:0 0 44px;padding:0;font-size:22px}
 .listenbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:8px;font-weight:600}.listenbtn[aria-pressed=true]{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2)}
 .listenbtn .tri{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}.listenbtn .sq{width:11px;height:11px;background:currentColor;border-radius:2px}
-#roleSeg>button:last-child:nth-child(odd){grid-column:1/-1}
 .startat input{width:90px}
 details.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
 details.card>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;font-size:20px;display:flex;align-items:center;gap:10px;min-height:52px}
@@ -169,16 +157,22 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
     <h2 id="comboName"></h2>
     <div class="eq"><button id="comboRen" data-i="common.rename">Rename</button><button id="comboDel" data-i="common.delete">Delete</button></div>
   </div>
-  <section class="hero">
-    <svg id="ring" viewBox="0 0 300 300" role="img" aria-label="Handpan"></svg>
-    <div class="row beatwrap"><div class="beats" id="beatRow"></div><button class="i" data-tip="studio.beatDots.tip">i</button></div>
-    <div class="meter" id="meterBox" hidden><i id="meter"></i></div>
-    <div class="row microw" id="micRow" hidden><span class="muted" data-i="studio.mic.on">Mic on</span><button id="micOff" data-i="studio.mic.turnOff">Turn mic off</button></div>
+  <section class="studioTop">
     <div class="nextrec">
-      <div class="lbl"><span data-i="studio.nextRecording.title">Next recording</span><button class="i" data-tip="studio.nextRecording.tip">i</button></div>
-      <div class="seg grid2c" id="roleSeg"></div>
+      <div class="lbl"><label for="roleSel" data-i="studio.nextRecording.title">Next recording</label><button class="i" data-tip="studio.nextRecording.tip">i</button></div>
+      <select id="roleSel"></select>
       <div class="seg" id="kindSeg"><button data-k="loop" data-i="types.loop">Loop</button><button data-k="take" data-i="types.take">Take</button><button class="i" data-tip="types.tip">i</button></div>
+      <div class="lockline" id="lockNote" hidden><span data-i="common.locked">Locked</span><button class="i" data-tip="tempo.locked">i</button></div>
+      <div class="stack">
+        <div class="field"><div class="lbl"><label for="bpm" data-i="tempo.bpm">Tempo (BPM)</label><button class="i" data-tip="tempo.bpm.tip">i</button></div>
+          <div class="row nw bpmrow"><button id="bpmDown" aria-label="−">−</button><input id="bpm" type="number" min="30" max="240" step="1" inputmode="numeric"><button id="bpmUp" aria-label="+">+</button><button id="tap" data-i="tempo.tap" style="flex:1">Tap</button><button class="i" data-tip="tempo.tap.tip">i</button></div>
+          <button id="bpmListen" class="listenbtn"></button></div>
+        <div class="field"><div class="lbl"><label for="beatOf" data-i="tempo.beatOf">Beat of</label><button class="i" data-tip="tempo.beatOf.tip">i</button></div><select id="beatOf"></select></div>
+        <div class="field" id="barsField"><div class="lbl"><label for="bars" data-i="tempo.barsPerLoop">Bars per loop</label><button class="i" data-tip="tempo.barsPerLoop.tip">i</button></div><select id="bars"></select></div>
+      </div>
+      <div class="muted" id="loopLenTxt"></div>
     </div>
+    <div class="row microw" id="micRow" hidden><span class="muted" data-i="studio.mic.on">Mic on</span><button id="micOff" data-i="studio.mic.turnOff">Turn mic off</button></div>
     <div class="row startat">
       <label for="startAt" data-i="studio.startFrom.label">Start from</label><button class="i" data-tip="studio.startFrom.tip">i</button>
       <input id="startAt" type="number" min="0" step="0.1" inputmode="decimal"><span class="muted">s</span>
@@ -187,17 +181,8 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   </section>
 
   <details class="card" id="cardTempo">
-    <summary><span data-i="tempo.title">Tempo &amp; beat</span></summary>
+    <summary><span data-i="tempo.clickTitle">Click &amp; count-in</span></summary>
     <div class="body">
-      <div class="lockline" id="lockNote" hidden><span data-i="common.locked">Locked</span><button class="i" data-tip="tempo.locked">i</button></div>
-      <div class="stack">
-        <div class="field"><div class="lbl"><label for="bpm" data-i="tempo.bpm">Tempo (BPM)</label><button class="i" data-tip="tempo.bpm.tip">i</button></div>
-          <div class="row nw bpmrow"><button id="bpmDown" aria-label="−">−</button><input id="bpm" type="number" min="30" max="240" step="1" inputmode="numeric"><button id="bpmUp" aria-label="+">+</button><button id="tap" data-i="tempo.tap" style="flex:1">Tap</button><button class="i" data-tip="tempo.tap.tip">i</button></div>
-          <button id="bpmListen" class="listenbtn"></button></div>
-        <div class="field"><div class="lbl"><label for="beatOf" data-i="tempo.beatOf">Beat of</label><button class="i" data-tip="tempo.beatOf.tip">i</button></div><select id="beatOf"></select></div>
-        <div class="field"><div class="lbl"><label for="bars" data-i="tempo.barsPerLoop">Bars per loop</label><button class="i" data-tip="tempo.barsPerLoop.tip">i</button></div><select id="bars"></select></div>
-      </div>
-      <div class="muted" id="loopLenTxt"></div>
       <div class="row">
         <label class="row" style="gap:8px"><input type="checkbox" id="click"><span data-i="tempo.click">Click</span></label><button class="i" data-tip="tempo.click.tip">i</button>
         <label class="row" style="gap:8px;margin-left:10px"><input type="checkbox" id="countIn"><span data-i="tempo.countIn">Count-in</span></label><button class="i" data-tip="tempo.countIn.tip">i</button>
@@ -227,9 +212,8 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <details class="card" id="cardItems" open>
     <summary><span data-i="tracks.title">Layers in this combination</span><button class="i" data-tip="tracks.tip">i</button></summary>
     <div class="body">
-      <div class="muted" id="noItems" data-i="tracks.empty"></div>
       <div class="tracks" id="items"></div>
-      <div class="row"><button id="addLayers" class="big" data-i="tracks.add">+ Add from My sounds</button></div>
+      <button id="addLayers" class="big" style="width:100%" data-i="tracks.add">+ Add tracks</button>
     </div>
   </details>
 
@@ -407,7 +391,9 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 <!-- ================= TRANSPORT ================= -->
 <style>
 .tbar{position:fixed;left:0;right:0;bottom:0;background:rgba(20,24,26,.96);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(6px);z-index:5}
-.tbar .wrap{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center}
+.tbar .wrap{display:grid;gap:8px}.tbar .tbtns{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center}
+.tbar .statusbox{display:grid;gap:6px}.tbar .stRow{display:flex;align-items:center;gap:10px}.tbar .stRow .beats{flex:1;justify-content:center;flex-wrap:nowrap;overflow:hidden}.tbar .stRow .time{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;min-width:62px}.tbar .stRow .st{color:var(--mute);font-size:15px;white-space:nowrap}.tbar .statusbox.rec .st{color:var(--rec)}.tbar .statusbox.turn .st{color:var(--acc)}
+.tbar .stRow .i{width:26px;height:26px;min-height:26px}.tbar .beats span{gap:4px}.tbar .beats i{width:10px;height:10px}
 .tbar button{min-height:56px;font-size:18px;font-weight:600;border-radius:16px;padding:0 10px}
 #playBtn{background:var(--acc2);color:#0f1d1b;border-color:var(--acc2)}
 #recBtn{background:var(--rec);color:#fff;border-color:var(--rec)}
@@ -417,7 +403,14 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .tri{display:inline-block;width:0;height:0;border-left:12px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-right:8px;vertical-align:-1px}
 </style>
 <nav class="tbar" id="tbar" aria-label="Transport" hidden>
-  <div class="wrap"><button id="playBtn"></button><button id="recBtn"></button><button class="i" data-tip="studio.transport.tip">i</button></div>
+  <div class="wrap">
+    <div class="statusbox" id="statusBox">
+      <div class="progbar"><i id="prog"></i></div>
+      <div class="stRow"><span class="time" id="rTime">0:00.0</span><div class="beats" id="beatRow"></div><span class="st" id="rSt"></span><button class="i" data-tip="studio.beatDots.tip">i</button></div>
+      <div class="meter" id="meterBox" hidden><i id="meter"></i></div>
+    </div>
+    <div class="tbtns"><button id="playBtn"></button><button id="recBtn"></button><button class="i" data-tip="studio.transport.tip">i</button></div>
+  </div>
 </nav>
 
 <!-- ================= MODALS ================= -->
@@ -436,7 +429,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .pick-li{display:grid;gap:6px;text-align:left;padding:10px 14px;min-height:56px}.pmeta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .pick-li[aria-pressed=true]{border-color:var(--acc);background:#2f2a22}
 .pick-li .muted{font-size:15px}
-.tmList{display:grid;gap:8px}.tmList button{min-height:52px;text-align:left;display:grid;align-content:center;gap:2px;padding:8px 14px}.tmList small{color:var(--mute);font-size:15px;font-weight:400}
+.tmList{display:grid;gap:8px}.tmList .acImp{min-height:52px;justify-items:start;padding:8px 14px;font-weight:400;font-size:inherit}.tmList button{min-height:52px;text-align:left;display:grid;align-content:center;gap:2px;padding:8px 14px}.tmList small{color:var(--mute);font-size:15px;font-weight:400}
 .trimrow{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;font-size:17px;color:var(--mute)}
 .dangerSolid{background:#c4412e;color:#fff;border-color:#c4412e;font-weight:600}
 .danger{color:#ff9b8a;border-color:#7a3d31;background:transparent}
@@ -462,6 +455,15 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
   <div class="eq"><button id="rmCancel" data-i="common.cancel">Cancel</button><button id="rmGo" class="big" data-i="recordDialog.continue">Continue</button></div>
 </div></div>
 
+<div class="modal" id="addChoice" hidden><div class="box">
+  <h2 data-i="addChoice.title">Add tracks</h2>
+  <div class="tmList">
+    <button id="acRec" data-i="addChoice.record">Record a new track</button>
+    <button id="acLib" data-i="addChoice.mySounds">Choose from My sounds</button>
+    <label class="filebtn alt acImp"><span data-i="addChoice.import">Import a class recording</span><input type="file" id="acFile" accept="audio/*"></label>
+  </div>
+  <div class="eq"><button id="acCancel" data-i="common.cancel">Cancel</button></div>
+</div></div>
 <div class="modal" id="addModal" hidden><div class="box">
   <h2 data-i="addDialog.title">Add layers</h2>
   <div class="muted" id="amHint"></div>
@@ -583,6 +585,7 @@ details.card[open]>summary::after{transform:rotate(-135deg)}
 .wzDots{justify-content:center;padding-bottom:4px}
 .wzTop{display:flex;justify-content:flex-end;align-items:center;gap:10px}
 body:has(#wiz:not([hidden])) #toast{bottom:190px}
+body.studio #toast{bottom:176px}
 .linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;justify-self:center;min-height:40px;font-size:17px}
 #wiz .box{display:flex;flex-direction:column;min-height:100%}
 .wzDots{display:flex;gap:6px}
@@ -1022,7 +1025,7 @@ en:{
 "studio.mic.on":"Mic on",
 "studio.mic.turnOff":"Turn mic off",
 "studio.beatDots.tip":"Each dot is one beat. A dot with an orange ring starts a bar. While playing, the current beat lights up.",
-"studio.nextRecording.title":"Next recording",
+"studio.nextRecording.title":"What are you recording?",
 "studio.nextRecording.tip":"Choose what the next recording is. Its role helps you find and combine it later, and decides how its sheet looks.",
 "studio.startFrom.label":"Start from",
 "studio.startFrom.markHere":"Mark here",
@@ -1048,10 +1051,9 @@ en:{
 "tempo.clickVolume":"Click volume",
 
 /* tracks */
-"tracks.title":"Layers in this combination",
+"tracks.title":"Tracks in this combination",
 "tracks.tip":"The layers that play together in this combination. Removing one here doesn't delete it from My sounds.",
-"tracks.empty":"No layers yet. Record one, or add layers from My sounds.",
-"tracks.add":"+ Add from My sounds",
+"tracks.add":"+ Add tracks",
 "tracks.mute":"Mute",
 "tracks.volume":"Volume",
 "tracks.volume.tip":"Volume of this layer in this combination and in the MP3.",
@@ -1159,7 +1161,7 @@ en:{
 "recordDialog.ready":"Check the tempo and beat, then press Record.",
 
 /* addDialog */
-"addDialog.title":"Add layers",
+"addDialog.title":"Choose from My sounds",
 "addDialog.hint":"Showing layers that fit this combination: {bpm} BPM, beat of {b}.",
 "addDialog.hintAny":"Pick any layer. The combination will use its tempo and beat.",
 "addDialog.otherTempo":"Different tempo or beat",
@@ -1436,6 +1438,14 @@ en:{
 "share.sectionTip":"Save this combination as a PDF to print, or as an MP3 to listen to anywhere.",
 "share.pdfTitle":"Sheet (PDF)",
 "share.mp3Title":"Audio (MP3)",
+"tempo.clickTitle":"Click & count-in",
+/* addChoice */
+"addChoice.title":"Add tracks",
+"addChoice.record":"Record a new track",
+"addChoice.mySounds":"Choose from My sounds",
+"addChoice.import":"Import a class recording",
+"addChoice.recordHint":"Choose what you're recording at the top, then press Record.",
+"addChoice.imported":"Added to this combination",
 },
 es:{
 /* common */
@@ -1508,7 +1518,7 @@ es:{
 "studio.mic.on":"Micrófono activo",
 "studio.mic.turnOff":"Apagar micrófono",
 "studio.beatDots.tip":"Cada punto es un tiempo. El punto con borde naranja empieza un compás. Mientras suena, se ilumina el tiempo actual.",
-"studio.nextRecording.title":"Próxima grabación",
+"studio.nextRecording.title":"¿Qué vas a grabar?",
 "studio.nextRecording.tip":"Elegí qué es la próxima grabación. Su función te ayuda a encontrarla y combinarla después, y define cómo se ve su hoja.",
 "studio.startFrom.label":"Empezar desde",
 "studio.startFrom.markHere":"Marcar acá",
@@ -1536,8 +1546,7 @@ es:{
 /* tracks */
 "tracks.title":"Pistas de esta combinación",
 "tracks.tip":"Las pistas que suenan juntas en esta combinación. Quitar una acá no la borra de Mis sonidos.",
-"tracks.empty":"Todavía no hay pistas. Grabá una o agregá pistas de Mis sonidos.",
-"tracks.add":"+ Agregar desde Mis sonidos",
+"tracks.add":"+ Agregar pistas",
 "tracks.mute":"Silenciar",
 "tracks.volume":"Volumen",
 "tracks.volume.tip":"Volumen de esta pista en esta combinación y en el MP3.",
@@ -1645,7 +1654,7 @@ es:{
 "recordDialog.ready":"Revisá el tempo y el compás, y tocá Grabar.",
 
 /* addDialog */
-"addDialog.title":"Agregar pistas",
+"addDialog.title":"Elegir de Mis sonidos",
 "addDialog.hint":"Se muestran las pistas que encajan con esta combinación: {bpm} BPM, compás de {b}.",
 "addDialog.hintAny":"Elegí cualquier pista. La combinación va a usar su tempo y compás.",
 "addDialog.otherTempo":"Otro tempo o compás",
@@ -1922,6 +1931,14 @@ es:{
 "share.sectionTip":"Guardá esta combinación como PDF para imprimir o como MP3 para escuchar donde quieras.",
 "share.pdfTitle":"Hoja (PDF)",
 "share.mp3Title":"Audio (MP3)",
+"tempo.clickTitle":"Metrónomo y cuenta previa",
+/* addChoice */
+"addChoice.title":"Agregar pistas",
+"addChoice.record":"Grabar una pista nueva",
+"addChoice.mySounds":"Elegir de Mis sonidos",
+"addChoice.import":"Importar audio de clase",
+"addChoice.recordHint":"Elegí arriba qué vas a grabar y tocá Grabar.",
+"addChoice.imported":"Se agregó a esta combinación",
 }};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2208,7 +2225,7 @@ $('#rmCancel').addEventListener('click',()=>$('#recModal').hidden=true);
 $('#rmGo').addEventListener('click',()=>{$('#recModal').hidden=true;
   const c=newCombo(t('combination.defaultName',{n:combos.length+1}));
   studio.role=rm.role;studio.kind=(rm.role==='groove'||rm.role==='both')?'loop':'take';
-  openStudio(c);if(!c.items.length)$('#cardTempo').open=true;toast(t('recordDialog.ready'))});
+  openStudio(c);toast(t('recordDialog.ready'))});
 
 /* ================= studio ================= */
 function renderStudio(){
@@ -2219,9 +2236,10 @@ function renderStudio(){
   classUI($('#comboClass'),combo,()=>{if(combo.temp)persistCombo();else saveCombo()});
   renderTransport()}
 function renderNextRec(){
-  $('#roleSeg').innerHTML=ROLES.map(r=>`<button data-r="${r}" aria-pressed="${r===studio.role}">${esc(roleName(r))}</button>`).join('');
-  $$('#kindSeg [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===studio.kind))}
-$('#roleSeg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;studio.role=b.dataset.r;renderNextRec()});
+  $('#roleSel').innerHTML=ROLES.map(r=>`<option value="${r}"${r===studio.role?' selected':''}>${esc(roleName(r))}</option>`).join('');
+  $$('#kindSeg [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===studio.kind));
+  $('#barsField').hidden=$('#loopLenTxt').hidden=studio.kind!=='loop'}
+$('#roleSel').addEventListener('change',e=>{studio.role=e.target.value;if(!tp.rec)studio.kind=(studio.role==='groove'||studio.role==='both')?'loop':'take';renderNextRec();renderRing();renderTransport()});
 $('#kindSeg').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;studio.kind=b.dataset.k;renderNextRec();renderRing();renderTransport()});
 $('#backHome').addEventListener('click',()=>showView('home'));
 $('#comboRen').addEventListener('click',()=>{const n=prompt(t('common.newNamePrompt'),combo.name);if(n==null||!n.trim())return;combo.name=n.trim().slice(0,60);if(combo.temp)persistCombo();else saveCombo();renderStudio()});
@@ -2285,7 +2303,7 @@ function refRow(){const r=combo.ref;return `<div class="tr${r.muted?' off':''}" 
 function renderItems(){
   if(!combo||view!=='studio')return;
   const rows=[];if(combo.ref)rows.push(refRow());for(const x of combo.items)rows.push(itemRow(x));
-  $('#items').innerHTML=rows.join('');$('#noItems').hidden=combo.items.length>0;
+  $('#items').innerHTML=rows.join('');$('#items').hidden=!combo.items.length;
   for(const cv of $$('#items canvas')){const id=cv.closest('.tr').dataset.id;const bid=id==='ref'?combo.ref.id:id;loadBuf(bid).then(b=>wave(cv,b,cv.dataset.r)).catch(()=>{})}
   renderCSheet()}
 const findItem=id=>id==='ref'?combo.ref:combo.items.find(x=>x.id===id);
@@ -2314,7 +2332,13 @@ $('#amList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');
   if(combo.items.length&&combo.temp&&!combo.surprise)persistCombo();else saveCombo();
   drawAdd();renderItems();renderStudioSettings()});
 $('#amDone').addEventListener('click',()=>{$('#addModal').hidden=true;renderStudio()});
-$('#addLayers').addEventListener('click',openAdd);
+$('#addLayers').addEventListener('click',()=>{$('#addChoice').hidden=false});
+const closeChoice=()=>{$('#addChoice').hidden=true};
+$('#acCancel').addEventListener('click',closeChoice);
+$('#addChoice').addEventListener('click',e=>{if(e.target.id==='addChoice')closeChoice()});
+$('#acLib').addEventListener('click',()=>{closeChoice();openAdd()});
+$('#acRec').addEventListener('click',()=>{closeChoice();window.scrollTo({top:0,behavior:'smooth'});$('#roleSel').focus({preventScroll:true});toast(t('addChoice.recordHint'))});
+$('#acFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';closeChoice();if(f)startImport(f,true)});
 
 /* ================= library ================= */
 let libF='all',prev={src:null,id:null};
@@ -2346,10 +2370,11 @@ function stopPreview(){if(prev.src){try{prev.src.onended=null;prev.src.stop()}ca
 /* import */
 let imp=null;
 $('#imBeat').innerHTML=opts([2,3,4,5,6,7,8,9,10,11,12]);
-$('#importFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{const b=await AC().decodeAudioData(await f.arrayBuffer());imp={file:f,buf:b,role:'melody',kind:'take'};
+$('#importFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)startImport(f,false)});
+async function startImport(f,toCombo){
+  try{const b=await AC().decodeAudioData(await f.arrayBuffer());imp={file:f,buf:b,role:'melody',kind:'take',toCombo:toCombo&&!!combo};
     $('#imFile').textContent=f.name+' · '+fmt0(b.duration);$('#imName').value=f.name.replace(/\.[^.]+$/,'').slice(0,60);
-    $('#imBpm').value=settings.lastBpm;$('#imBeat').value=settings.lastBeat;drawImp();$('#impModal').hidden=false}catch(err){toast(t('original.unreadable'))}});
+    $('#imBpm').value=imp.toCombo?combo.bpm:settings.lastBpm;$('#imBeat').value=imp.toCombo?combo.beat:settings.lastBeat;drawImp();$('#impModal').hidden=false}catch(err){toast(t('original.unreadable'))}}
 function drawImp(){$('#imRole').innerHTML=ROLES.map(r=>`<button data-r="${r}" aria-pressed="${r===imp.role}">${esc(roleName(r))}</button>`).join('');$$('#imKind [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===imp.kind))}
 $('#imRole').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;imp.role=b.dataset.r;drawImp()});
 $('#imKind').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;imp.kind=b.dataset.k;drawImp()});
@@ -2357,7 +2382,10 @@ $('#imCancel').addEventListener('click',()=>{$('#impModal').hidden=true;imp=null
 $('#imGo').addEventListener('click',async()=>{if(!imp)return;const id=uid();await DB.put('audio',{id,blob:imp.file});bufs.set(id,imp.buf);
   const bpm=Math.max(30,Math.min(240,Math.round(+$('#imBpm').value||90))),beat=+$('#imBeat').value;
   const l={id,name:$('#imName').value.trim()||imp.file.name,role:imp.role,kind:imp.kind,bpm,beat,bars:Math.max(1,Math.round(imp.buf.duration/(beat*60/bpm))),dur:imp.buf.duration,created:Date.now(),sheet:{notes:null,bars:[]},notes:'',photos:[],src:'class'};
-  layers.push(l);await saveLayer(l);$('#impModal').hidden=true;imp=null;toast(t('importDialog.done'));renderLibrary();renderGuide()});
+  layers.push(l);await saveLayer(l);const toC=imp.toCombo&&combo;$('#impModal').hidden=true;imp=null;
+  if(toC){if(!combo.items.length){combo.bpm=l.bpm;combo.beat=l.beat;if(l.kind==='loop')combo.bars=l.bars}combo.items.push({id:l.id,vol:1,muted:false,offset:0});
+    if(combo.temp)persistCombo();else saveCombo();renderStudio();toast(t('addChoice.imported'))}
+  else toast(t('importDialog.done'));renderLibrary();renderGuide()});
 
 /* ================= original song + speed ladders ================= */
 const learnEl=$('#learn');let refURL='',seeking=false;
@@ -2724,15 +2752,11 @@ $('#dlBtn').addEventListener('click',()=>downloadFile(lastExport));
 let lastBeat=-1;
 function beatCount(){return studio.kind==='loop'?Math.min(32,combo.beat*combo.bars):combo.beat}
 function renderRing(){
-  if(!combo)return;const svg=$('#ring'),N=Math.max(3,settings.notes||8),cx=150,cy=150,R=100;
-  let h=`<circle class="shell" cx="150" cy="150" r="146"/><circle class="prog" id="prog" cx="150" cy="150" r="138" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 150 150)"/>`;
-  h+=handpanSVG(N,false);
-  h+=`<text class="dl" x="150" y="124">D</text><text class="time" id="rTime" x="150" y="156">0:00.0</text><text class="st" id="rSt" x="150" y="176"></text>`;
-  svg.innerHTML=h;
+  if(!combo)return;
   const nb=beatCount();let bh='';for(let b=0;b<nb;b+=combo.beat){bh+='<span>';for(let i=b;i<Math.min(nb,b+combo.beat);i++)bh+=`<i data-b="${i}"${i%combo.beat===0?' class="dn"':''}></i>`;bh+='</span>'}
   $('#beatRow').innerHTML=bh;lastBeat=-1;frameOnce()}
 function frameOnce(){
-  if(!combo||view!=='studio')return;const svg=$('#ring');const st=tp.state;let p=+combo.startAt||0,label=t('studio.status.ready');
+  if(!combo||view!=='studio')return;const svg=$('#statusBox');const st=tp.state;let p=+combo.startAt||0,label=t('studio.status.ready');
   const live=ctx&&st!=='idle'&&st!=='saving'&&st!=='choosing';
   if(live){const now=ctx.currentTime;p=pos();label=now<tp.T0?t('studio.status.countIn'):st==='rec'?t('studio.status.recording'):t('studio.status.playing')}
   if(st==='saving')label=t('studio.status.saving');
@@ -2746,7 +2770,7 @@ function frameOnce(){
     else{const e=Math.max(itemEnd(),combo.ref&&bufs.get(combo.ref.id)?bufs.get(combo.ref.id).duration:0);frac=e>0?Math.min(1,p/e):0}}
   const row=$('#beatRow');row.classList.toggle('rec',st==='rec'||st==='saving');
   if(beat!==lastBeat){row.querySelectorAll('i.on').forEach(e=>e.classList.remove('on'));if(beat>=0){const el=row.querySelector(`i[data-b="${beat}"]`);el&&el.classList.add('on')}lastBeat=beat}
-  const pg=$('#prog');pg&&pg.setAttribute('stroke-dasharray',(frac*100).toFixed(2)+' 100')}
+  const pg=$('#prog');if(pg)pg.style.width=(frac*100).toFixed(2)+'%'}
 function frame(){frameOnce();if(tp.state!=='idle')requestAnimationFrame(frame)}
 function renderTransport(){
   if(!combo)return;const st=tp.state,pb=$('#playBtn'),rb=$('#recBtn');
