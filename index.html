@@ -590,6 +590,7 @@ body.studio #toast{bottom:176px}
 .wzFig{display:grid;justify-items:center}
 .wzFig svg{width:min(62vw,240px);height:auto}
 .wzRoles{display:grid;gap:8px}
+.lpTempo{display:grid;gap:8px}.lpBpmRow{gap:6px}.lpBpmRow button{flex:0 0 48px;padding:0}.lpBpm{flex:1;text-align:center;font-size:18px}.lpBpm b{font-size:26px}
 .wzPlay.wzMini{min-height:48px;width:48px;padding:0;justify-content:center;flex:none;gap:0}.wzPlay.wzMini .tri{margin:0 0 0 3px}.wzPlay.wzMini[aria-pressed=true] .tri{border:0;width:12px;height:12px;background:currentColor;margin:0}
 .wzRole{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:6px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:19px;line-height:1.4}
 .wzRole>.badge{justify-self:start;font-size:16px;padding:3px 10px}.wzRole>span:not(.badge){grid-column:1}.wzRole>.wzMini{grid-column:2;grid-row:1/span 2}.wzRole>span:empty{display:none}.wzRole:has(>span:empty)>.wzMini{grid-row:1}
@@ -617,8 +618,15 @@ body.studio #toast{bottom:176px}
 .badge.demo{color:#1b1208;background:#cfc3b2}
 </style>
 <div class="modal" id="lpModal" hidden style="z-index:65"><div class="box">
-  <h2 data-i="loopPicker.title">Your loop</h2><p class="muted" id="lpP" style="margin:0;font-size:17px"></p>
-  <canvas id="lpWave" style="width:100%;height:80px;display:block;border-radius:8px;background:var(--s2)"></canvas>
+  <div class="row nw"><h2 data-i="loopPicker.title" style="flex:1;margin:0">Your loop</h2><button class="i" id="lpTip" data-tip="loopPicker.tipFree">i</button></div>
+  <div id="lpTempo" class="lpTempo">
+    <div class="lbl"><span data-i="loopPicker.heard">Panloop heard</span></div>
+    <div class="row nw lpBpmRow"><button id="lpHalf" data-i="loopPicker.half" aria-label="Half">÷2</button><button id="lpSlower" aria-label="−">−</button><span class="lpBpm"><b id="lpBpm">90</b> BPM</span><button id="lpFaster" aria-label="+">+</button><button id="lpDouble" data-i="loopPicker.double" aria-label="Double">×2</button></div>
+    <div class="row nw"><label for="lpBeat" data-i="tempo.beatOf">Beat of</label><select id="lpBeat" style="width:96px"></select></div>
+  </div>
+  <p class="muted" id="lpFixed" style="margin:0"></p>
+  <canvas id="lpWave" style="width:100%;height:104px;display:block;border-radius:8px;background:var(--s2);touch-action:none;cursor:grab"></canvas>
+  <div class="muted" id="lpLen" style="text-align:center"></div>
   <div class="eq"><button id="lpEarlier" data-i="loopPicker.earlier">◀ Earlier</button><button id="lpLater" data-i="loopPicker.later">Later ▶</button></div>
   <button id="lpListen" class="tog" data-i="loopPicker.listen">Listen to the loop</button>
   <div class="eq"><button id="lpDiscard" data-i="loopPicker.discard">Discard</button><button id="lpUse" class="big" data-i="loopPicker.use">Use this loop</button></div>
@@ -1283,7 +1291,6 @@ en:{
 
 /* loopPicker */
 "loopPicker.title":"Your loop",
-"loopPicker.text":"The app picked the steadiest {b} bars of what you played. Listen to it, move it if you prefer another part, then save it.",
 "loopPicker.earlier":"◀ Earlier",
 "loopPicker.later":"Later ▶",
 "loopPicker.listen":"Listen to the loop",
@@ -1435,6 +1442,14 @@ en:{
 "addChoice.import":"Import a class recording",
 "addChoice.recordHint":"Choose what you're recording at the top, then press Record.",
 "addChoice.imported":"Added to this combination",
+/* loopPicker */
+"loopPicker.heard":"Panloop heard this tempo. Fix it if it sounds off:",
+"loopPicker.half":"÷2",
+"loopPicker.double":"×2",
+"loopPicker.fixed":"{bpm} BPM · beat of {b}, the same as the other tracks in this combination.",
+"loopPicker.length":"{n} bar(s) · {s} s",
+"loopPicker.tipFree":"Panloop measured the tempo and the beat of what you played. Drag the box to choose the part to loop, and drag its edges to make it longer or shorter. ÷2 and ×2 fix a tempo that came out half or double.",
+"loopPicker.tipFixed":"Drag the box to choose the part to loop. The length stays the same so it fits the other tracks.",
 },
 es:{
 /* common */
@@ -1772,7 +1787,6 @@ es:{
 
 /* loopPicker */
 "loopPicker.title":"Tu loop",
-"loopPicker.text":"La app eligió los {b} compases más parejos de lo que tocaste. Escuchalo, movelo si preferís otra parte y guardalo.",
 "loopPicker.earlier":"◀ Antes",
 "loopPicker.later":"Después ▶",
 "loopPicker.listen":"Escuchar el loop",
@@ -1924,6 +1938,14 @@ es:{
 "addChoice.import":"Importar audio de clase",
 "addChoice.recordHint":"Elegí arriba qué vas a grabar y tocá Grabar.",
 "addChoice.imported":"Se agregó a esta combinación",
+/* loopPicker */
+"loopPicker.heard":"Panloop escuchó este tempo. Corregilo si no suena bien:",
+"loopPicker.half":"÷2",
+"loopPicker.double":"×2",
+"loopPicker.fixed":"{bpm} BPM · compás de {b}, igual que las otras pistas de esta combinación.",
+"loopPicker.length":"{n} compás(es) · {s} s",
+"loopPicker.tipFree":"Panloop midió el tempo y el compás de lo que tocaste. Arrastrá el recuadro para elegir la parte que se repite y arrastrá sus bordes para alargarlo o acortarlo. ÷2 y ×2 corrigen un tempo que salió a la mitad o al doble.",
+"loopPicker.tipFixed":"Arrastrá el recuadro para elegir la parte que se repite. El largo no cambia, así encaja con las otras pistas.",
 }};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2070,11 +2092,15 @@ async function finishRec(){
   if(r.kind==='loop'){
     if(seg.length<r.L*sr*.98){toast(t('common.tooShort'));tp.state='idle';keepAwake(false);renderTransport();return}
     tp.state='choosing';renderTransport();
-    const st=await chooseLoop(seg,sr,r.L,barLen());
-    if(st==null){tp.state='idle';keepAwake(false);renderTransport();return}
-    const s0=Math.round(st*sr);seg=seg.slice(s0,s0+Math.round(r.L*sr));const P2=r.P+st;
-    const n=seg.length,shift=Math.round((((P2%r.L)+r.L)%r.L)*sr)%n;if(shift){const o=new Float32Array(n);for(let i=0;i<n;i++)o[(i+shift)%n]=seg[i];seg=o}}
+    const free=!combo.items.length,det=free?detectTempo(seg,sr):null;
+    const pick=await chooseLoop(det?{seg,sr,free:true,bpm:det.bpm,beat:det.beat,bars:combo.bars,anchor:det.offset,start:null}
+                                    :{seg,sr,free,bpm:combo.bpm,beat:combo.beat,bars:combo.bars,anchor:0,start:null});
+    if(!pick){tp.state='idle';keepAwake(false);renderTransport();return}
+    const s0=Math.round(pick.start*sr);seg=seg.slice(s0,s0+Math.round(pick.L*sr));
+    if(free){Object.assign(combo,{bpm:pick.bpm,beat:pick.beat,bars:pick.bars});Object.assign(settings,{lastBpm:pick.bpm,lastBeat:pick.beat,lastBars:pick.bars});saveSettings();saveCombo()}
+    else{const P2=r.P+pick.start,n=seg.length,shift=Math.round((((P2%r.L)+r.L)%r.L)*sr)%n;if(shift){const o=new Float32Array(n);for(let i=0;i<n;i++)o[(i+shift)%n]=seg[i];seg=o}}}
   const nl=await newLayerFromAudio(seg,{role:studio.role,kind:r.kind,bpm:combo.bpm,beat:combo.beat,bars:combo.bars},r.kind==='loop'?0:r.P);
+  if(typeof renderStudioSettings==='function')renderStudioSettings();
   if($('#wiz').hidden)openTrackMenu(nl,true);
   tp.state='idle';keepAwake(false);renderTransport()}
 
@@ -3016,32 +3042,107 @@ function bestLoopStart(seg,sr,L,bl){
     const score=sim*(energy>.12?1:.4)-(k===0&&n>0?.06:0);
     if(score>bestScore){bestScore=score;best=k*bl}}
   return best}
-const lp={seg:null,sr:0,L:0,bl:0,start:0,src:null,resolve:null};
-function chooseLoop(seg,sr,L,bl){
+/* Listens to a recording and guesses its tempo, the beat (how many counts per bar) and where bar 1 starts. */
+function onsetEnv(seg,sr){
+  const hop=Math.round(sr*.01),n=Math.floor(seg.length/hop),e=new Float32Array(n);
+  // a simple high-passed energy so slaps and taks count as much as low notes
+  let prev=0,lp=0;const hp=new Float32Array(hop);
+  for(let k=0;k<n;k++){let s=0;for(let i=k*hop;i<(k+1)*hop;i++){const x=seg[i];lp+=.15*(x-lp);const h=x-lp;s+=x*x+3*h*h}e[k]=Math.log(1e-6+s/hop)}
+  const o=new Float32Array(n);for(let k=1;k<n;k++)o[k]=Math.max(0,e[k]-e[k-1]);
+  // remove slow drift
+  const w=20;const out=new Float32Array(n);let acc=0;for(let k=0;k<n;k++){acc+=o[k];if(k>=w)acc-=o[k-w];out[k]=Math.max(0,o[k]-acc/Math.min(k+1,w))}
+  return out}
+function detectTempo(seg,sr,lo,hi){
+  lo=lo||50;hi=hi||180;const o=onsetEnv(seg,sr),n=o.length,fps=100;if(n<300)return null;
+  const lagMin=Math.floor(60*fps/hi),lagMax=Math.ceil(60*fps/lo);let best=0,bestLag=0;const ac=[];
+  for(let L=lagMin;L<=lagMax;L++){let s=0;for(let k=L;k<n;k++)s+=o[k]*o[k-L];s/=(n-L);
+    const bpm=60*fps/L,pr=Math.exp(-.5*Math.pow(Math.log2(bpm/100)/.9,2));ac[L]=s;const v=s*pr;if(v>best){best=v;bestLag=L}}
+  // refine with neighbours
+  const a=ac[bestLag-1]||0,b=ac[bestLag],c=ac[bestLag+1]||0,d=(a-c)/(2*(a-2*b+c)||1);const lag=bestLag+(Math.abs(d)<1?d:0);
+  const bpm=Math.round(60*fps/lag),spb=60/bpm;
+  // phase: where the beats land
+  let bestPh=0,bestS=-1;const steps=Math.round(spb*fps);
+  for(let p=0;p<steps;p++){let s=0;for(let t=p;t<n;t+=spb*fps)s+=o[Math.round(t)]||0;if(s>bestS){bestS=s;bestPh=p}}
+  // what each beat sounds like: low part (ding, low notes, tak) and high part (slaps)
+  const feat=[];let lpv=0;const lowSig=new Float32Array(seg.length);for(let q=0;q<seg.length;q++){lpv+=.04*(seg[q]-lpv);lowSig[q]=lpv}
+  const band=(t0,t1)=>{const a=Math.max(0,Math.round(t0*sr)),b=Math.min(seg.length,Math.round(t1*sr));let lo2=0,hi2=0;for(let q=a;q<b;q++){const l=lowSig[q],h=seg[q]-l;lo2+=l*l;hi2+=h*h}const n2=Math.max(1,b-a);return[Math.log(1e-8+lo2/n2),Math.log(1e-8+hi2/n2)]};
+  // how much new sound starts on each beat, in the low and the high part
+  for(let t=bestPh/fps;t<seg.length/sr-.1;t+=spb){const pre=band(t-.07,t-.015),post=band(t-.01,t+.07);feat.push([Math.max(0,post[0]-pre[0]),Math.max(0,post[1]-pre[1])])}
+  const mu=[0,1].map(d=>feat.reduce((x,f)=>x+f[d],0)/feat.length);const z=feat.map(f=>[f[0]-mu[0],f[1]-mu[1]]);
+  const vr=z.reduce((x,f)=>x+f[0]*f[0]+f[1]*f[1],0)/z.length||1;
+  const corr=m=>{let s2=0,c=0;for(let q=0;q+m<z.length;q++){s2+=z[q][0]*z[q+m][0]+z[q][1]*z[q+m][1];c++}return c?s2/c/vr:0};
+  const cs={};for(let m=2;m<=7;m++)cs[m]=z.length>=m*3?corr(m):-1;
+  const mx=Math.max(...Object.values(cs));let beat=4;
+  for(let m=2;m<=7;m++)if(cs[m]>=.85*mx&&mx>.15){beat=m;break}
+  if(beat===2)beat=4;
+  // bar 1: the count with the most low sound (the ding usually lands there)
+  let down=0,bestLow=-1e9;for(let d0=0;d0<beat;d0++){let s2=0,c=0;for(let q=d0;q<z.length;q+=beat){s2+=z[q][0];c++}const v=c?s2/c:-1e9;if(v>bestLow){bestLow=v;down=d0}}
+  return{bpm,beat,offset:(bestPh/fps)+down*spb}}
+/* The loop window: shows what you played with a beat grid. Drag the box to move it; when the tempo is yours to set,
+   drag its edges to make it longer or shorter (whole bars) and fix the tempo if Panloop heard it wrong. */
+const lp={seg:null,sr:0,bpm:90,beat:4,bars:2,anchor:0,start:0,free:false,src:null,resolve:null,drag:null};
+const lpSpb=()=>60/lp.bpm,lpBar=()=>lp.beat*lpSpb(),lpL=()=>lp.bars*lpBar(),lpDur=()=>lp.seg.length/lp.sr;
+function lpSnap(t){const k=Math.round((t-lp.anchor)/lpSpb());return lp.anchor+k*lpSpb()}
+function lpClamp(){const d=lpDur();while(lp.bars>1&&lpL()>d)lp.bars--;
+  if(lp.start<0){const k=Math.ceil((0-lp.anchor)/lpSpb()-1e-6);lp.start=lp.anchor+k*lpSpb()}
+  while(lp.start+lpL()>d+1e-3&&lp.start-lpSpb()>=-1e-3)lp.start-=lpSpb();lp.start=Math.max(0,lp.start)}
+function chooseLoop(o){
   return new Promise(res=>{
-    Object.assign(lp,{seg,sr,L,bl,start:bestLoopStart(seg,sr,L,bl)||0,resolve:res});
-    $('#lpP').textContent=t('loopPicker.text',{b:Math.round(L/bl)});
-    $('#lpModal').hidden=false;drawLp()})}
+    Object.assign(lp,o,{resolve:res,drag:null});
+    if(lp.start==null){const off=((lp.anchor%lpBar())+lpBar())%lpBar(),s0=Math.round(off*lp.sr);const st=bestLoopStart(lp.seg.subarray(s0),lp.sr,lpL(),lpBar());lp.start=off+(st||0)}
+    lpClamp();$('#lpModal').hidden=false;drawLpControls();drawLp()})}
+function drawLpControls(){
+  $('#lpTempo').hidden=!lp.free;$('#lpFixed').hidden=lp.free;
+  $('#lpBpm').textContent=lp.bpm;$('#lpBeat').value=lp.beat;
+  $('#lpFixed').textContent=t('loopPicker.fixed',{bpm:lp.bpm,b:lp.beat});
+  $('#lpTip').dataset.tip=lp.free?'loopPicker.tipFree':'loopPicker.tipFixed'}
 function drawLp(){
-  const cv=$('#lpWave'),w=cv.clientWidth||320,h=80,dpr=Math.min(2,window.devicePixelRatio||1);cv.width=w*dpr;cv.height=h*dpr;
-  const g=cv.getContext('2d');g.scale(dpr,dpr);const d=lp.seg,dur=d.length/lp.sr,x0=lp.start/dur*w,x1=(lp.start+lp.L)/dur*w;
+  const cv=$('#lpWave'),w=cv.clientWidth||320,h=cv.clientHeight||104,dpr=Math.min(2,window.devicePixelRatio||1);cv.width=w*dpr;cv.height=h*dpr;
+  const g=cv.getContext('2d');g.scale(dpr,dpr);const d=lp.seg,dur=lpDur(),X=t=>t/dur*w,x0=X(lp.start),x1=X(lp.start+lpL());
   g.fillStyle='#3d3124';g.fillRect(x0,0,x1-x0,h);
-  g.strokeStyle='#364448';g.lineWidth=1;for(let b=0;b<dur;b+=lp.bl){const x=b/dur*w;g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}
+  // beat grid: thin lines for counts, brighter lines where a bar starts
+  const spb=lpSpb();let k0=Math.ceil((0-lp.anchor)/spb);
+  for(let k=k0;;k++){const tt=lp.anchor+k*spb;if(tt>dur)break;const bar=((k%lp.beat)+lp.beat)%lp.beat===0;g.strokeStyle=bar?'#5d7378':'#2c383b';g.lineWidth=bar?1.5:1;g.beginPath();g.moveTo(X(tt),bar?0:h*.3);g.lineTo(X(tt),bar?h:h*.7);g.stroke()}
   const cols=Math.floor(w/2),step=Math.max(1,Math.floor(d.length/cols));let mx=1e-4;const pk=[];
   for(let c=0;c<cols;c++){let m=0;for(let i=c*step,e=Math.min(d.length,i+step);i<e;i+=4){const a=Math.abs(d[i]);if(a>m)m=a}pk.push(m);if(m>mx)mx=m}
-  pk.forEach((m,c)=>{const x=c*2,v=Math.max(1,m/mx*h*.88);g.fillStyle=(x>=x0&&x<=x1)?'#d8914f':'#5f6b6d';g.fillRect(x,(h-v)/2,1.4,v)});
+  pk.forEach((m,c)=>{const x=c*2,v=Math.max(1,m/mx*h*.8);g.fillStyle=(x>=x0&&x<=x1)?'#d8914f':'#5f6b6d';g.fillRect(x,(h-v)/2,1.4,v)});
   g.strokeStyle='#d8914f';g.lineWidth=2;g.strokeRect(x0+1,1,x1-x0-2,h-2);
-  const maxS=dur-lp.L;$('#lpEarlier').disabled=lp.start<=1e-3;$('#lpLater').disabled=lp.start+lp.bl>maxS+1e-3;
+  if(lp.free){g.fillStyle='#d8914f';for(const x of [x0,x1]){g.fillRect(x-4,h/2-18,8,36);g.fillStyle='#1b1208';g.fillRect(x-1,h/2-10,2,20);g.fillStyle='#d8914f'}}
+  $('#lpLen').textContent=t('loopPicker.length',{n:lp.bars,s:lpL().toFixed(1)});
+  $('#lpEarlier').disabled=lp.start-spb< -1e-3;$('#lpLater').disabled=lp.start+spb+lpL()>dur+1e-3;
   $('#lpListen').textContent=lp.src?t('loopPicker.stop'):t('loopPicker.listen');$('#lpListen').setAttribute('aria-pressed',!!lp.src)}
 function lpStopPlay(){if(lp.src){try{lp.src.stop()}catch(e){}lp.src=null}}
-function lpLoopData(){const s0=Math.round(lp.start*lp.sr),n=Math.round(lp.L*lp.sr);return lp.seg.slice(s0,s0+n)}
-$('#lpEarlier').addEventListener('click',()=>{lp.start=Math.max(0,lp.start-lp.bl);const pl=!!lp.src;lpStopPlay();drawLp();if(pl)$('#lpListen').click()});
-$('#lpLater').addEventListener('click',()=>{lp.start=Math.min(lp.seg.length/lp.sr-lp.L,lp.start+lp.bl);const pl=!!lp.src;lpStopPlay();drawLp();if(pl)$('#lpListen').click()});
-$('#lpListen').addEventListener('click',()=>{if(lp.src){lpStopPlay();drawLp();return}const c=AC(),f=lpLoopData(),b=c.createBuffer(1,f.length,lp.sr);b.copyToChannel(f,0);
-  const s=c.createBufferSource();s.buffer=b;s.loop=true;s.connect(out(c));s.start();lp.src=s;drawLp()});
-function lpDone(ok){lpStopPlay();$('#lpModal').hidden=true;const r=lp.resolve;lp.resolve=null;if(r)r(ok?lp.start:null)}
+function lpLoopData(){const s0=Math.round(lp.start*lp.sr),n=Math.round(lpL()*lp.sr);return lp.seg.slice(s0,s0+n)}
+function lpChanged(){const pl=!!lp.src;lpStopPlay();lpClamp();drawLp();if(pl)lpPlay()}
+function lpPlay(){const c=AC(),f=lpLoopData(),b=c.createBuffer(1,f.length,lp.sr);b.copyToChannel(f,0);
+  const s=c.createBufferSource();s.buffer=b;s.loop=true;s.connect(out(c));s.start();lp.src=s;drawLp()}
+// dragging
+const lpT=e=>{const r=$('#lpWave').getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*lpDur()};
+$('#lpWave').addEventListener('pointerdown',e=>{const cv=$('#lpWave'),r=cv.getBoundingClientRect(),px=e.clientX-r.left,X=t=>t/lpDur()*r.width;
+  const x0=X(lp.start),x1=X(lp.start+lpL()),tt=lpT(e);let mode='move';
+  if(lp.free&&Math.abs(px-x1)<18)mode='end';else if(lp.free&&Math.abs(px-x0)<18)mode='startEdge';
+  else if(px<x0||px>x1){lp.start=lpSnap(tt-lpL()/2);lpChanged()}
+  lp.drag={mode,grab:tt-lp.start,end:lp.start+lpL(),wasPlaying:!!lp.src};lpStopPlay();cv.setPointerCapture(e.pointerId);e.preventDefault()});
+$('#lpWave').addEventListener('pointermove',e=>{if(!lp.drag)return;const tt=lpT(e),D=lp.drag;
+  if(D.mode==='move')lp.start=lpSnap(tt-D.grab);
+  else if(D.mode==='end')lp.bars=Math.max(1,Math.round((tt-lp.start)/lpBar()));
+  else{const n=Math.max(1,Math.round((D.end-tt)/lpBar()));lp.bars=n;lp.start=D.end-n*lpBar();if(lp.start<-1e-3){lp.bars=Math.max(1,Math.floor(D.end/lpBar()+1e-6));lp.start=D.end-lp.bars*lpBar()}}
+  lpClamp();drawLp()});
+const lpUp=()=>{if(!lp.drag)return;const pl=lp.drag.wasPlaying;lp.drag=null;drawLp();if(pl)lpPlay()};
+$('#lpWave').addEventListener('pointerup',lpUp);$('#lpWave').addEventListener('pointercancel',lpUp);
+// tempo fixes (only when the tempo comes from what you played)
+const lpTempo=bpm=>{const keep=lp.start;lp.bpm=Math.max(40,Math.min(220,Math.round(bpm)));lp.start=lpSnap(keep);drawLpControls();lpChanged()};
+$('#lpSlower').addEventListener('click',()=>lpTempo(lp.bpm-1));$('#lpFaster').addEventListener('click',()=>lpTempo(lp.bpm+1));
+$('#lpHalf').addEventListener('click',()=>lpTempo(lp.bpm/2));$('#lpDouble').addEventListener('click',()=>lpTempo(lp.bpm*2));
+$('#lpBeat').innerHTML=opts([2,3,4,5,6,7,8,9,10,11,12]);
+$('#lpBeat').addEventListener('change',e=>{lp.beat=+e.target.value;drawLpControls();lpChanged()});
+$('#lpEarlier').addEventListener('click',()=>{lp.start-=lpSpb();lpChanged()});
+$('#lpLater').addEventListener('click',()=>{lp.start+=lpSpb();lpChanged()});
+$('#lpListen').addEventListener('click',()=>{if(lp.src){lpStopPlay();drawLp();return}lpPlay()});
+function lpDone(ok){lpStopPlay();$('#lpModal').hidden=true;const r=lp.resolve;lp.resolve=null;if(r)r(ok?{start:lp.start,L:lpL(),bpm:lp.bpm,beat:lp.beat,bars:lp.bars}:null)}
 $('#lpUse').addEventListener('click',()=>lpDone(true));
 $('#lpDiscard').addEventListener('click',()=>lpDone(false));
+try{window.__panloopTest={detectTempo,hpVoice,randomGroove:typeof randomGroove!=='undefined'?randomGroove:null}}catch(e){}
 
 /* ================= confirmation dialog for destructive actions ================= */
 function askConfirm({title,text,ok}){return new Promise(res=>{
